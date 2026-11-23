@@ -47,7 +47,8 @@ the whole frame, the entrance choreography, and the one shell width every screen
 lays out against — and `MOTE_PASS.md`, the newest, which is the particle layer and
 the four sizes of celebration: read it before adding any effect, because the rule
 it leaves behind is that a reward comes OUT of the thing that earned it and never
-shakes the frame. Read `FRAME_PASS.md` before adding any rule to the **last `<style>` block in
+shakes the frame. Read `FINISH_PASS.md` before touching the save layer or adding
+anything that blurs, and `FRAME_PASS.md` before adding any rule to the **last `<style>` block in
 the file** — that block is the end of the cascade, and an unguarded rule in it
 outranks every media query above it, which is how a 390px phone quietly went back
 to two columns.
@@ -57,17 +58,14 @@ to two columns.
 ```
 npm install jsdom playwright          # node_modules is gitignored
 node syntaxcheck.js                   # parses all 10 script blocks
-for t in 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42; do node test$t.js | tail -1; done
+for t in 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43; do node test$t.js | tail -1; done
 ```
 
-36 jsdom suites, **1572 assertions, zero window errors**.
+37 jsdom suites, **1605 assertions, zero window errors**.
 
-**One suite is intermittently red and it is not yours.** `test36`'s "ten forges
-end the session" assertion (`G().done >= 10`) fails on roughly one run in ten,
-at the same rate on `main` as on any branch — the forge session ends after a
-single successful round (`iters=2 stalls=0 done=1 over=true`), which looks like
-a session clock surviving a previous `startMode('forge')`. Re-run before you go
-hunting; if you do fix it, it is a Hall bug, not a test bug.
+**The old `test36` flake is fixed.** It was a Hall bug, as suspected:
+`startMode` installed a new mode's cleanup over the old one's without calling it,
+so the previous session's timers fired into the next. See `docs/FINISH_PASS.md`.
 `testlib.js` is the shared harness (mocks AudioContext, canvas 2d, strips CDN
 scripts, counts window errors). Always run the full suite — several passes here
 broke a distant test.
@@ -492,14 +490,13 @@ Rune Forge's sparks were DOM nodes by the dozen. `test42` guards all of it.
   deliberately rather than as a side effect of a control pass.
 
 **Performance.** The camera no longer re-rasters the frame (the mote pass).
-The road holds 59.9fps with a 16.7ms median frame. The bench's
+The road holds 59.9fps with a 16.7ms median frame, and since the finishing pass
+so does the road under a card and every modal over the hub (they were 20fps and
+12fps — a backdrop blur re-computed over something that never stopped moving). The bench's
 own per-frame offenders went with the old crafts; the trials' stages have never
 been profiled.
 
 **Learning design.**
-- The road still draws its goal-pole omega with `"Noto Serif SC"` in the font
-  stack (`drawGoal`). Harmless — it falls through to a serif — but it is the
-  same stale reference the Hall pass cleared out of the arcade.
 - Chapter 7 introduces no new vocabulary; the finale asks for nothing new.
 - Around 24 terms and 19 parts are never introduced by a traveler — they exist
   only as quiz material. `paraplegia` and `para-` just joined that list.
@@ -514,10 +511,11 @@ been profiled.
   are now at least *seen* under pressure, but seeing a part as a wrong answer is
   not being taught it.
 
-**Never audited.** A bug-hunting pass on save corruption, quota-exceeded writes,
-private-mode localStorage and long-session listener growth was commissioned
-twice and died on a session limit both times. `test17` and `test28` cover the
-save paths that exist; nobody has tried to break them.
+~~**Never audited.**~~ **Done** — the finishing pass (`docs/FINISH_PASS.md`,
+`test43`). Every save field fuzzed against every wrong type; torn saves fall back
+to a restore point; refused writes are announced; road and Hall no longer leak
+listeners or intervals. Still unhandled: two tabs open on the same save overwrite
+each other (last write wins) — a `storage` listener could at least warn.
 
 ### How to work
 

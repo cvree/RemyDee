@@ -314,6 +314,16 @@ svg.mk .mk-f{fill:currentColor;stroke:none;}
   0%{opacity:0;transform:translateY(-10px) rotate(0deg);}
   10%{opacity:.8;} 90%{opacity:.65;}
   100%{opacity:0;transform:translateY(115vh) translateX(40px) rotate(320deg);}}
+/* Every modal blurs the screen it opens over, and a backdrop blur is
+   recomputed whenever anything beneath it moves. The motes, the lanterns, the
+   mist and the fox kept moving under the Settings card and the Lexicon, so the
+   GPU re-blurred the whole frame every frame for a picture nobody can see
+   through glass. Under a modal the world holds its breath. (`:has` is a
+   nicety: where it is missing, the scene simply keeps moving as before.) */
+#frame:has(> .modal.show) .screen .backdrop *,
+#frame:has(> .modal.show) .screen .radix,
+#frame:has(> .modal.show) .screen .radix *,
+#frame:has(> .modal.show) .screen .mn-ring{animation-play-state:paused !important;}
 
 /* ============================================================
    Reusable UI: scroll panels, lacquer buttons, seals
@@ -559,6 +569,17 @@ h1,h2,h3{font-family:var(--font-cal);font-weight:700;line-height:1.12;color:var(
 @keyframes tailwag{0%,100%{transform:rotate(-8deg);}50%{transform:rotate(14deg);}}
 .radix.bob{animation:bob 2.4s ease-in-out infinite;}
 @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+/* The hub's fox wore a pointer cursor and caught every tap, and nothing was ever
+   bound to it: it promised a click it did not have, and on a phone — where it
+   stands on top of the scrolling hub — it ate the taps meant for whatever card
+   had scrolled beneath it. It is company, not a control. On a phone it is also
+   smaller, and the hub leaves room at the foot of the scroll so the last card
+   can be read clear of it rather than through it. */
+#radix-hub{pointer-events:none;cursor:default;}
+@media (max-width:700px){
+  #radix-hub{width:46px;height:46px;left:10px !important;bottom:10px !important;}
+  #s-hub .content{padding-bottom:76px;}
+}
 </style>
 <style>
 /* ============================================================
@@ -1941,6 +1962,14 @@ h1,h2,h3{font-family:var(--font-cal);font-weight:700;line-height:1.12;color:var(
 .pause-menu{position:absolute;inset:0;z-index:11;display:none;align-items:center;justify-content:center;
   background:rgba(14,10,6,.72);backdrop-filter:blur(3px);}
 .pause-menu.show{display:flex;animation:screenIn .25s;}
+/* `align-items:center` centres a card that is TALLER than the frame by pushing
+   its top above the frame, where no scroll can reach it: on a 390px phone the
+   first lesson of the road school opened with its own title cut off and its
+   eyebrow gone. Auto margins centre a card that fits and let one that does not
+   start at the top and scroll — the same picture on a laptop, a readable one
+   on a phone. */
+.pause-menu,.boss-chorus,.mini-challenge,.reveal{overflow-y:auto;overscroll-behavior:contain;}
+.pause-menu > *,.boss-chorus > *,.mini-challenge > *,.reveal > *{margin-top:auto;margin-bottom:auto;}
 .pause-card{background:var(--parch);border-radius:16px;padding:24px 28px;max-width:400px;width:90%;
   text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.55);border:2px solid var(--gold);}
 .pause-card h3{margin:4px 0 16px;font-family:var(--font-cal);font-size:1.25rem;}
@@ -6257,7 +6286,7 @@ window.FX = {
 (function(){
 "use strict";
 const D = window.__RD_DATA;
-const { $, $$, el, clamp, pick, TERMS, PARTS, CHAPTERS, TRAVELERS, ROLES, WEAPON_GLYPH,
+const { $, $$, el, clamp, pick, toast, TERMS, PARTS, CHAPTERS, TRAVELERS, ROLES, WEAPON_GLYPH,
         PARTY_LADDER, ESCORT_LADDER, BENCH_LADDER, ladderAt,
         BP_UNLOCK, BP_STARTING, blueprintsEarnedBy,
         AFFINITY_LEVELS, affinityLevel, affinityNext } = D;
@@ -6650,13 +6679,53 @@ const Audio2 = (function(){
 /* ================= SAVE ================= */
 const SAVE_KEY="remydee_lost_lexicon_v3";
 const OLD_KEYS=["remydee_ink_remedy_v2","remydee_ink_remedy_v1"];
+/* A write that fails was swallowed in silence, so a player in a private window,
+   or one whose storage was full or blocked by policy, could play an evening and
+   lose all of it on reload without ever being told. The game still runs — it
+   has to — but it says so once, the first time it happens, and once more if
+   saving starts working again so the player knows the earlier warning is over. */
+let saveFailing=false;
 const Save = {
-  write(state){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){} },
-  read(){ try{ const s=localStorage.getItem(SAVE_KEY); if(s) return migrate(JSON.parse(s));
-    // migrate an older-format save if present
-    for(const k of OLD_KEYS){ const o=localStorage.getItem(k); if(o){ const st=migrate(JSON.parse(o)); this.write(st); return st; } }
-    return null; }catch(e){ return null; } },
-  clear(){ try{ localStorage.removeItem(SAVE_KEY); OLD_KEYS.forEach(k=>localStorage.removeItem(k)); }catch(e){} },
+  write(state){
+    let ok=true;
+    try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){ ok=false; }
+    if(!ok && !saveFailing){
+      saveFailing=true;
+      try{ toast("This browser is not keeping your progress — it will be lost when the page closes."); }catch(e){}
+    } else if(ok && saveFailing){
+      saveFailing=false;
+      try{ toast("Saving again — your progress is safe."); }catch(e){}
+    }
+    return ok;
+  },
+  failing(){ return saveFailing; },
+  /* A save that would not parse — a write cut off by a crash or a full disk —
+     read as "no save", and the first autosave of the new game then wrote over
+     the damaged bytes: one torn write became the loss of the whole campaign.
+     Each successful load now leaves a restore point under a second key, and a
+     main save that will not parse falls back to it. The restore point is taken
+     at most once a session, on load, so it costs nothing on the road. */
+  read(){
+    let raw=null;
+    try{ raw=localStorage.getItem(SAVE_KEY); }catch(e){ return null; }
+    if(raw){
+      try{
+        const st=migrate(JSON.parse(raw));
+        if(st){
+          if(!this._backed){ this._backed=true; try{ localStorage.setItem(SAVE_KEY+"_bak", raw); }catch(e){} }
+          return st;
+        }
+      }catch(e){}
+      try{ const b=localStorage.getItem(SAVE_KEY+"_bak"); if(b){ const st=migrate(JSON.parse(b)); if(st) return st; } }catch(e){}
+      return null;
+    }
+    try{
+      // migrate an older-format save if present
+      for(const k of OLD_KEYS){ const o=localStorage.getItem(k); if(o){ const st=migrate(JSON.parse(o)); this.write(st); return st; } }
+    }catch(e){}
+    return null;
+  },
+  clear(){ try{ localStorage.removeItem(SAVE_KEY); localStorage.removeItem(SAVE_KEY+"_bak"); OLD_KEYS.forEach(k=>localStorage.removeItem(k)); }catch(e){} },
   has(){ return !!this.read(); }
 };
 /* Bring any older save up to the v3 schema (chapter-based). Safe, non-destructive. */
@@ -6667,7 +6736,7 @@ function migrate(st){
      has not existed for two schemas — so opening an old build after a new one
      erased the campaign. Read it forward instead: unknown extra fields are
      harmless, and losing them is infinitely better than losing the save. */
-  if(st.ver>8) return st;
+  if(st.ver>8) return conformSave(st);
   if(st.ver>=3 && st.ver<=8){
     // `mastery:null` passed every truthiness guard below and then threw inside
     // renderHubCard, mid screen-swap, leaving no way forward but a reload.
@@ -6750,7 +6819,7 @@ function migrate(st){
       if(!st.mastery.terms) st.mastery.terms={};
       Object.keys(TERMS).forEach(id=>{ if(!st.mastery.terms[id]) st.mastery.terms[id]={recognition:false,construction:false,definition:false,application:false}; });
     }
-    return st;
+    return conformSave(st);
   }
   const fresh=newGame();
   // preserve learning progress + settings where present
@@ -6765,6 +6834,46 @@ function migrate(st){
   fresh.servedChapterIds = CHAPTERS.slice(0,servedOld).map(c=>c.id);
   fresh.migratedFrom = st.day!=null ? "ink_remedy" : "unknown";
   return fresh;
+}
+
+/* THE LAST GUARD. Everything above backfills fields by name, one schema at a
+   time, and each guard was written after the crash it prevents. A fuzzer that
+   set every field of a save to null, a string, a number and an object in turn
+   found the ones nobody had crashed on yet: `servedChapterIds:null` threw inside
+   the hub's own transition and left a black frame with no way forward but
+   clearing site data — which is also the only copy of the campaign. A string
+   where an array belongs did not throw at all; it just made "ch1" a chapter
+   the player had served because "ch1" contains "ch1".
+
+   So: every field the current schema knows is held to the TYPE of its default,
+   recursively through anything shaped like a record. A value of the wrong type
+   is replaced by the default for that one field and nothing else, so a single
+   bad byte costs a single field instead of the save. Fields the schema does not
+   know are left alone — a newer build may have written them. A default of null
+   means "anything goes" (the heirloom, the daily's date). It runs LAST, after
+   the backfills, because those know things about old saves this cannot. */
+function conformSave(st){
+  const kind=(v)=> v===null ? "null" : Array.isArray(v) ? "array" : typeof v;
+  const walk=(obj, defs)=>{
+    Object.keys(defs).forEach(k=>{
+      const d=defs[k], v=obj[k], dk=kind(d);
+      if(dk==="null") return;
+      if(kind(v)!==dk || (dk==="number" && !isFinite(v))){
+        obj[k]=(d && typeof d==="object") ? JSON.parse(JSON.stringify(d)) : d;
+      } else if(dk==="object" && Object.keys(d).length){
+        walk(v, d);
+      }
+    });
+  };
+  try{
+    walk(st, newGame());
+    st.chapter=clamp(Math.floor(st.chapter), 0, CHAPTERS.length-1);
+    st.pages=clamp(Math.floor(st.pages), 0, 8);
+    ["servedChapterIds","completedTerms","unlockedBps"].forEach(k=>{
+      st[k]=st[k].filter(x=>typeof x==="string"); });
+    if(!st.unlockedBps.length) st.unlockedBps=["kit"];
+  }catch(e){ /* a guard that throws is worse than no guard */ }
+  return st;
 }
 
 /* ================= STATE ================= */
@@ -7510,6 +7619,8 @@ function buildBackdrop(host, variant){
   let px=0, py=0;
   if(!FX.reduced() && layers.length){
     const drift=FX.raf((t)=>{
+      // held still under a modal: see the `animation-play-state` rule by .mote
+      if(document.querySelector('#frame > .modal.show')) return;
       for(let i=0;i<layers.length;i++){
         const l=layers[i], d=parseFloat(l.dataset.depth||1);
         const x=Math.sin(t/(9000+d*2600))*d*6 + px*d*6;
@@ -12049,6 +12160,17 @@ function renderCampaignMap(){
     g.addEventListener("click",activate);
     g.addEventListener("keydown",(e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); activate(); } });
   });
+  /* On a phone the map is wider than the card and scrolls sideways, and it
+     always opened at the Prologue — so from Chapter Five on, the one place on
+     the map the player is actually standing was off the edge of the screen.
+     Open it with "you are here" in the middle instead. */
+  requestAnimationFrame(()=>{
+    if(host.scrollWidth<=host.clientWidth+1) return;
+    const svgEl=host.querySelector("svg");
+    if(!svgEl) return;
+    const x=pts[cur].x/W*svgEl.getBoundingClientRect().width;
+    host.scrollLeft=Math.max(0, x-host.clientWidth/2);
+  });
 }
 function renderChapters(){
   const wrap=$('#order-list'); wrap.innerHTML="";
@@ -14868,6 +14990,7 @@ function syncRoadInsets(){
     if(Math.abs(M.cv.width-wantW)>2){
       M.cv.width=wantW;
       if(M.cv.height!==720) M.cv.height=720;
+      M._veiled=false;   // a resized canvas is a blank one; paint it again even under a card
     }
   }
   const sy=M.cv.height/rc.height;
@@ -15712,7 +15835,20 @@ function runMission(){
     }
   }});
 }
+/* The road's input handlers were released only by the exits that remember to
+   call M._unbind — arriving, collapsing, abandoning, the endless result. Those
+   five are every exit the game offers today, but the guarantee lived in five
+   places, and any other route off the road (a screen change from outside the
+   mission block, a road started while one is live) left a full set bound to
+   window. A stranded set acts on whatever road is CURRENT, because it reads the
+   shared M, and useAbility has no cooldown: each stranded set spends a charge
+   per keypress. Measured by cycling screens: one more set of nine listeners per
+   road, forever. Now the previous set is always released before a new one is
+   bound, and the set is tied to the screen's disposables, so leaving the road
+   by any route releases it. */
+let roadUnbind=null;
 function bindMissionPointer(cv){
+  if(roadUnbind){ try{ roadUnbind(); }catch(e){} roadUnbind=null; }
   const rect=()=>cv.getBoundingClientRect();
   const local=(e)=>{ const rc=rect();
     const sx=cv.width/(rc.width||1), sy=cv.height/(rc.height||1);
@@ -15842,6 +15978,8 @@ function bindMissionPointer(cv){
     window.removeEventListener('keydown',key); window.removeEventListener('keyup',keyUp);
     if(paceBtn){ paceBtn.removeEventListener('pointerdown',pdOn); paceBtn.removeEventListener('pointerup',pdOff);
       paceBtn.removeEventListener('pointerleave',pdOff); paceBtn.removeEventListener('pointercancel',pdOff); } };
+  roadUnbind=M._unbind;
+  FX.track({kill:M._unbind});
 }
 /* continuous steering, run once per frame */
 function stepMovement(dt){
@@ -17876,6 +18014,17 @@ function tick(t){
   M.pops=M.pops.filter(pp=>pp.age<1.3);
   stepFlights(dt);
 
+  /* A paused road under a card is a still picture. It was repainted sixty times
+     a second anyway, and every card over it (pause, the school, the chorus, the
+     question box) blurs what it covers — so each repaint invalidated a
+     full-frame backdrop blur, and at 1440x900 the road fell from 60fps to 20
+     the moment the player stopped to read. Paint the frame the card opened on,
+     then leave the canvas alone until the card goes. */
+  if(M.paused && M.cv.parentElement &&
+     M.cv.parentElement.querySelector('.pause-menu.show,.boss-chorus.show,.mini-challenge.show')){
+    if(M._veiled) return;
+    M._veiled=true;
+  } else M._veiled=false;
   draw(t);
 }
 /* ---------- THE BLANK PAGE, ASKED ONCE ----------
@@ -19454,7 +19603,7 @@ function drawFinishGate(ctx,x,y,H,t,close){
   ctx.fillStyle="#b5322b";
   ctx.beginPath(); ctx.moveTo(-50,poleTop+8); ctx.quadraticCurveTo(0,poleTop+8+sway,50,poleTop+8);
   ctx.lineTo(50,poleTop+26); ctx.quadraticCurveTo(0,poleTop+26+sway,-50,poleTop+26); ctx.closePath(); ctx.fill();
-  ctx.fillStyle="#f3ecd8"; ctx.font='700 15px "Noto Serif SC",serif'; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillStyle="#f3ecd8"; ctx.font="700 15px 'Cormorant Garamond',Palatino,Georgia,serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
   ctx.fillText("\u03a9", 0, poleTop+17);   // omega on the goal pole: the end of this road
   ctx.restore();
 }
@@ -20508,6 +20657,8 @@ function soloPart(kind){
 function open(from){
   A.from = from || "hub";
   go("s-arcade",{ onShow:()=>{
+    // any route off this screen — not only the back arrow — ends the live mode
+    if(window.FX && window.FX.track) window.FX.track({kill:stopMode});
     buildBackdrop($('#arcade-bg'),"hall");
     $('#arcade-stage').style.display="none";
     $('#arcade-menu').style.display="grid";
@@ -20564,7 +20715,17 @@ function renderMenu(){
 }
 /* One door into each mode, so the menu, the end card's "play again" and the
    test harness all take the same one. */
+/* Every mode installs its own A.cleanup, and startMode used to install the next
+   one straight over the last without calling it. The old mode's timers were
+   still guarded by the OLD game's `G.over`, which nothing would ever set again,
+   so they went on firing into the new session: a Spirit Trial's fuse clock kept
+   ticking under a Rune Forge, and a forge started over a live one could end
+   after a single round on the previous session's timers. The menu hides while a
+   mode is live, so a player rarely reaches this — but test36 does, and it is
+   the intermittent failure every handoff warned about. */
+function stopMode(){ if(A.cleanup){ try{ A.cleanup(); }catch(e){} A.cleanup=null; } }
 function startMode(id){
+  stopMode();
   if(id==="slice") startSlice();
   else if(id==="match") startMatch();
   else if(id==="forge") startForge();

@@ -43,6 +43,9 @@ const { boot, sleep, until, assert, summary } = require('./testlib');
   assert(future.somethingFromTheFuture, 'unknown future fields are left alone');
 
   console.log('\n== truly unreadable saves still fall back cleanly ==');
+  /* With no restore point to fall back on. When there IS one, a torn save loads
+     it instead of starting over — test43 proves that half. */
+  window.localStorage.removeItem(KEY + '_bak');
   window.localStorage.setItem(KEY, '{"ver":8,"chapter":');
   let t3 = null, bad = null;
   try { bad = E.Save.read(); } catch (e) { t3 = e; }

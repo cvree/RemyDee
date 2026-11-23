@@ -42,16 +42,15 @@ node syntaxcheck.js
 ```
 
 ```bash
-for t in 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42; do node test$t.js | tail -1; done
+for t in 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43; do node test$t.js | tail -1; done
 ```
 
 ```bash
 node browsercheck.js
 ```
 
-36 jsdom suites (1,572 assertions) cover behaviour; `browsercheck.js` measures
-layout in real Chromium, which jsdom cannot see. `test36` has one known
-intermittent assertion — re-run before investigating.
+37 jsdom suites (1,605 assertions) cover behaviour; `browsercheck.js` measures
+layout in real Chromium, which jsdom cannot see.
 
 Pushing to `main` redeploys the site through `.github/workflows/pages.yml`.
 
@@ -59,4 +58,5 @@ Pushing to `main` redeploys the site through `.github/workflows/pages.yml`.
 
 `docs/NORTH_STAR.md` is the design constitution. `docs/HANDOFF.md` is the full
 history and the list of what is still open; the `*_PASS.md` files each record
-one pass over the game and the reasoning behind it.
+one pass over the game and the reasoning behind it. `FINISH_PASS.md` is the
+most recent: performance, save robustness and long-session leaks.
