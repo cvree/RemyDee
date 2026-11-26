@@ -20,7 +20,9 @@ const { boot, sleep, until, assert, summary } = require('./testlib');
   assert(!!AR && typeof AR.startMode === 'function', 'the arcade exposes one door into every mode');
   AR.open('hub');
   await until(() => $$('.arcade-card').length, 4000, 'the menu to build');
-  const cards = $$('.arcade-card');
+  /* the Guest Scroll is a fifth door under the square, and it is the player's
+     own deck rather than a mode of the game's vocabulary — test44 holds it */
+  const cards = $$('.arcade-card:not(.ac-guest)');
   assert(cards.length === 4, `the menu offers four modes (${cards.length})`);
   const titles = cards.map((c) => c.querySelector('h3').textContent);
   assert(titles.join('|') === 'Reed Slice|Seal Match|Rune Forge|Spirit Trial',

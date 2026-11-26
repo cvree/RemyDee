@@ -2381,6 +2381,66 @@ input[type=range]:hover::-moz-range-thumb{background:var(--gold-soft);}
 .ar-endcard .ar-breakdown{margin:14px 0;font-size:.86rem;color:var(--ink-soft);line-height:1.7;}
 .ar-endcard .ar-actions{display:flex;gap:10px;justify-content:center;margin-top:8px;flex-wrap:wrap;}
 
+/* ---- the Guest Scroll: the player's own deck, read through the Lexicon ----
+   Surfaces only. Every control in it is a .btn, a .seg-btn, a .trial-opt, a
+   .gloss-search or a .fg-cut that already exists, so it takes its press, its
+   corners and its touch floor from the control layer instead of restating them. */
+.arcade-menu .ac-guest{grid-column:1/-1;}
+.guest,.guest-play{max-width:820px;margin:0 auto;}
+.guest [hidden],.guest-play [hidden],.guest .btn[hidden],.guest-play .btn[hidden]{display:none;}
+.gs-head{text-align:center;margin-bottom:16px;}
+.gs-head h3{font-family:var(--font-cal);font-size:1.5rem;margin:4px 0 6px;color:var(--ink);overflow-wrap:anywhere;}
+.gs-head p{max-width:580px;margin:0 auto;}
+.gs-decks{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
+.gs-empty{text-align:center;padding:14px;border:1px dashed var(--ink-line);margin:0;}
+.gs-deck{display:flex;gap:12px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  padding:12px 14px;background:var(--parch);border:1px solid var(--ink-line);border-left:3px solid var(--gold);}
+.gs-deck-main{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 260px;}
+.gs-name{font-family:var(--font-cal);font-size:1.12rem;color:var(--ink);overflow-wrap:anywhere;}
+.gs-deck-act,.gs-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.gs-bar{display:flex;height:6px;background:rgba(43,36,28,.1);overflow:hidden;margin:4px 0 2px;}
+.gs-bar i{display:block;min-width:0;flex-basis:0;}
+.gs-bar .k-read{background:var(--verd-deep);} .gs-bar .k-part{background:var(--verd);}
+.gs-bar .k-some{background:var(--gold);} .gs-bar .k-plain{background:transparent;}
+.gs-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;}
+@media (max-width:760px){.gs-grid{grid-template-columns:1fr;}}
+.gs-grid .panel{padding:16px;min-width:0;}
+.gs-grid h4{font-family:var(--font-cal);font-size:1.12rem;margin:0 0 10px;color:var(--ink);}
+.guest .seg{max-width:100%;flex-wrap:wrap;margin-bottom:10px;}
+.gs-paste{min-height:9em;resize:vertical;line-height:1.45;font-size:.86rem;}
+.gs-sep{display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
+.gs-help{margin:2px 0 10px;padding-left:1.1em;line-height:1.5;}
+.gs-how,.gs-count{margin:8px 0 0;}
+.gs-live{margin-top:10px;}
+.gs-list{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:8px;}
+.gs-card{padding:10px 12px;background:var(--parch);border:1px solid var(--ink-line);border-left:3px solid var(--ink-line);}
+.gs-card.k-read{border-left-color:var(--verd-deep);} .gs-card.k-part{border-left-color:var(--verd);}
+.gs-card.k-some{border-left-color:var(--gold);}
+.gs-card-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;}
+.gs-front{font-family:var(--font-cal);font-size:1.05rem;overflow-wrap:anywhere;min-width:0;}
+.gs-kind,.gs-label{font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;}
+.gs-pieces{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 4px;}
+.gs-piece{display:inline-flex;flex-direction:column;padding:4px 9px;border:1px solid var(--ink-line);
+  background:var(--papyrus-2);line-height:1.2;text-align:left;}
+.gs-piece b{font-family:var(--font-cal);font-size:.98rem;}
+.gs-piece i{font-style:normal;font-size:.74rem;color:var(--ink-soft);}
+.gs-piece.k-prefix b{color:var(--cinnabar-deep);} .gs-piece.k-root b{color:var(--verd-deep);}
+.gs-piece.k-suffix b{color:#7a5a1e;}
+.gs-gap{font-family:var(--font-cal);letter-spacing:.06em;color:var(--ink-soft);
+  border-bottom:1px dashed var(--ink-line);padding:2px 4px;}
+.gs-plus{color:var(--ink-soft);}
+.gs-hedge{flex-basis:100%;}
+.gs-yours{overflow-wrap:anywhere;}
+.gs-term{display:block;overflow-wrap:anywhere;margin-top:4px;}
+.gs-opts{margin-top:14px;}
+.gs-opts .trial-opt{position:relative;overflow-wrap:anywhere;}
+.gs-reveal{min-height:2.4em;margin-top:12px;text-align:center;}
+.gs-reveal .gs-pieces{justify-content:center;}
+.gs-reveal .gs-yours{margin-top:6px;font-size:.92rem;color:var(--ink);}
+.gs-miss{color:var(--cinnabar-deep);}
+.gs-next-row{justify-content:center;margin-top:12px;}
+.gs-whose{text-align:center;margin-top:16px;}
+
 /* Seal Match grid */
 .match-grid{display:grid;gap:10px;max-width:760px;margin:0 auto;}
 .seal-tile{aspect-ratio:1/1;border-radius:var(--r-md);border:1px solid var(--ink-line);cursor:pointer;
@@ -20583,7 +20643,8 @@ const MODE_META = {
   slice: { name:"Reed Slice",   end:"The reeds settle" },
   match: { name:"Seal Match",   end:"The seals are sealed" },
   forge: { name:"Rune Forge",   end:"The forge cools" },
-  spirit:{ name:"Spirit Trial", end:"The hall stills" }
+  spirit:{ name:"Spirit Trial", end:"The hall stills" },
+  deck:  { name:"Guest Scroll", end:"The scroll rolls shut" }
 };
 
 /* ==================================================================
@@ -20712,6 +20773,22 @@ function renderMenu(){
     if(FX.tilt) FX.tilt(card,4);
     menu.appendChild(card);
   });
+  /* THE FIFTH DOOR IS NOT A FIFTH SQUARE. The four above are the game's own
+     vocabulary in four cognitive modes; this one is the player's own deck, from
+     Quizlet or Anki, read through the same verified parts. It spans the row so
+     the square of four stays a square, and it says what is in the player's
+     hands rather than what the game will ask. */
+  if(window.__RD_DECK){
+    const g=window.__RD_DECK.summary();
+    const strip=el("button","arcade-card ac-guest"); strip.type="button"; strip.id="ac-guest";
+    strip.innerHTML=`<span class="ac-glyph">\u039e</span>
+      <span class="ac-tag">Your own deck</span>
+      <h3>Guest Scroll</h3>
+      <div class="ac-sub">Bring Quizlet or Anki.</div>
+      <div class="ac-foot"><span>${g.decks?`${g.decks} deck${g.decks>1?"s":""} \u00b7 ${g.cards} cards`:"Import \u00b7 export"}</span><span class="ac-best">${(st.deck&&st.deck.best)||0}</span></div>`;
+    strip.onclick=()=>{ Audio2.sfx.stamp(); FX.buzz(14); window.__RD_DECK.openShelf(); };
+    menu.appendChild(strip);
+  }
 }
 /* One door into each mode, so the menu, the end card's "play again" and the
    test harness all take the same one. */
@@ -20730,6 +20807,7 @@ function startMode(id){
   else if(id==="match") startMatch();
   else if(id==="forge") startForge();
   else if(id==="spirit") startTrial();
+  else if(id==="deck" && window.__RD_DECK) window.__RD_DECK.replay();
 }
 function saveBest(mode, score){
   const st=S().arcade; if(!st) return false;
@@ -22000,12 +22078,1040 @@ function cap(s){ s=String(s||""); return s.charAt(0).toUpperCase()+s.slice(1); }
    live round object and a switch that forces (or forbids) the Mastery Rush,
    which is otherwise earned by a five-streak and would never fire inside a
    suite that only answers three questions. */
+/* the Guest Scroll lives in its own block, and borrows the Hall's stage, its
+   end card and its way back to the menu rather than growing a second copy */
+function backToMenu(){
+  stopMode();
+  $('#arcade-stage').style.display="none"; $('#arcade-menu').style.display="grid"; renderMenu();
+  $('#arcade-back').onclick=leave;
+}
 window.__RD_ARCADE = { open, startMode,
+  stageMode, endCard, backToMenu, bareOf, signOf,
+  setCleanup:(fn)=>{ stopMode(); A.cleanup=fn; },
+  relaxed:()=>A.relax,
   setRush:(v)=>{ A.rush=v; },
   /* the bench spells its live junction with this too, so the two places that
      join word-parts can never disagree about what the joined word is */
   wordOf,
   _game:()=>A.game, _rush:()=>A.rushLive, _wordOf:wordOf, _makeRepair:makeRepair };
+})();
+</script>
+
+<script>
+/* ==================================================================
+   THE GUEST SCROLL — a deck from Quizlet or Anki, read by the Lexicon.
+
+   The game's corpus is small on purpose: eighty-odd parts and seventy-eight
+   terms, every one of them verified. The decks players already study from are
+   the opposite — thousands of cards, written by strangers, checked by nobody.
+   This block lets the two meet without either one pretending to be the other.
+
+     IN    Quizlet's "Export" text, Anki's "Notes in Plain Text", any .txt /
+           .tsv / .csv file, or live from a running Anki through AnkiConnect.
+     OUT   the verified Lexicon as an Anki import file, as Quizlet import text,
+           or straight into Anki through AnkiConnect.
+
+   THE RULE THIS BLOCK IS WRITTEN TO is the North Star's seventh: every term is
+   real and verified. A guest card is neither, so it never enters the Lexicon,
+   the campaign, the Daily Trial or the question engine's corpus. What the game
+   CAN do is the thing its whole promise is about — look at a word it was never
+   taught and read it from parts it knows. Every guest card is put through the
+   same two clauses `wordOf` spells the corpus with, and a card that comes out
+   letter for letter is a word the player can take apart, with the meaning of
+   each piece coming from the verified list and the definition labelled as
+   theirs. The pieces feed the same mastery model the story uses, because the
+   pieces are the game's own. A card the parts cannot read is still playable,
+   as plain recall, and touches nothing but its own tally.
+
+   Imported text is untrusted: it is cleaned to plain text on the way in and
+   escaped on every way out. Nothing a deck contains is ever written as markup.
+   ================================================================== */
+(function(){
+"use strict";
+const D=window.__RD_DATA, E=window.__RD_ENG, QE=window.__RD_QE, FX=window.FX, AR=window.__RD_ARCADE;
+if(!D || !E || !AR) return;
+const { $, el, shuffle } = D;
+const { PARTS, TERMS } = D;
+const PART_FACTS = D.PART_FACTS || {};
+const { Audio2 } = E;
+const S = E.S;
+const toast = (m)=>{ try{ D.toast(m); }catch(e){} };
+
+/* Its own key, deliberately apart from the save. A deck is the player's
+   material rather than their progress: starting the campaign over must not
+   throw away a 2,000-card deck they spent an evening importing, and a deck that
+   size would otherwise be re-serialised by every autosave on the road. */
+const KEY="remydee_lost_lexicon_decks_v1";
+const MAX_CARDS=5000, MAX_DECKS=12, MAX_TEXT=4*1024*1024, MIN_PLAY=4, SESSION=10;
+const ANKI_DECK="Remy Dee::Lexicon";
+const AC_URL="http://127.0.0.1:8765";
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,
+  c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+const plainOf=(html)=>clean(html, true);
+
+/* ==================================================================
+   1. TEXT IN — whatever a flashcard app hands over, as plain cards
+   ================================================================== */
+const NAMED={amp:"&",lt:"<",gt:">",quot:'"',apos:"'",nbsp:" ",mdash:"\u2014",ndash:"\u2013",
+  hellip:"\u2026",rsquo:"\u2019",lsquo:"\u2018",rdquo:"\u201d",ldquo:"\u201c",middot:"\u00b7"};
+function clean(raw, html){
+  let s=String(raw==null?"":raw);
+  s=s.replace(/\[sound:[^\]]*\]/gi," ");                         // Anki audio
+  s=s.replace(/\{\{c\d+::([\s\S]*?)(?:::[^}]*)?\}\}/g,"$1");       // Anki cloze
+  if(html){
+    s=s.replace(/<(style|script)\b[\s\S]*?<\/\1\s*>/gi," ");
+    s=s.replace(/<\s*(br|hr)\b[^>]*>|<\/\s*(div|p|li|tr|h\d)\s*>/gi," ");
+    s=s.replace(/<[^>]*>/g,"");
+    s=s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(m,e)=>{
+      if(e[0]==="#"){ const n=e[1]==="x"||e[1]==="X"?parseInt(e.slice(2),16):parseInt(e.slice(1),10);
+        try{ return n>0 && n<0x110000 ? String.fromCodePoint(n) : ""; }catch(x){ return ""; } }
+      const k=e.toLowerCase(); return NAMED[k]!=null?NAMED[k]:m; });
+  }
+  return s.replace(/[\u0000-\u001f\u007f\u200b]+/g," ").replace(/\s+/g," ").trim().slice(0,600);
+}
+const looksHTML=(t)=>/<\/?(br|div|span|b|i|u|p|img|font|sub|sup|ul|ol|li|strong|em)\b[^>]*>|&(nbsp|amp|lt|gt);/i.test(t);
+
+/* Fields split on one separator, with quoting where the writer quotes. Anki
+   quotes a field that holds its separator or a newline, and so does any CSV;
+   Quizlet never does, and a Quizlet term that happens to begin with a quote mark
+   — `"floating" ribs` — would otherwise swallow the rest of the deck. */
+function splitRows(text, sep, rowSep, quotes){
+  const rows=[]; let row=[], f="", q=false, fresh=true, i=0;
+  const n=text.length;
+  while(i<n){
+    const c=text[i];
+    if(q){
+      if(c==='"'){ if(text[i+1]==='"'){ f+='"'; i+=2; continue; } q=false; i++; continue; }
+      f+=c; i++; continue;
+    }
+    if(quotes && fresh && c==='"'){ q=true; fresh=false; i++; continue; }
+    if(text.startsWith(sep,i)){ row.push(f); f=""; fresh=true; i+=sep.length; continue; }
+    if(c==="\r"){ i++; continue; }
+    if(rowSep==="\n" ? c==="\n" : text.startsWith(rowSep,i)){
+      row.push(f); rows.push(row); row=[]; f=""; fresh=true; i+=rowSep.length; continue; }
+    f+=c; fresh=false; i++;
+  }
+  if(f!=="" || row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+const SEP_NAMES={tab:"\t",comma:",",semicolon:";",pipe:"|",colon:":",space:" "};
+/* Anki 2.1.55 and later write their settings into the file as `#key:value`
+   lines; earlier versions and every other app write nothing, and the
+   separator has to be worked out from the text. */
+function readHeaders(text){
+  const h={}; let body=text, m;
+  const re=/^#([a-z ]+):(.*)$/i;
+  const lines=text.split(/\r?\n/); let k=0;
+  while(k<lines.length && (m=re.exec(lines[k]))){ h[m[1].trim().toLowerCase()]=m[2].trim(); k++; }
+  if(k) body=lines.slice(k).join("\n");
+  return { h, body, anki:k>0 };
+}
+function detectSep(body){
+  const lines=body.split(/\r?\n/).filter(l=>l.trim()).slice(0,400);
+  if(!lines.length) return {sep:"\t", rowSep:"\n"};
+  const share=(fn)=>lines.filter(fn).length/lines.length;
+  // Quizlet can be told to put a custom mark between cards; one long line
+  // carrying many semicolons is that, not one card
+  if(lines.length<=2 && (body.match(/;/g)||[]).length>=3)
+    return { sep: /\t/.test(body)?"\t": / - /.test(body)?" - ":",", rowSep:";" };
+  if(share(l=>l.indexOf("\t")>=0)>=0.6) return {sep:"\t", rowSep:"\n"};
+  if(share(l=>/ [-\u2013\u2014] /.test(l))>=0.6){
+    const dash=[" - "," \u2013 "," \u2014 "].sort((a,b)=>share(l=>l.indexOf(b)>=0)-share(l=>l.indexOf(a)>=0))[0];
+    return {sep:dash, rowSep:"\n"};
+  }
+  if(share(l=>l.indexOf(";")>=0)>=0.6) return {sep:";", rowSep:"\n"};
+  if(share(l=>l.indexOf(",")>=0)>=0.6) return {sep:",", rowSep:"\n"};
+  if(share(l=>l.indexOf(":")>=0)>=0.6) return {sep:":", rowSep:"\n"};
+  return {sep:"\t", rowSep:"\n"};
+}
+function parse(text, opt){
+  opt=opt||{};
+  text=String(text||"").replace(/^\ufeff/,"");
+  if(text.length>MAX_TEXT) text=text.slice(0,MAX_TEXT);
+  const { h, body, anki } = readHeaders(text);
+  let sep, rowSep="\n";
+  if(opt.sep && opt.sep!=="auto") sep=SEP_NAMES[opt.sep]||opt.sep;
+  else if(h.separator){ const v=h.separator; sep=SEP_NAMES[v.toLowerCase()]||(v.length===1?v:"\t"); }
+  else { const d=detectSep(body); sep=d.sep; rowSep=d.rowSep; }
+  const html = h.html ? /^true$/i.test(h.html) : looksHTML(body);
+  const quotes = anki || sep==="," || sep===";";
+  /* columns Anki uses for its own bookkeeping, never the card's two faces */
+  const meta=new Set();
+  ["notetype column","deck column","guid column","tags column"].forEach(k=>{
+    const n=parseInt(h[k],10); if(n>0) meta.add(n-1); });
+  const rows=splitRows(body, sep, rowSep, quotes);
+  const out=[], dupe=new Set(); let skipped=0;
+  for(const r of rows){
+    const fields=r.filter((_,i)=>!meta.has(i)).map(x=>clean(x, html)).filter(x=>x);
+    if(fields.length<2){ if(r.join("").trim()) skipped++; continue; }
+    const c={f:fields[0], b:fields[1]};
+    const k=(c.f+"\u0001"+c.b).toLowerCase();
+    if(dupe.has(k)){ skipped++; continue; }
+    dupe.add(k); out.push(c);
+    if(out.length>=MAX_CARDS) break;
+  }
+  const flipped = opt.noOrient ? false : orient(out);
+  return { cards:out, skipped, flipped, source: anki?"anki":(opt.source||"text"),
+           deck: h.deck || "", sep };
+}
+/* A deck exported definition-first reads as a list of paragraphs to take apart.
+   The test is shape, not content: a term is a word or two, a definition is a
+   phrase, and when most cards have the phrase on the front, the deck is the
+   other way round. */
+const wordsIn=(s)=>String(s).split(/\s+/).filter(Boolean).length;
+function orient(cards){
+  let fw=0, bw=0;
+  cards.forEach(c=>{ const a=wordsIn(c.f), b=wordsIn(c.b);
+    if(a<=2 && b>=3) fw++; else if(b<=2 && a>=3) bw++; });
+  if(bw>=2 && bw>fw*1.5){ cards.forEach(c=>{ const t=c.f; c.f=c.b; c.b=t; }); return true; }
+  return false;
+}
+
+/* ==================================================================
+   2. THE LEXICON READS A GUEST WORD
+   ================================================================== */
+const PIDS=Object.keys(PARTS);
+const KIND_RANK={prefix:0, root:1, suffix:2};
+const bare=(id)=>AR.bareOf(id);
+/* how often each part appears in the verified corpus — when two readings of
+   one word are equally short, the familiar one is the one the game has taught */
+const FREQ={};
+Object.keys(TERMS).forEach(t=>(TERMS[t].build||[]).forEach(p=>{ FREQ[p]=(FREQ[p]||0)+1; }));
+const SPELLED={};
+Object.keys(TERMS).forEach(id=>{ SPELLED[String(TERMS[id].spell||id).toLowerCase()]=id; });
+
+/* the forms a card's front can take when the card is a word-part, not a word:
+   "cardi/o", "cardio", "-itis", "itis", "hypo-". A bare form under four
+   letters is only trusted when the card marks it as a part — "a", "my", "ot"
+   and "ia" are too short to be told from the start of something else. */
+const PART_FORM={};
+PIDS.forEach(id=>{
+  const p=PARTS[id];
+  const add=(f,marked)=>{ f=f.toLowerCase(); if(!f) return;
+    (PART_FORM[f+"|"+(marked?1:0)]=PART_FORM[f+"|"+(marked?1:0)]||[]).push(id); };
+  const b=bare(id);
+  [true,false].forEach(mk=>{
+    if(!mk && b.length<4) return;
+    add(b,mk);
+    if(p.kind==="root" && p.cv) add(b+p.cv,mk);
+    if(p.also) add(String(p.also).replace(/[\/\-\s]/g,""),mk);
+  });
+});
+function asPart(front){
+  const raw=String(front).toLowerCase().split(/\s*(?:,|;|\bor\b)\s*/)[0].trim();
+  if(!raw || /\s/.test(raw.replace(/\s*\/\s*/g,"/"))) return null;
+  const marked=/[\/\-]/.test(raw);
+  const f=raw.replace(/[\/\-\s]/g,"").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  if(!/^[a-z]+$/.test(f)) return null;
+  const hit=PART_FORM[f+"|"+(marked?1:0)];
+  if(!hit) return null;
+  /* a hyphen says where the part sits: "-ia" is a suffix, "a-" is a prefix */
+  const want = /^-/.test(raw) ? "suffix" : /-$/.test(raw) ? "prefix" : null;
+  const ids = want ? hit.filter(id=>PARTS[id].kind===want) : hit;
+  return ids.length ? ids[0] : null;
+}
+
+/* EVERY WAY THE PARTS COULD SPELL THIS WORD, checked by the game's own speller.
+   The search proposes; `wordOf` disposes — a reading is only kept if joining its
+   pieces with the two clauses the game teaches reproduces the word letter for
+   letter, so the Lexicon cannot read a guest word in a way it would never write
+   one. Order is prefixes, then roots, then at most one suffix. */
+function segment(word){
+  const w=word, out=[];
+  const build=[];
+  (function dfs(pos, stage){
+    if(out.length>=32) return;
+    if(pos===w.length){
+      if(build.length>=2 && PARTS[build[build.length-1]].kind!=="prefix"){
+        const spelt=AR.wordOf(build);
+        if(spelt && spelt.word===w) out.push(build.slice());
+      }
+      return;
+    }
+    if(build.length>=6 || stage>2) return;
+    const prev=pos>0?w[pos-1]:"";
+    for(const id of PIDS){
+      const p=PARTS[id], k=KIND_RANK[p.kind];
+      if(k<stage) continue;
+      const b=bare(id); if(!b) continue;
+      const forms=[b];
+      if(p.kind==="root" && p.cv) forms.push(b+p.cv);
+      // a vowel that meets its own twin across a junction is written once
+      if(prev && "aeiou".indexOf(prev)>=0 && b[0]===prev){ forms.push(b.slice(1));
+        if(p.kind==="root" && p.cv) forms.push(b.slice(1)+p.cv); }
+      const tried=new Set();
+      for(const f of forms){
+        if(!f || tried.has(f) || !w.startsWith(f,pos)) continue;
+        tried.add(f);
+        build.push(id); dfs(pos+f.length, k===2?3:k); build.pop();
+      }
+    }
+  })(0,0);
+  if(!out.length) return null;
+  const fam=(b)=>b.reduce((n,id)=>n+(FREQ[id]||0),0);
+  out.sort((a,b)=>a.length-b.length || fam(b)-fam(a));
+  return out[0];
+}
+/* Some of the word is in the Lexicon and some is not. Only the ends are
+   trusted — a prefix at the start, a suffix at the end, a root (with its
+   combining vowel, so four letters or more) right after the prefix — because a
+   part found in the middle of a word it does not belong to teaches the player
+   something false. Two-letter suffixes are never guessed at: -ia, -al and -ic
+   end too many words that have nothing to do with them. */
+/* -ant ends pregnant, infant and relevant; nothing about a word ending in it
+   says it is an agent that does something */
+const GENERIC_END=new Set(["ant"]);
+function partial(w){
+  const pieces=[]; let at=0;
+  const longest=(kind, test)=>PIDS.filter(id=>PARTS[id].kind===kind)
+    .map(id=>({id, f:test(id)})).filter(x=>x.f).sort((a,b)=>b.f.length-a.f.length)[0]||null;
+  const pre=longest("prefix", id=>{ const b=bare(id); return b.length>=3 && w.startsWith(b) && w.length>b.length+2 ? b : null; });
+  if(pre){ pieces.push({id:pre.id, at:0, len:pre.f.length}); at=pre.f.length; }
+  for(let guard=0; guard<3; guard++){
+    const root=longest("root", id=>{ const p=PARTS[id], b=bare(id);
+      const f=p.cv && w.startsWith(b+p.cv, at) ? b+p.cv : null;
+      return f && f.length>=(pieces.length?3:4) && w.length>at+f.length+1 ? f : null; });
+    if(!root) break;
+    pieces.push({id:root.id, at, len:root.f.length}); at+=root.f.length;
+  }
+  const suf=longest("suffix", id=>{ const b=bare(id);
+    return b.length>=3 && !GENERIC_END.has(id) && w.endsWith(b) && w.length-b.length>=Math.max(at,2) ? b : null; });
+  if(suf) pieces.push({id:suf.id, at:w.length-suf.f.length, len:suf.f.length});
+  return pieces.length ? pieces : null;
+}
+const CACHE=new Map();
+function analyse(front, opt){
+  const key=String(front)+(opt&&opt.noCorpus?"|x":"");
+  if(CACHE.has(key)) return CACHE.get(key);
+  let r={kind:"plain"};
+  const pid=asPart(front);
+  if(pid) r={kind:"part", id:pid};
+  else {
+    /* "gastritis (gas-TRY-tis)" and "Gastritis." are both the word gastritis */
+    const w=String(front).replace(/\([^)]*\)|\[[^\]]*\]/g," ").toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g,"").trim().replace(/[.,;:!?]+$/,"");
+    if(/^[a-z]{3,40}$/.test(w)){
+      const known=(!opt || !opt.noCorpus) && SPELLED[w];
+      const build=known ? TERMS[known].build.slice() : segment(w);
+      const spelt=build && AR.wordOf(build);
+      if(build && spelt && spelt.word===w) r={kind:"read", build, segs:spelt.segs, fused:spelt.fused, word:w, corpus:known||null};
+      else { const pc=partial(w); if(pc) r={kind:"some", pieces:pc, word:w}; }
+    }
+  }
+  if(CACHE.size>20000) CACHE.clear();
+  CACHE.set(key,r);
+  return r;
+}
+function tally(cards){
+  const t={read:0, part:0, some:0, plain:0, n:cards.length};
+  cards.forEach(c=>{ t[analyse(c.f).kind]++; });
+  return t;
+}
+
+/* ==================================================================
+   3. THE SHELF — decks in their own corner of storage
+   ================================================================== */
+let SHELF=null, writeFailing=false, writeT=null;
+function shelf(){
+  if(SHELF) return SHELF;
+  SHELF={v:1, decks:[]};
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){ const j=JSON.parse(raw); if(j && Array.isArray(j.decks)) SHELF={v:1, decks:j.decks.filter(okDeck).map(fixDeck)}; }
+  }catch(e){ SHELF={v:1, decks:[]}; }
+  return SHELF;
+}
+/* the same lesson as the save's conformSave: a deck torn or tampered with
+   costs that deck, never the shelf, and never the page */
+function okDeck(d){ return d && typeof d==="object" && typeof d.id==="string" && Array.isArray(d.cards); }
+function fixDeck(d){
+  return { id:d.id, name:String(d.name||"Untitled deck").slice(0,80), source:String(d.source||"text"),
+    added:+d.added||Date.now(), best:+d.best||0,
+    cards:d.cards.filter(c=>c && typeof c.f==="string" && typeof c.b==="string" && c.f && c.b)
+      .slice(0,MAX_CARDS).map(c=>({f:c.f.slice(0,600), b:c.b.slice(0,600), s:+c.s||0, r:+c.r||0})) };
+}
+function writeNow(){
+  clearTimeout(writeT); writeT=null;
+  let ok=true;
+  try{ localStorage.setItem(KEY, JSON.stringify(shelf())); }catch(e){ ok=false; }
+  if(!ok && !writeFailing){ writeFailing=true; toast("This browser is not keeping your decks — they will be gone when the page closes."); }
+  else if(ok) writeFailing=false;
+  return ok;
+}
+function writeSoon(){ clearTimeout(writeT); writeT=setTimeout(writeNow, 400); }
+function addDeck(name, cards, source){
+  const sh=shelf();
+  if(!cards || !cards.length) return null;
+  if(sh.decks.length>=MAX_DECKS){ toast(`The shelf holds ${MAX_DECKS} decks — remove one first.`); return null; }
+  const d=fixDeck({ id:"d"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    name: String(name||"").trim() || "Guest deck "+(sh.decks.length+1), source, added:Date.now(), cards });
+  sh.decks.unshift(d); writeNow();
+  return d;
+}
+function removeDeck(id){ const sh=shelf(); sh.decks=sh.decks.filter(d=>d.id!==id); writeNow(); }
+function getDeck(id){ return shelf().decks.find(d=>d.id===id)||null; }
+function flipDeck(id){ const d=getDeck(id); if(!d) return;
+  d.cards.forEach(c=>{ const t=c.f; c.f=c.b; c.b=t; c.s=0; c.r=0; }); writeNow(); }
+function summary(){ const sh=shelf(); return { decks:sh.decks.length, cards:sh.decks.reduce((n,d)=>n+d.cards.length,0) }; }
+
+/* ==================================================================
+   4. TEXT OUT — the verified Lexicon, in the shapes Anki and Quizlet import
+   ================================================================== */
+function partsLine(build, sepHTML){
+  return build.map(id=>`${PARTS[id].text} (${PARTS[id].mean})`).join(sepHTML?" + ":" + ");
+}
+function exportRows(scope){
+  scope=scope||"all";
+  const seen=new Set(E.seenParts ? E.seenParts() : []);
+  const weak=new Set(E.weakParts ? E.weakParts() : []);
+  const done=new Set((S().completedTerms)||[]);
+  const rows=[];
+  Object.keys(TERMS).forEach(id=>{
+    const T=TERMS[id]; const b=(T.build||[]).filter(p=>PARTS[p]);
+    if(!b.length || !T.def) return;
+    if(scope==="met" && !(done.has(id) || b.every(p=>seen.has(p)))) return;
+    if(scope==="shaky" && !b.some(p=>weak.has(p))) return;
+    const word=T.spell||id;
+    rows.push({ kind:"term", front:word,
+      back: `${esc(T.def)}<br><br>${esc(partsLine(b,true))}${T.note?`<br><small>${esc(T.note)}</small>`:""}`,
+      plain: `${T.def} \u2014 ${partsLine(b)}`,
+      tags:["remydee::term", "remydee::"+String(T.system||"general").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"")] });
+  });
+  PIDS.forEach(id=>{
+    const p=PARTS[id];
+    if(scope==="met" && !seen.has(id)) return;
+    if(scope==="shaky" && !weak.has(id)) return;
+    rows.push({ kind:"part", front:p.text,
+      back: `${esc(p.mean)}${PART_FACTS[id]?`<br><br><small>${PART_FACTS[id]}</small>`:""}`,
+      plain: p.mean, tags:["remydee::part", "remydee::"+p.kind] });
+  });
+  return rows;
+}
+/* a field that holds the separator, a quote or a line break is quoted, with
+   its quotes doubled — the one escaping rule Anki's importer reads */
+const ankiField=(s)=>{ s=String(s); return /[\t"\n\r]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; };
+function ankiText(scope){
+  const head=["#separator:tab","#html:true","#notetype:Basic","#deck:"+ANKI_DECK,"#tags column:3"];
+  return head.concat(exportRows(scope).map(r=>[esc(r.front), r.back, r.tags.join(" ")].map(ankiField).join("\t"))).join("\n")+"\n";
+}
+/* Quizlet's importer is "Tab between term and definition, new line between
+   cards", with no quoting at all — so a field can hold neither. */
+const qzField=(s)=>String(s).replace(/[\t\r\n]+/g," ").trim();
+function quizletText(scope){
+  return exportRows(scope).map(r=>qzField(r.front)+"\t"+qzField(plainOf(r.plain))).join("\n")+"\n";
+}
+function download(name, text){
+  try{
+    const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+    a.style.display="none"; document.body.appendChild(a); a.click();
+    setTimeout(()=>{ try{ URL.revokeObjectURL(a.href); }catch(e){} a.remove(); }, 800);
+    return true;
+  }catch(e){ return false; }
+}
+function copyText(text){
+  try{ if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(()=>true,()=>false); }catch(e){}
+  return Promise.resolve(false);
+}
+
+/* ==================================================================
+   5. ANKI, LIVE — the AnkiConnect add-on, when Anki is open
+   ================================================================== */
+/* AnkiConnect listens on the player's own machine. The request goes out as a
+   plain-text POST so the browser sends it without a preflight, and
+   `requestPermission` is the one action it accepts from any origin: Anki pops a
+   dialog and the player says yes there, so nobody has to edit a config file.
+   It waits for that click, which is why its timeout is long. */
+let acFetch=null;  // tests swap this; production uses window.fetch
+async function ac(action, params, wait){
+  const f=acFetch || (typeof window.fetch==="function" ? window.fetch.bind(window) : null);
+  if(!f) throw new Error("unreachable");
+  let ctrl=null, t=null;
+  try{ ctrl=new AbortController(); t=setTimeout(()=>ctrl.abort(), wait||15000); }catch(e){}
+  let res;
+  try{ res=await f(AC_URL, { method:"POST", body:JSON.stringify({action, version:6, params:params||{}}),
+                             signal: ctrl?ctrl.signal:undefined }); }
+  catch(e){ throw new Error("unreachable"); }
+  finally{ if(t) clearTimeout(t); }
+  let j; try{ j=await res.json(); }catch(e){ throw new Error("unreachable"); }
+  if(j && j.error) throw new Error(String(j.error));
+  return j ? j.result : null;
+}
+async function acOpen(){
+  const p=await ac("requestPermission", {}, 120000);
+  if(!p || p.permission!=="granted") throw new Error("denied");
+  if(p.requireApikey) throw new Error("apikey");
+  return p;
+}
+function acWhy(e){
+  const m=String(e && e.message || e);
+  if(m==="unreachable") return "Couldn't reach Anki. Open Anki with the AnkiConnect add-on (code 2055492159) and try again. Safari can't reach Anki from a web page — use the file export there.";
+  if(m==="denied") return "Anki said no. Allow this page in the dialog Anki shows, then try again.";
+  if(m==="apikey") return "Your AnkiConnect asks for an API key, which this page doesn't send. Use the file export instead.";
+  if(m==="nobasic") return "This Anki has no \u201cBasic\u201d note type to add cards with. Use the file export instead.";
+  return "Anki answered: "+m;
+}
+async function ankiDecks(){ await acOpen(); return ((await ac("deckNames"))||[]).slice().sort(); }
+async function ankiPull(name){
+  const q='deck:"'+String(name).replace(/(["\\])/g,"\\$1")+'"';
+  const ids=((await ac("findNotes",{query:q}))||[]).slice(0,MAX_CARDS);
+  const cards=[];
+  for(let i=0;i<ids.length;i+=500){
+    const info=(await ac("notesInfo",{notes:ids.slice(i,i+500)}))||[];
+    info.forEach(n=>{
+      const fs=Object.values((n&&n.fields)||{}).sort((a,b)=>(a.order||0)-(b.order||0))
+        .map(x=>clean(x&&x.value, true)).filter(Boolean);
+      if(fs.length>=2) cards.push({f:fs[0], b:fs[1]});
+    });
+  }
+  const flipped=orient(cards);
+  return { cards, flipped, total:ids.length };
+}
+async function ankiPush(scope){
+  await acOpen();
+  const models=(await ac("modelNames"))||[];
+  if(models.indexOf("Basic")<0) throw new Error("nobasic");
+  const fields=(await ac("modelFieldNames",{modelName:"Basic"}))||["Front","Back"];
+  await ac("createDeck",{deck:ANKI_DECK});
+  const notes=exportRows(scope).map(r=>({ deckName:ANKI_DECK, modelName:"Basic",
+    fields:{ [fields[0]||"Front"]:esc(r.front), [fields[1]||"Back"]:r.back },
+    tags:r.tags, options:{ allowDuplicate:false, duplicateScope:"deck" } }));
+  /* addNotes refuses the whole batch on one duplicate in newer AnkiConnects, so
+     ask first and send only what Anki says it can take: sending the Lexicon a
+     second time adds nothing and says so, rather than failing */
+  const can=(await ac("canAddNotes",{notes}))||[];
+  const fresh=notes.filter((n,i)=>can[i]);
+  if(fresh.length) await ac("addNotes",{notes:fresh});
+  return { added:fresh.length, skipped:notes.length-fresh.length };
+}
+
+/* ==================================================================
+   6. THE SHELF SCREEN
+   ================================================================== */
+const SRC_NAME={quizlet:"Quizlet", anki:"Anki", "anki-live":"Anki (live)", text:"Text", file:"File"};
+const KIND_NAME={read:"Reads in full", part:"A part it knows", some:"Partly read", plain:"Not in the Lexicon"};
+let UI={ deckId:null, src:"paste", scope:"all", live:null, game:null };
+
+function openShelf(){
+  const stage=AR.stageMode("deck");
+  AR.setCleanup(stopGame);
+  renderShelf(stage);
+}
+function backToShelf(){ stopGame(); openShelf(); }
+
+function renderShelf(stage){
+  stage.innerHTML="";
+  const wrap=el("div","guest");
+  wrap.innerHTML=`
+    <div class="gs-head">
+      <span class="eyebrow">Your own deck \u00b7 read through the Lexicon</span>
+      <h3>Guest Scroll</h3>
+      <p class="small muted">Bring a Quizlet or Anki deck. Every word its parts can spell, you take apart;
+        the rest you play as cards. Your deck stays yours \u2014 it never enters the Lexicon.</p>
+    </div>
+    <div class="gs-decks" id="gs-decks"></div>
+    <div class="gs-grid">
+      <section class="panel gs-in" aria-labelledby="gs-in-h">
+        <h4 id="gs-in-h">Bring a deck in</h4>
+        <div class="seg" id="gs-src" role="tablist"></div>
+        <div class="gs-src-body" id="gs-src-body"></div>
+      </section>
+      <section class="panel gs-out" aria-labelledby="gs-out-h">
+        <h4 id="gs-out-h">Take the Lexicon out</h4>
+        <div class="seg" id="gs-scope"></div>
+        <p class="small muted gs-count" id="gs-out-count"></p>
+        <div class="gs-actions">
+          <button class="btn sm" type="button" id="gs-anki-file">Anki file</button>
+          <button class="btn ghost sm" type="button" id="gs-quizlet">Quizlet text</button>
+          <button class="btn quiet sm" type="button" id="gs-anki-send">Send to Anki</button>
+        </div>
+        <p class="small muted gs-how" id="gs-out-how" aria-live="polite"></p>
+      </section>
+    </div>`;
+  stage.appendChild(wrap);
+  renderDecks();
+  renderSeg($('#gs-src'), [["paste","Paste"],["file","File"],["live","Anki, live"]], UI.src, (v)=>{ UI.src=v; renderSource(); });
+  renderSource();
+  renderSeg($('#gs-scope'), [["all","Everything"],["met","What I've met"],["shaky","Shaky parts"]], UI.scope, (v)=>{ UI.scope=v; renderOutCount(); });
+  renderOutCount();
+  $('#gs-anki-file').onclick=()=>{
+    const rows=exportRows(UI.scope); if(!rows.length) return say("#gs-out-how","Nothing in that set yet.");
+    Audio2.sfx.stamp();
+    const ok=download("RemyDee_Lexicon_"+UI.scope+".anki.txt", ankiText(UI.scope));
+    say("#gs-out-how", (ok?`${rows.length} cards saved. `:"")+"In Anki: File \u2192 Import, choose the file. Cards land in \u201cRemy Dee::Lexicon\u201d.");
+  };
+  $('#gs-quizlet').onclick=async ()=>{
+    const rows=exportRows(UI.scope); if(!rows.length) return say("#gs-out-how","Nothing in that set yet.");
+    Audio2.sfx.stamp();
+    const text=quizletText(UI.scope);
+    const copied=await copyText(text);
+    download("RemyDee_Lexicon_"+UI.scope+".quizlet.txt", text);
+    say("#gs-out-how", `${rows.length} cards ${copied?"copied":"saved"}. In Quizlet: Create \u2192 Import, paste \u2014 \u201cTab\u201d between term and definition, \u201cNew line\u201d between cards.`);
+  };
+  $('#gs-anki-send').onclick=async (ev)=>{
+    const b=ev.currentTarget; if(b.disabled) return;
+    b.disabled=true; say("#gs-out-how","Asking Anki\u2026 if a dialog opens there, allow it.");
+    try{ const r=await ankiPush(UI.scope); Audio2.sfx.chime();
+      say("#gs-out-how", r.added ? `${r.added} cards added to \u201c${ANKI_DECK}\u201d in Anki${r.skipped?` \u00b7 ${r.skipped} already there`:""}.`
+                                 : `Anki already has all ${r.skipped} of these.`);
+      if(r.added) FX.celebrate(2, b, {pal:"gold"}); }
+    catch(e){ Audio2.sfx.bad(); say("#gs-out-how", acWhy(e)); }
+    finally{ if(b.isConnected) b.disabled=false; }
+  };
+}
+function say(sel, text){ const n=$(sel); if(n) n.textContent=text; }
+function renderSeg(host, opts, cur, onPick){
+  if(!host) return; host.innerHTML="";
+  opts.forEach(([v,label])=>{
+    const b=el("button","seg-btn"+(v===cur?" on":"")); b.type="button"; b.textContent=label;
+    b.setAttribute("aria-pressed", v===cur?"true":"false");
+    b.onclick=()=>{ Audio2.sfx.clink(); host.querySelectorAll(".seg-btn").forEach(x=>{
+      x.classList.toggle("on", x===b); x.setAttribute("aria-pressed", x===b?"true":"false"); }); onPick(v); };
+    host.appendChild(b);
+  });
+}
+function renderOutCount(){
+  const rows=exportRows(UI.scope);
+  const t=rows.filter(r=>r.kind==="term").length, p=rows.length-t;
+  say("#gs-out-count", rows.length ? `${rows.length} verified cards \u00b7 ${t} terms, ${p} parts, each term with its breakdown.`
+                                   : UI.scope==="shaky" ? "No shaky parts \u2014 nothing to send." : "Nothing met yet. Play a little first.");
+}
+function renderDecks(){
+  const host=$('#gs-decks'); if(!host) return;
+  host.innerHTML="";
+  const sh=shelf();
+  if(!sh.decks.length){
+    host.innerHTML=`<p class="gs-empty small muted">No guest decks yet. Bring one in below.</p>`;
+    return;
+  }
+  sh.decks.forEach(d=>{
+    const t=tally(d.cards);
+    const row=el("div","gs-deck");
+    const pct=Math.round(100*t.read/Math.max(1,t.n));
+    row.innerHTML=`<div class="gs-deck-main">
+        <b class="gs-name"></b>
+        <span class="small muted">${esc(SRC_NAME[d.source]||"Text")} \u00b7 ${t.n} cards${d.best?` \u00b7 best ${d.best}`:""}</span>
+        <div class="gs-bar" role="img" aria-label="${t.read} read in full, ${t.part} parts it knows, ${t.some} partly read, ${t.plain} not in the Lexicon">
+          <i class="k-read" style="flex-grow:${t.read}"></i><i class="k-part" style="flex-grow:${t.part}"></i><i class="k-some" style="flex-grow:${t.some}"></i><i class="k-plain" style="flex-grow:${t.plain}"></i></div>
+        <span class="small gs-reads">The Lexicon reads <b>${t.read}</b> in full (${pct}%) and knows <b>${t.part}</b> as parts.</span>
+      </div>
+      <div class="gs-deck-act">
+        <button class="btn sm" type="button" data-act="play">Play</button>
+        <button class="btn ghost sm" type="button" data-act="look">Look inside</button>
+        <button class="btn quiet sm" type="button" data-act="drop">Remove</button>
+      </div>`;
+    $('.gs-name',row).textContent=d.name;
+    const play=row.querySelector('[data-act="play"]');
+    if(d.cards.length<MIN_PLAY){ play.disabled=true; play.title=`A round needs ${MIN_PLAY} cards`; }
+    play.onclick=()=>{ Audio2.sfx.stamp(); start(d.id); };
+    row.querySelector('[data-act="look"]').onclick=()=>{ Audio2.sfx.paper(); lookInside(d.id); };
+    const drop=row.querySelector('[data-act="drop"]');
+    drop.onclick=()=>{
+      if(drop.dataset.armed){ removeDeck(d.id); Audio2.sfx.paper(); renderDecks(); return; }
+      drop.dataset.armed="1"; drop.textContent="Remove it?";
+      setTimeout(()=>{ if(drop.isConnected){ delete drop.dataset.armed; drop.textContent="Remove"; } }, 3200);
+    };
+    host.appendChild(row);
+  });
+}
+function afterImport(res, name, source, where){
+  if(!res.cards.length){
+    say(where, res.skipped ? "No card in there had both a front and a back. Check the separator." : "Nothing to bring in.");
+    Audio2.sfx.bad(); return null;
+  }
+  const d=addDeck(name || res.deck, res.cards, source);
+  if(!d) return null;
+  const t=tally(d.cards);
+  Audio2.sfx.page();
+  say(where, `\u201c${d.name}\u201d: ${t.n} cards${res.skipped?` (${res.skipped} skipped)`:""}${res.flipped?", sides swapped to term-first":""}. The Lexicon reads ${t.read} in full.`);
+  renderDecks();
+  const first=$('#gs-decks .gs-deck'); if(first) FX.celebrate(t.read?2:1, first, {pal:"gold"});
+  return d;
+}
+function renderSource(){
+  const host=$('#gs-src-body'); if(!host) return;
+  host.innerHTML="";
+  if(UI.src==="paste"){
+    host.innerHTML=`
+      <input class="gloss-search gs-name-in" id="gs-name" type="text" maxlength="80" placeholder="Deck name" aria-label="Deck name">
+      <textarea class="gloss-search gs-paste" id="gs-paste" rows="7" spellcheck="false"
+        aria-label="Paste a deck" placeholder="gastritis&#9;inflammation of the stomach&#10;cardi/o&#9;heart"></textarea>
+      <div class="gs-sep"><span class="small muted">Between term and definition</span><div class="seg" id="gs-sep"></div></div>
+      <ul class="small muted gs-help">
+        <li><b>Quizlet:</b> open the set \u2192 \u22ef \u2192 Export \u2192 Copy text.</li>
+        <li><b>Anki:</b> File \u2192 Export \u2192 Notes in Plain Text.</li>
+      </ul>
+      <div class="gs-actions"><button class="btn sm" type="button" id="gs-paste-go">Bring it in</button>
+        <span class="small muted" id="gs-paste-peek" aria-live="polite"></span></div>`;
+    let sep="auto";
+    const peek=()=>{ const v=$('#gs-paste').value; if(!v.trim()){ say("#gs-paste-peek",""); return; }
+      const r=parse(v,{sep}); const t=tally(r.cards);
+      say("#gs-paste-peek", `${r.cards.length} cards \u00b7 ${t.read} the Lexicon can read`); };
+    renderSeg($('#gs-sep'), [["auto","Auto"],["tab","Tab"],["comma","Comma"],[" - ","Dash"]], sep, (v)=>{ sep=v; peek(); });
+    let pt=null; $('#gs-paste').oninput=()=>{ clearTimeout(pt); pt=setTimeout(peek, 220); };
+    $('#gs-paste-go').onclick=()=>{
+      const v=$('#gs-paste').value;
+      const res=parse(v,{sep, source: /\t/.test(v) && !/^#/m.test(v) ? "quizlet" : "text"});
+      const d=afterImport(res, $('#gs-name').value, res.source, "#gs-paste-peek");
+      if(d){ $('#gs-paste').value=""; $('#gs-name').value=""; }
+    };
+  } else if(UI.src==="file"){
+    host.innerHTML=`
+      <input type="file" id="gs-file" accept=".txt,.tsv,.csv,text/plain,text/csv,text/tab-separated-values" hidden>
+      <div class="gs-actions"><button class="btn sm" type="button" id="gs-file-go">Choose a file</button></div>
+      <ul class="small muted gs-help">
+        <li>A .txt, .tsv or .csv with one card per line.</li>
+        <li><b>Anki:</b> File \u2192 Export \u2192 Notes in Plain Text. An .apkg won't open here \u2014 export it as text, or use <b>Anki, live</b>.</li>
+        <li><b>Quizlet:</b> Export \u2192 Copy text, paste into a text file.</li>
+      </ul>
+      <p class="small muted" id="gs-file-say" aria-live="polite"></p>`;
+    const inp=$('#gs-file');
+    $('#gs-file-go').onclick=()=>inp.click();
+    inp.onchange=()=>{
+      const f=inp.files && inp.files[0]; if(!f) return;
+      if(/\.(apkg|colpkg)$/i.test(f.name)){ say("#gs-file-say","That's an Anki package. In Anki: File \u2192 Export \u2192 Notes in Plain Text, then bring that file in."); return; }
+      if(f.size>MAX_TEXT){ say("#gs-file-say","That file is larger than 4 MB \u2014 split the deck first."); return; }
+      const rd=new FileReader();
+      rd.onload=()=>{ const res=parse(String(rd.result||""),{source:"file"});
+        afterImport(res, f.name.replace(/\.[a-z0-9]+$/i,"").replace(/[._]+/g," "), res.source==="anki"?"anki":"file", "#gs-file-say"); inp.value=""; };
+      rd.onerror=()=>say("#gs-file-say","That file couldn't be read.");
+      rd.readAsText(f);
+    };
+  } else {
+    host.innerHTML=`
+      <p class="small muted">With Anki open and the <b>AnkiConnect</b> add-on installed (code 2055492159), this page can read a deck straight out of it. Anki will ask you to allow it once.</p>
+      <div class="gs-actions"><button class="btn sm" type="button" id="gs-live-go">Connect to Anki</button></div>
+      <div class="gs-live" id="gs-live" hidden>
+        <select class="gloss-search" id="gs-live-deck" aria-label="Anki deck"></select>
+        <div class="gs-actions"><button class="btn sm" type="button" id="gs-live-pull">Bring it in</button></div>
+      </div>
+      <p class="small muted" id="gs-live-say" aria-live="polite"></p>`;
+    $('#gs-live-go').onclick=async (ev)=>{
+      const b=ev.currentTarget; b.disabled=true; say("#gs-live-say","Asking Anki\u2026 if a dialog opens there, allow it.");
+      try{
+        const names=await ankiDecks();
+        const sel=$('#gs-live-deck'); if(!sel) return;
+        sel.innerHTML=""; names.forEach(n=>{ const o=document.createElement("option"); o.value=n; o.textContent=n; sel.appendChild(o); });
+        $('#gs-live').hidden=false; say("#gs-live-say", `${names.length} decks in Anki.`); Audio2.sfx.clink();
+      }catch(e){ Audio2.sfx.bad(); say("#gs-live-say", acWhy(e)); }
+      finally{ if(b.isConnected) b.disabled=false; }
+    };
+    $('#gs-live-pull').onclick=async (ev)=>{
+      const b=ev.currentTarget, name=$('#gs-live-deck').value; if(!name) return;
+      b.disabled=true; say("#gs-live-say", `Reading \u201c${name}\u201d\u2026`);
+      try{ const r=await ankiPull(name);
+        afterImport({cards:r.cards, skipped:Math.max(0,r.total-r.cards.length), flipped:r.flipped}, name.split("::").pop(), "anki-live", "#gs-live-say"); }
+      catch(e){ Audio2.sfx.bad(); say("#gs-live-say", acWhy(e)); }
+      finally{ if(b.isConnected) b.disabled=false; }
+    };
+  }
+}
+
+/* LOOK INSIDE is the honest answer to "what did the game make of my deck?" —
+   every card, what the Lexicon read in it, and where its reading stops. */
+function lookInside(id){
+  const d=getDeck(id); if(!d) return backToShelf();
+  const stage=$('#arcade-stage'); if(!stage) return;
+  stage.innerHTML="";
+  const t=tally(d.cards);
+  const wrap=el("div","guest");
+  wrap.innerHTML=`
+    <div class="gs-head"><span class="eyebrow">Look inside</span><h3 class="gs-name"></h3>
+      <p class="small muted">${t.n} cards \u00b7 ${t.read} read in full \u00b7 ${t.part} parts it knows \u00b7 ${t.some} partly read \u00b7 ${t.plain} not in the Lexicon</p></div>
+    <div class="gs-actions">
+      <button class="btn ghost sm" type="button" id="gs-li-back">\u2190 Shelf</button>
+      <button class="btn quiet sm" type="button" id="gs-li-flip">Swap sides</button>
+      <div class="seg" id="gs-li-filter"></div>
+    </div>
+    <ol class="gs-list" id="gs-list"></ol>
+    <div class="gs-actions"><button class="btn ghost sm" type="button" id="gs-li-more" hidden>Show more</button></div>`;
+  stage.appendChild(wrap);
+  $('.gs-name',wrap).textContent=d.name;
+  $('#gs-li-back').onclick=()=>{ Audio2.sfx.paper(); backToShelf(); };
+  $('#gs-li-flip').onclick=()=>{ flipDeck(id); Audio2.sfx.paper(); lookInside(id); };
+  let filter="all", shown=0;
+  const list=$('#gs-list'), more=$('#gs-li-more');
+  const rowsFor=()=>d.cards.filter(c=>filter==="all" || analyse(c.f).kind===filter);
+  const page=()=>{
+    const rows=rowsFor(); const end=Math.min(rows.length, shown+200);
+    for(let i=shown;i<end;i++) list.appendChild(cardRow(rows[i]));
+    shown=end; more.hidden = shown>=rows.length;
+  };
+  renderSeg($('#gs-li-filter'), [["all","All"],["read","Reads"],["part","Parts"],["some","Partly"],["plain","Not read"]], filter,
+    (v)=>{ filter=v; shown=0; list.innerHTML=""; page(); });
+  more.onclick=page;
+  page();
+}
+function cardRow(c){
+  const a=analyse(c.f);
+  const li=el("li","gs-card k-"+a.kind);
+  li.innerHTML=`<div class="gs-card-top"><b class="gs-front"></b><span class="gs-kind">${KIND_NAME[a.kind]}</span></div>
+    <div class="gs-read"></div><div class="gs-yours small muted"></div>`;
+  $('.gs-front',li).textContent=c.f;
+  $('.gs-read',li).appendChild(readingOf(a, c.f));
+  $('.gs-yours',li).textContent="Your card: "+c.b;
+  return li;
+}
+/* the reading itself, as nodes — the part names and meanings are the game's
+   own verified text; the word around them is the player's, set as text */
+function readingOf(a, front){
+  const box=el("div","gs-pieces");
+  /* a piece is named in the Lexicon's own notation — cardi/o, -itis — not by
+     the letters it left in this word, because "TIS = inflammation" teaches the
+     junction backwards */
+  const piece=(id)=>{ const p=PARTS[id]; const s=el("span","gs-piece k-"+p.kind);
+    s.innerHTML=`<b></b><i></i>`; s.firstChild.textContent=p.text; s.lastChild.textContent=p.mean; return s; };
+  if(a.kind==="read") a.segs.forEach((sg,i)=>{ if(i) box.appendChild(el("span","gs-plus","+")); box.appendChild(piece(sg.id)); });
+  else if(a.kind==="part"){ box.appendChild(piece(a.id)); }
+  else if(a.kind==="some"){
+    const w=a.word; let at=0;
+    a.pieces.forEach(pc=>{
+      if(pc.at>at){ const g=el("span","gs-gap"); g.textContent=w.slice(at,pc.at).toUpperCase(); g.title="Not in the Lexicon"; box.appendChild(g); }
+      box.appendChild(piece(pc.id)); at=pc.at+pc.len;
+    });
+    if(at<w.length){ const g=el("span","gs-gap"); g.textContent=w.slice(at).toUpperCase(); g.title="Not in the Lexicon"; box.appendChild(g); }
+    /* only the ends of the word were read, and a part at the end of a word does
+       not always mean what it means elsewhere — glaucoma is not a tumour */
+    const h=el("div","small muted gs-hedge"); h.textContent="Only its ends look like parts the Lexicon knows \u2014 check them against your card.";
+    box.appendChild(h);
+  } else { const s=el("span","small muted"); s.textContent="No part of this is in the Lexicon yet."; box.appendChild(s); }
+  return box;
+}
+
+/* ==================================================================
+   7. PLAYING A GUEST DECK
+   Two shapes of round, both under five words:
+     CUT   a word the Lexicon reads: tap every seam between its pieces
+     READ  any card: pick its own definition from the deck's others
+   The cut is the transfer promise played straight — a word the player was
+   never taught, broken on the parts they were. The reveal after either names
+   each verified piece and then the player's own card, labelled as theirs.
+   ================================================================== */
+function stopGame(){
+  const G=UI.game; if(!G) return;
+  G.over=true; (G.timers||[]).forEach(clearTimeout); G.timers=[];
+  if(G.key) window.removeEventListener("keydown", G.key);
+  UI.game=null;
+  if(writeT) writeNow();
+}
+function weightOf(c){
+  const a=analyse(c.f);
+  const base={read:3, part:2.4, some:1.4, plain:1}[a.kind];
+  const miss=(c.s-c.r)/(c.s+1);
+  return base*(1+Math.max(0,miss)*1.6+(c.s?0:0.5));
+}
+function draw(cards, n){
+  const pool=cards.map(c=>({c, w:weightOf(c)})), out=[];
+  while(out.length<n && pool.length){
+    const sum=pool.reduce((s,x)=>s+x.w,0); let r=Math.random()*sum, i=0;
+    for(;i<pool.length-1;i++){ r-=pool[i].w; if(r<=0) break; }
+    out.push(pool.splice(i,1)[0].c);
+  }
+  return out;
+}
+/* Wrong answers come from the player's own deck, and never two that say the
+   same thing — two cards with the same back are two right answers, not a
+   question. The same kind of card is preferred, so a part's meaning is set
+   against other parts' meanings and a word's definition against words'. */
+function optionsFor(card, deck){
+  const key=(s)=>s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const mine=key(card.b), kind=analyse(card.f).kind==="part"?"part":"word";
+  const seen=new Set([mine]), same=[], other=[];
+  shuffle(deck.cards).forEach(c=>{
+    if(c===card) return; const k=key(c.b); if(!k || seen.has(k)) return;
+    if(key(c.f)===key(card.f)) return;
+    seen.add(k); ((analyse(c.f).kind==="part"?"part":"word")===kind ? same : other).push(c.b);
+  });
+  const wrong=same.concat(other).slice(0,3);
+  return shuffle([{t:card.b, ok:true}].concat(wrong.map(t=>({t, ok:false}))));
+}
+const trim=(s,n)=>{ s=String(s); return s.length>n ? s.slice(0,n-1).trim()+"\u2026" : s; };
+
+let lastDeck=null;
+function replay(){ if(lastDeck && getDeck(lastDeck)) start(lastDeck); else openShelf(); }
+function start(id){
+  const d=getDeck(id); if(!d || d.cards.length<MIN_PLAY) return openShelf();
+  lastDeck=id;
+  const stage=AR.stageMode("deck");
+  AR.setCleanup(stopGame);
+  const picks=draw(d.cards, Math.min(SESSION, d.cards.length));
+  const G=UI.game={ deck:d, picks, i:-1, score:0, streak:0, right:0, cut:0, read:0, over:false, timers:[], busy:false, round:null };
+  stage.innerHTML=`
+    <div class="guest-play">
+      <div class="ar-hud">
+        <span class="ar-chip">Score <b id="gs-score">0</b></span>
+        <span class="ar-chip">Card <b id="gs-n">1</b>/${picks.length}</span>
+        <span class="ar-chip ar-flow" id="gs-streak">Streak \u00d70</span>
+      </div>
+      <div class="ar-ask" id="gs-ask"></div>
+      <div class="forge"><div class="fg-hearth" id="gs-hearth"><div class="fg-billet" id="gs-billet"></div></div></div>
+      <div class="trial-opts gs-opts" id="gs-opts"></div>
+      <div class="gs-reveal" id="gs-reveal" aria-live="polite"></div>
+      <div class="gs-actions gs-next-row"><button class="btn" type="button" id="gs-next" hidden>Next \u2192</button></div>
+      <p class="small muted gs-whose">Pieces from the Lexicon \u00b7 definitions from your deck, <span class="gs-dname"></span></p>
+    </div>`;
+  $('.gs-dname',stage).textContent="\u201c"+d.name+"\u201d";
+  $('#gs-next').onclick=next;
+  G.key=(e)=>{
+    if(G.over || UI.game!==G) return;
+    if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    const n=parseInt(e.key,10);
+    if(n>=1 && n<=4 && G.round && G.round.kind==="read" && !G.busy){ const b=$$opts()[n-1]; if(b) b.click(); }
+    else if((e.key==="Enter"||e.key===" ") && !$('#gs-next').hidden){ e.preventDefault(); next(); }
+  };
+  window.addEventListener("keydown", G.key);
+  next();
+}
+const $$opts=()=>Array.from(document.querySelectorAll('#gs-opts .trial-opt'));
+function later(fn, ms){ const G=UI.game; if(!G) return; const t=setTimeout(()=>{ if(!G.over && UI.game===G) fn(); }, ms); G.timers.push(t); }
+function next(){
+  const G=UI.game; if(!G || G.over) return;
+  G.i++;
+  if(G.i>=G.picks.length) return finish();
+  G.busy=false;
+  const card=G.picks[G.i], a=analyse(card.f);
+  say("#gs-n", String(G.i+1));
+  $('#gs-next').hidden=true; $('#gs-reveal').innerHTML=""; $('#gs-opts').innerHTML="";
+  /* every other readable word is cut rather than read, starting with a cut —
+     so a deck the Lexicon reads well is mostly taken apart, which is the point */
+  const canCut = a.kind==="read" && !a.fused && a.segs.length>=2;
+  G.cuts=(G.cuts||0);
+  const cut = canCut && (G.cuts===0 || G.i%2===0);
+  G.round = cut ? {kind:"cut", card, a, cuts:[], found:[], missed:false} : {kind:"read", card, a};
+  if(cut){ G.cuts++; renderCut(); } else renderRead();
+}
+function renderCut(){
+  const G=UI.game, r=G.round, w=r.a.word;
+  let n=0; r.cuts=[]; r.a.segs.forEach((sg,i)=>{ n+=sg.text.length; if(i<r.a.segs.length-1) r.cuts.push(n); });
+  $('#gs-ask').innerHTML=`<span class="ar-kind">Cut it into its pieces.</span>`;
+  $('#gs-hearth').hidden=false; $('#gs-opts').hidden=true;
+  const host=$('#gs-billet'); host.innerHTML="";
+  const letters=el("div","fg-letters");
+  for(let i=0;i<w.length;i++){
+    if(i>0){
+      const c=el("button","fg-cut"+(r.found.indexOf(i)>=0?" done":"")); c.type="button";
+      c.setAttribute("aria-label","Cut after letter "+i);
+      c.onclick=()=>onCut(i);
+      letters.appendChild(c);
+    }
+    const L=el("span","ltr"); L.textContent=w[i].toUpperCase(); letters.appendChild(L);
+  }
+  host.appendChild(letters);
+}
+function onCut(i){
+  const G=UI.game; if(!G || G.busy) return;
+  const r=G.round; if(!r || r.kind!=="cut" || r.found.indexOf(i)>=0) return;
+  if(r.cuts.indexOf(i)>=0){
+    r.found.push(i); Audio2.sfx.clink(); FX.buzz(10); renderCut();
+    if(r.found.length===r.cuts.length) resolve(!r.missed);
+    return;
+  }
+  // a cut through the middle of a piece is not knowing where that piece ends
+  let n=0, hit=r.a.segs[r.a.segs.length-1].id;
+  for(const sg of r.a.segs){ n+=sg.text.length; if(i<n){ hit=sg.id; break; } }
+  if(!r.missed && QE) QE.record([hit], false);
+  r.missed=true; G.streak=0; streakChip();
+  Audio2.sfx.bad(); FX.buzz(20);
+  const h=$('#gs-billet'); if(h){ h.classList.remove("crack"); void h.offsetWidth; h.classList.add("crack"); }
+  $('#gs-reveal').innerHTML=""; const m=el("div","gs-miss");
+  m.innerHTML=`The cut falls inside <b></b> = <i></i>`;
+  m.querySelector("b").textContent=PARTS[hit].text; m.querySelector("i").textContent=PARTS[hit].mean;
+  $('#gs-reveal').appendChild(m);
+}
+function renderRead(){
+  const G=UI.game, r=G.round;
+  $('#gs-hearth').hidden=true; $('#gs-opts').hidden=false;
+  const ask=$('#gs-ask'); ask.innerHTML=`<span class="ar-kind">What does it mean?</span><span class="gs-term"></span>`;
+  $('.gs-term',ask).textContent=r.card.f;
+  r.opts=optionsFor(r.card, G.deck);
+  const host=$('#gs-opts'); host.innerHTML="";
+  r.opts.forEach((o,k)=>{
+    const b=el("button","trial-opt"); b.type="button"; b.textContent=trim(o.t,170);
+    b.setAttribute("aria-keyshortcuts", String(k+1));
+    b.onclick=()=>pickOpt(b,o);
+    host.appendChild(b);
+  });
+}
+function pickOpt(b,o){
+  const G=UI.game; if(!G || G.busy) return;
+  const r=G.round;
+  $$opts().forEach((x,k)=>{ x.disabled=true; if(r.opts[k].ok){ x.classList.add("right"); x.dataset.state="yours"; } });
+  if(!o.ok){ b.classList.add("wrong"); b.dataset.state="not this"; }
+  resolve(o.ok);
+}
+/* What a guest round writes back, and where. A card the Lexicon reads is the
+   game's own parts in a new arrangement, so those parts go to the mastery model
+   like any other answer; a card it cannot read is the player's alone, and it
+   only moves that card's own tally. */
+function resolve(ok){
+  const G=UI.game; if(!G || G.busy) return;
+  G.busy=true;
+  const r=G.round, a=r.a, c=r.card;
+  c.s=(c.s||0)+1; if(ok) c.r=(c.r||0)+1; writeSoon();
+  const ids = a.kind==="read" ? a.build : a.kind==="part" ? [a.id] : [];
+  if(QE && ids.length && !(r.kind==="cut" && r.missed)) QE.record(ids, ok);
+  if(r.kind==="cut") G.cut++; else G.read++;
+  if(ok){
+    G.right++; G.streak++;
+    const gain=10*Math.min(5,G.streak) + (r.kind==="cut"?5:0);
+    G.score+=gain; say("#gs-score", String(G.score));
+    Audio2.sfx[r.kind==="cut"?"stamp":"great"]();
+    if(Audio2.sfx.chain && r.kind==="cut") try{ Audio2.sfx.chain(Math.min(4,G.streak)); }catch(e){}
+    const from = r.kind==="cut" ? $('#gs-billet') : $('#gs-opts .trial-opt.right');
+    if(from) FX.celebrate(G.streak>=5?2:1, from, {pal:"gold"});
+    if(G.streak===5) FX.swell(1, 320);
+  } else {
+    G.streak=0; Audio2.sfx.bad(); FX.buzz(22);
+  }
+  streakChip();
+  if(r.kind==="cut"){
+    const host=$('#gs-billet'); if(host){ host.innerHTML=""; const wd=el("div","fg-word stamped"); wd.textContent=a.word.toUpperCase(); host.appendChild(wd); }
+  }
+  revealCard(c, a, ok);
+  $('#gs-next').hidden=false;
+  try{ $('#gs-next').focus({preventScroll:true}); }catch(e){}
+}
+function streakChip(){ const G=UI.game; if(!G) return; say("#gs-streak", "Streak \u00d7"+G.streak);
+  const s=$('#gs-streak'); if(s) s.classList.toggle("hot", G.streak>=3); }
+function revealCard(c, a, ok){
+  const box=$('#gs-reveal'); if(!box) return;
+  box.innerHTML="";
+  if(a.kind!=="plain") box.appendChild(readingOf(a, c.f));
+  const y=el("div","gs-yours");
+  y.innerHTML=`<span class="gs-label">Your card</span> <b class="gs-yf"></b> <span class="gs-yb"></span>`;
+  $('.gs-yf',y).textContent=c.f; $('.gs-yb',y).textContent="\u2014 "+c.b;
+  box.appendChild(y);
+  if(a.kind==="part" && PARTS[a.id]){
+    const v=el("div","small muted gs-verified");
+    v.textContent=`The Lexicon has ${PARTS[a.id].text} as \u201c${PARTS[a.id].mean}\u201d.`;
+    box.appendChild(v);
+  }
+}
+function finish(){
+  const G=UI.game; if(!G) return;
+  const d=G.deck, n=G.picks.length;
+  if(G.score>(d.best||0)) d.best=G.score;
+  writeNow();
+  const stage=$('#arcade-stage');
+  const score=G.score, right=G.right, cut=G.cut;
+  stopGame();
+  AR.endCard(stage, "deck", score,
+    `${right}/${n} right \u00b7 ${cut} word${cut===1?"":"s"} taken apart on the Lexicon's own parts`);
+  /* "Training Hall" on the end card goes to the menu; the shelf is one more
+     door, because the next thing a player wants after a guest round is usually
+     another deck, not another mode */
+  const acts=stage && stage.querySelector('.ar-actions');
+  if(acts){ const b=el("button","btn ghost","Guest Scroll"); b.type="button"; b.id="ar-shelf";
+    b.onclick=()=>{ Audio2.sfx.paper(); openShelf(); }; acts.appendChild(b); }
+}
+
+window.__RD_DECK = { openShelf, start, replay, summary,
+  parse, analyse, tally, segment, partial, clean, exportRows, ankiText, quizletText,
+  addDeck, removeDeck, getDeck, flipDeck, shelf:()=>shelf(),
+  ankiDecks, ankiPull, ankiPush, acWhy,
+  KEY, _setFetch:(f)=>{ acFetch=f; }, _reload:()=>{ SHELF=null; CACHE.clear(); return shelf(); },
+  _game:()=>UI.game, _optionsFor:optionsFor, _flush:writeNow };
 })();
 </script>
 

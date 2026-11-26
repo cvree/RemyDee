@@ -22,7 +22,7 @@ loaded but **every use is behind a feature detect with a working fallback** —
 and the CDN is blocked in the dev container, so you always test the offline
 path whether you mean to or not.
 
-Modules talk through globals: `window.__RD_DATA`, `__RD_ENG`, `__RD_QE`,
+Modules talk through globals: `window.__RD_DATA`, `__RD_ENG`, `__RD_QE`, `__RD_DECK`,
 `__RD_FX`/`window.FX`, `__RD_MG`, `__RD_SCREENS`, `__RD_PREP`, `__RD_MISSION`,
 `__RD_ARCADE`, `__RD_META`, `__RD_MODAL`. Prefer adding to a module over
 editing across blocks.
@@ -58,10 +58,10 @@ to two columns.
 ```
 npm install jsdom playwright          # node_modules is gitignored
 node syntaxcheck.js                   # parses all 10 script blocks
-for t in 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43; do node test$t.js | tail -1; done
+for t in 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44; do node test$t.js | tail -1; done
 ```
 
-37 jsdom suites, **1605 assertions, zero window errors**.
+38 jsdom suites, **1715 assertions, zero window errors**.
 
 **The old `test36` flake is fixed.** It was a Hall bug, as suspected:
 `startMode` installed a new mode's cleanup over the old one's without calling it,
@@ -461,6 +461,21 @@ promoted while the camera runs); **any screen change mid-swell killed the camera
 for the rest of the session and left the frame zoomed** (it ran on the
 per-screen raf registry; it keeps its own loop now); and `clickSpark` and the
 Rune Forge's sparks were DOM nodes by the dozen. `test42` guards all of it.
+
+**14. Quizlet and Anki, in and out.** See `docs/GUEST_PASS.md`. A new block,
+`window.__RD_DECK`, after the Hall's block. Decks come in from Quizlet's export
+text, Anki's Notes in Plain Text (headers, HTML, cloze, quoted fields), any
+.txt/.tsv/.csv, or live through AnkiConnect. The verified Lexicon goes out as
+an Anki import file, Quizlet import text, or straight into Anki. The rule it is
+written to is North Star 7: a guest card is never verified, so it never enters
+the corpus. Each card is read through the game's own parts, and a reading is
+kept only if `wordOf` re-spells it letter for letter. The search alone recovers
+all 78 corpus builds. Readable cards are cut on the forge's anvil and train the
+real parts in the mastery model. Unreadable ones play as recall and touch only
+their own tally. The shelf lives under its own storage key, so *Start over*
+keeps it. Imported text is never markup. The Hall menu grew a full-width fifth
+strip (`.ac-guest`), and `test36` counts the square of four without it.
+`test44` covers all of it.
 
 ### What is left — verified, not speculation
 
