@@ -58,10 +58,10 @@ to two columns.
 ```
 npm install jsdom playwright          # node_modules is gitignored
 node syntaxcheck.js                   # parses all 10 script blocks
-for t in 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44; do node test$t.js | tail -1; done
+for t in 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45; do node test$t.js | tail -1; done
 ```
 
-38 jsdom suites, **1715 assertions, zero window errors**.
+39 jsdom suites, **1741 assertions, zero window errors**.
 
 **The old `test36` flake is fixed.** It was a Hall bug, as suspected:
 `startMode` installed a new mode's cleanup over the old one's without calling it,
@@ -476,6 +476,13 @@ their own tally. The shelf lives under its own storage key, so *Start over*
 keeps it. Imported text is never markup. The Hall menu grew a full-width fifth
 strip (`.ac-guest`), and `test36` counts the square of four without it.
 `test44` covers all of it.
+
+**15. Waiting is not teaching.** See `docs/QUICK_PASS.md`. A first road, played
+by a bot that answers instantly, went from 74 seconds to 49 and from 60 presses
+to 23; everything cut was the game's own waiting or a screen in the way. Use
+`FX.beat(ms, fn)`, never a bare `setTimeout`, for any pause the player has to sit
+through: it can be cut short by a press. `startChapter` goes straight to the
+first word and `openChapter` still shows the brief. `test45` guards it.
 
 ### What is left — verified, not speculation
 

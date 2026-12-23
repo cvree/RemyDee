@@ -254,7 +254,7 @@ html[data-motion="reduced"] .no-reduce{display:none !important;}
    every route read as a page swap rather than a cut. swap() adds it now, and
    the keyframe moves far enough to be seen — the old one animated scale(.995),
    which on a 1320px frame is three pixels. */
-.screen.active.plainshow{animation:screenIn .42s var(--ease);}
+.screen.active.plainshow{animation:screenIn .24s var(--ease);}
 @keyframes screenIn{
   0%  {opacity:0;transform:scale(1.028) translateY(9px);filter:blur(2px);}
   55% {opacity:1;filter:blur(0);}
@@ -515,7 +515,7 @@ h1,h2,h3{font-family:var(--font-cal);font-weight:700;line-height:1.12;color:var(
 .blur-in.rb-in{opacity:1;filter:blur(0);transform:none;transition:opacity .6s var(--ease),filter .6s,transform .6s var(--ease);}
 /* AnimatedList stagger */
 .al-item{opacity:0;transform:translateY(16px);}
-.al-item.al-in{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease);}
+.al-item.al-in{opacity:1;transform:none;transition:opacity .26s var(--ease),transform .26s var(--ease);}
 
 /* ============================================================
    Screen transition overlay (ink wash / scroll / seal / mist)
@@ -2811,7 +2811,7 @@ html[data-motion="reduced"] .chest-rays{animation:none;}
   background:linear-gradient(100deg,rgba(243,236,216,.96),rgba(226,213,184,.94));
   border:1px solid var(--gold);border-radius:var(--r-sm);
   opacity:0;transform:translateY(14px) scale(.96);
-  animation:lootIn .5s var(--ease-back) forwards;}
+  animation:lootIn .3s var(--ease-back) forwards;}
 @keyframes lootIn{to{opacity:1;transform:none;}}
 html[data-motion="reduced"] .loot-row{animation:none;opacity:1;transform:none;}
 .loot-row.rare{border-color:var(--cinnabar);box-shadow:0 0 22px rgba(181,50,43,.32);}
@@ -3108,10 +3108,10 @@ html.mg-open #frame::after{opacity:0;transition:opacity .3s var(--ease);}
   from{opacity:0;transform:scaleX(0);}
   to{opacity:1;transform:scaleX(1);}
 }
-.staged .section-head>.eyebrow{animation:stageIn .5s var(--ease) both;animation-delay:.04s;}
+.staged .section-head>.eyebrow{animation:stageIn .25s var(--ease) both;animation-delay:.02s;}
 .staged .section-head>h1,
-.staged .section-head>h2{animation:stageIn .55s var(--ease) both;animation-delay:.11s;}
-.staged .section-head>.divider{animation:stageRule .72s var(--ease) both;animation-delay:.2s;
+.staged .section-head>h2{animation:stageIn .28s var(--ease) both;animation-delay:.06s;}
+.staged .section-head>.divider{animation:stageRule .36s var(--ease) both;animation-delay:.10s;
   transform-origin:left center;}
 
 /* The body of a screen, one block at a time. These are the five wrappers the
@@ -3124,21 +3124,21 @@ html.mg-open #frame::after{opacity:0;transition:opacity .3s var(--ease);}
 .staged .diff-wrap>.build-controls,
 .staged .brief-wrap>*,
 .staged .result-wrap>*,
-.staged .arcade-grid>*{animation:stageIn .5s var(--ease) both;}
+.staged .arcade-grid>*{animation:stageIn .25s var(--ease) both;}
 .staged .hub-grid>div>*:nth-child(1),.staged .hub-grid>aside>*:nth-child(1),
 .staged .diff-grid>*:nth-child(1),.staged .brief-wrap>*:nth-child(1),
-.staged .result-wrap>*:nth-child(1),.staged .arcade-grid>*:nth-child(1){animation-delay:.20s;}
+.staged .result-wrap>*:nth-child(1),.staged .arcade-grid>*:nth-child(1){animation-delay:.10s;}
 .staged .hub-grid>div>*:nth-child(2),.staged .hub-grid>aside>*:nth-child(2),
 .staged .diff-grid>*:nth-child(2),.staged .brief-wrap>*:nth-child(2),
-.staged .result-wrap>*:nth-child(2),.staged .arcade-grid>*:nth-child(2){animation-delay:.27s;}
+.staged .result-wrap>*:nth-child(2),.staged .arcade-grid>*:nth-child(2){animation-delay:.14s;}
 .staged .hub-grid>div>*:nth-child(3),.staged .hub-grid>aside>*:nth-child(3),
 .staged .diff-grid>*:nth-child(3),.staged .brief-wrap>*:nth-child(3),
-.staged .result-wrap>*:nth-child(3),.staged .arcade-grid>*:nth-child(3){animation-delay:.34s;}
+.staged .result-wrap>*:nth-child(3),.staged .arcade-grid>*:nth-child(3){animation-delay:.17s;}
 .staged .hub-grid>div>*:nth-child(n+4),.staged .hub-grid>aside>*:nth-child(n+4),
 .staged .diff-grid>*:nth-child(n+4),.staged .brief-wrap>*:nth-child(n+4),
-.staged .result-wrap>*:nth-child(n+4),.staged .arcade-grid>*:nth-child(n+4){animation-delay:.41s;}
-.staged .diff-wrap>.diff-lede{animation-delay:.22s;}
-.staged .diff-wrap>.build-controls{animation-delay:.40s;}
+.staged .result-wrap>*:nth-child(n+4),.staged .arcade-grid>*:nth-child(n+4){animation-delay:.20s;}
+.staged .diff-wrap>.diff-lede{animation-delay:.11s;}
+.staged .diff-wrap>.build-controls{animation-delay:.20s;}
 /* A player who has asked for less motion has asked for the screen to be there
    when they look at it. The global reduced-motion rule crushes the duration to
    a millisecond, which would strobe eight panels; this removes the entrance
@@ -3395,6 +3395,34 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
   padding:10px calc(var(--gutter) + max(0px, (100% - 2 * var(--gutter) - var(--shell)) / 2));
   box-shadow:0 1px 0 rgba(216,189,132,.16) inset, 0 10px 30px -12px rgba(0,0,0,.75);
 }
+
+/* ---------- THE QUICK PASS: the way forward, and the keys for it ---------- */
+.hub-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:0 0 22px;}
+.vigil-leave{display:flex;justify-content:center;margin-top:14px;}
+.tt-go{margin-top:8px;font-size:.8rem;opacity:.72;}
+.intro-tale{margin-top:16px;text-align:left;}
+.intro-tale summary{cursor:pointer;text-align:center;min-height:44px;line-height:44px;}
+/* The way on is always on screen. Both of these pages are taller than the window
+   and kept their one important button at the foot of the scroll. */
+.intro-wrap .title-actions,
+.result-wrap>.build-controls{position:sticky;bottom:0;z-index:6;padding:12px 0 14px;
+  background:linear-gradient(0deg,rgba(239,230,207,.96) 62%,rgba(239,230,207,0));}
+/* the bar spans the page: as wide as its buttons it read as a stray pale box */
+.intro-wrap .title-actions{align-self:stretch;--px:var(--gutter);--py:var(--gutter-y);
+  bottom:calc(-1 * var(--py));margin:0 calc(-1 * var(--px)) calc(-1 * var(--py));
+  padding:22px var(--px) calc(var(--py) + 4px);
+  background:linear-gradient(0deg,rgba(212,199,170,.95) 40%,rgba(212,199,170,0));}
+@media(max-width:700px){.intro-wrap .title-actions{--px:11px;--py:12px;}}
+@media(max-width:560px){.intro-wrap .title-actions{flex-wrap:nowrap;}.intro-wrap .title-actions .btn{flex:1 1 0;min-width:0;}}
+.key-hint{display:none;text-align:center;margin-top:10px;}
+@media(hover:hover) and (pointer:fine){
+  .key-hint{display:block;}
+  .trial-opts,.decode-opts,.rp-opts{counter-reset:key;}
+  .trial-opts .trial-opt,.decode-opts .decode-opt,.rp-opts .rp-opt{counter-increment:key;}
+  .trial-opts .trial-opt:not(.right):not(.wrong)::before,
+  .decode-opts .decode-opt:not(.right):not(.wrong)::before,
+  .rp-opts .rp-opt::before{content:counter(key);margin-right:9px;font-size:.78em;opacity:.55;}
+}
 </style>
 </head>
 <body>
@@ -3520,6 +3548,13 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
           <h2 id="hub-heading">The School of Kalamos</h2>
           <span class="divider"></span>
         </div>
+        <!-- THE WAY FORWARD. The one button that plays the game sat at the foot
+             of the third card in the sidebar. -->
+        <div class="hub-go">
+          <button class="btn lg" id="hub-go">Set out &rarr;</button>
+          <button class="btn ghost" id="hub-drill">Quick drill</button>
+          <span class="small muted" id="hub-go-note"></span>
+        </div>
         <div class="hub-grid">
           <div>
             <!-- THE CAMPAIGN MAP — every chapter spot to spot, values and traits
@@ -3640,6 +3675,7 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
             <button class="btn lg" id="build-check">Stamp the seal</button>
           </div>
 
+          <div class="key-hint small muted"><kbd>1</kbd>&ndash;<kbd>9</kbd> place a piece &middot; <kbd>Backspace</kbd> take it back &middot; <kbd>Enter</kbd> stamp</div>
           <div class="build-feedback" id="build-feedback"></div>
           <div class="build-record" id="build-record"></div>
         </div>
@@ -3941,7 +3977,9 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
             <div class="small" id="page-body"></div>
           </div>
           <div class="build-controls mt">
-            <button class="btn" id="result-continue">Back to the workshop &rarr;</button>
+            <button class="btn quiet" id="result-ease" style="display:none">Change the difficulty</button>
+            <button class="btn ghost" id="result-hub">Back to the school</button>
+            <button class="btn lg" id="result-continue">Next road &rarr;</button>
           </div>
         </div>
       </div>
@@ -5633,16 +5671,19 @@ function stagger(nodes, opts){
   opts=opts||{};
   nodes=Array.from(nodes);
   if(!nodes.length) return;
+  /* One ceiling for every caller: a list may ripple in, but the last item is
+     never more than a quarter of a second behind the first. */
+  const step=Math.min(opts.stagger||70, 45, 250/nodes.length);
   if(reduced()){ nodes.forEach(n=>n.classList.add("al-in")); return; }
   nodes.forEach(n=>n.classList.add("al-item"));
   if(has("gsap")){
     window.gsap.set(nodes,{opacity:0,y:opts.y!=null?opts.y:16});
-    const tl=window.gsap.to(nodes,{opacity:1,y:0,duration:0.5,ease:"power3.out",
-      stagger:(opts.stagger||70)/1000, delay:(opts.delay||0)/1000,
+    const tl=window.gsap.to(nodes,{opacity:1,y:0,duration:0.26,ease:"power3.out",
+      stagger:step/1000, delay:(opts.delay||0)/1000,
       onComplete:()=>nodes.forEach(n=>{n.classList.add("al-in");n.style.transform="";n.style.opacity="";})});
     track({kill:()=>tl.kill()});
   } else {
-    nodes.forEach((n,i)=> setTimeout(()=>n.classList.add("al-in"), (opts.delay||0)+i*(opts.stagger||70)));
+    nodes.forEach((n,i)=> setTimeout(()=>n.classList.add("al-in"), (opts.delay||0)+i*step));
   }
 }
 
@@ -5765,7 +5806,10 @@ function transition(kind, mid, done){
   if(!ov || reduced()){ if(mid)mid(); if(done)setTimeout(done, 10); return; }
   ov.innerHTML=""; ov.classList.add("on");
   const finish=()=>{ ov.classList.remove("on"); ov.innerHTML=""; if(done)done(); };
-  const speed = quality==="low"?0.6:1;
+  /* A cut is punctuation, not a scene. These ran half a second to a second each
+     and a road crosses eight of them, so the player spent the best part of ten
+     seconds per road watching wipes. Same gestures, under half the time. */
+  const speed = quality==="low"?0.35:0.45;
 
   if(kind==="scroll"){
     const s=document.createElement("div"); s.className="fx-scroll"; ov.appendChild(s);
@@ -5794,13 +5838,13 @@ function transition(kind, mid, done){
 }
 function sealPop(seal, cb){
   if(has("gsap")){
-    window.gsap.fromTo(seal,{scale:2.2,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(2)",
-      onComplete:()=>{ window.gsap.to(seal,{scale:0.9,opacity:0,duration:0.2,delay:0.15,onComplete:cb}); }});
+    window.gsap.fromTo(seal,{scale:2.2,opacity:0},{scale:1,opacity:1,duration:0.16,ease:"back.out(2)",
+      onComplete:()=>{ window.gsap.to(seal,{scale:0.9,opacity:0,duration:0.1,delay:0.06,onComplete:cb}); }});
   } else {
-    seal.style.transition="transform .28s cubic-bezier(.34,1.56,.64,1),opacity .28s";
+    seal.style.transition="transform .16s cubic-bezier(.34,1.56,.64,1),opacity .14s";
     requestAnimationFrame(()=>{ seal.style.transform="translate(-50%,-50%) scale(1)"; seal.style.opacity="1"; });
-    setTimeout(()=>{ seal.style.opacity="0"; }, 430);
-    setTimeout(cb, 620);
+    setTimeout(()=>{ seal.style.opacity="0"; }, 200);
+    setTimeout(cb, 300);
   }
 }
 /* small animation primitive using GSAP if present, else Web Animations */
@@ -5850,6 +5894,31 @@ function timeline(){
 function styleize(o){ const s={}; if("opacity" in o)s.opacity=o.opacity;
   const tr=[]; if("x" in o||"y" in o)tr.push(`translate(${o.x||0}px,${o.y||0}px)`); if("scale" in o)tr.push(`scale(${o.scale})`);
   if(tr.length)s.transform=tr.join(" "); return s; }
+
+/* ================= A BEAT THE PLAYER CAN CUT SHORT =================
+   Every "wait, then go on" in the game was a bare setTimeout: the player had
+   answered, had read the answer, and sat there until the clock agreed. A beat
+   still moves on by itself, but a press anywhere, Enter or Space ends it now.
+
+   It listens for `click`, not pointerdown: the next question is painted the
+   moment a beat ends, and a pointerdown would leave its own click to land on
+   whichever answer appeared under the finger. The short guard keeps the press
+   that STARTED the beat from also ending it. A press on a live control belongs
+   to that control. */
+function beat(ms, fn){
+  let over=false; const t0=performance.now();
+  const off=()=>{ over=true; clearTimeout(timer);
+    window.removeEventListener("click",onClick,true); window.removeEventListener("keydown",onKey,true); };
+  const end=()=>{ if(over) return; off(); fn(); };
+  const early=()=>performance.now()-t0<140;
+  const live=(n)=>!!(n && n.closest && n.closest('button:not([disabled]),a[href],input,select,textarea,[role="button"]'));
+  const onClick=(e)=>{ if(early() || live(e.target)) return; e.preventDefault(); e.stopPropagation(); end(); };
+  const onKey=(e)=>{ if(e.repeat || early() || (e.key!=="Enter" && e.key!==" ") || live(document.activeElement)) return;
+    e.preventDefault(); e.stopPropagation(); end(); };
+  window.addEventListener("click",onClick,true); window.addEventListener("keydown",onKey,true);
+  const timer=setTimeout(end, ms||0);
+  return off;
+}
 
 /* ================= haptics ================= */
 function buzz(ms){
@@ -6332,7 +6401,7 @@ window.FX = {
   track, cleanup, raf, vanta, killVanta, lenis, killLenis,
   revealText, splitText, stagger, countUp, magnetize, tilt, spotlight, spotlightAll,
   bindClickSpark, clickSpark, inkBloom, transition, to, timeline, buzz, paintBrush,
-  animate, shake, swell, impact, bloom, pop,
+  animate, shake, swell, impact, bloom, pop, beat,
   burst, ring, confetti, fly, punch, sheen, celebrate,
   _motes:()=>motes.length
 };
@@ -7234,7 +7303,7 @@ function swap(id, onShow){
          as the interface flickering rather than as an entrance. One beat past
          the longest delay in the stylesheet and it is gone. */
       clearTimeout(stageTimer);
-      stageTimer=setTimeout(()=>{ nx.classList.remove('staged'); }, 1100); } }
+      stageTimer=setTimeout(()=>{ nx.classList.remove('staged'); }, 600); } }
   current=id;
   /* Focus used to fall to <body> on every screen change, so a keyboard player
      started each screen tabbing in from the very top and a screen-reader user
@@ -11669,7 +11738,7 @@ function play(spec){
         const lines=[];
         if(spec.payoff) lines.push(spec.payoff(finished));
         if(combo.best>=3) lines.push(`best run ×${combo.best}`);
-        verdict = Verdict(S, finished, {lines, line:spec.verdictLine, hold: finished.tier>=4?1.5:1.05});
+        verdict = Verdict(S, finished, {lines, line:spec.verdictLine, hold: finished.tier>=4?0.9:0.55});
       }
     };
 
@@ -11751,7 +11820,7 @@ function play(spec){
         g.fillStyle="#0c0906"; g.fillRect(0,0,S.w,S.h); g.restore(); }
       brief.paint(g); brief.paintStakes(g);
       if(verdict){ verdict.step(dt); verdict.paint(g);
-        if(verdict.t>(verdict.done?2.6:99)) close(); }
+        if(verdict.t>(verdict.done?1.5:99)) close(); }
       armed = true;
     });
     // the object is announced before the hand is asked for anything
@@ -11967,7 +12036,12 @@ function startIntro(){
     const dots=$('#intro-dots'); if(dots) dots.innerHTML="";
     const t=$('#intro-text'); t.innerHTML="";
     const nodes=[];
-    INTRO.forEach(line=>{ const p=el("p","intro-line"); p.innerHTML=line; t.appendChild(p); nodes.push(p); });
+    /* TWO SENTENCES, THEN PLAY. Seven paragraphs stood between Begin and the
+       first thing a player could touch. The tale is all still here for whoever
+       wants it, folded shut. */
+    const lead=el("p","intro-line");
+    lead.innerHTML="The <b>Silent Archive</b> tore the Great Lexicon apart. You are <b>Remy Dee</b>, and every word you build wins a piece of it back.";
+    t.appendChild(lead); nodes.push(lead);
     const card=el("div","primer");
     card.innerHTML=`<span class="eyebrow">${PRIMER.head}</span>
       <p class="primer-lede">${PRIMER.lede}</p>
@@ -11979,11 +12053,17 @@ function startIntro(){
           <span class="pw-eq">=</span><span class="pw-out">${w[2]}</span><span class="pw-why">${w[3]}</span></div>`).join("")}</div>
       <p class="primer-close">${PRIMER.close}</p>`;
     t.appendChild(card); nodes.push(card);
+    const tale=el("details","intro-tale");
+    tale.innerHTML=`<summary>Read the whole tale</summary>${INTRO.map(l=>`<p class="intro-line">${l}</p>`).join("")}`;
+    // under the buttons, so the way in is never pushed off the bottom by the reading
+    const wrap=t.parentNode, old=$('.intro-tale',wrap); if(old) old.remove();
+    wrap.appendChild(tale); nodes.push(tale);
     FX.stagger(nodes,{stagger:110,y:18});
     const next=$('#intro-next');
-    next.textContent="Enter the workshop →";
-    next.onclick=()=>{ Audio2.sfx.brush(); FX.buzz(16); showHub(); };
-    $('#intro-skip').textContent="Skip the tale";
+    next.textContent="Build your first word →";
+    next.onclick=()=>{ Audio2.sfx.brush(); FX.buzz(16);
+      const ch=E.chapterForToday(); if(ch) startChapter(ch); else showHub(); };
+    $('#intro-skip').textContent="Look around first";
     $('#intro-skip').onclick=()=>{ Audio2.sfx.paper(); showHub(); };
   }});
 }
@@ -12010,6 +12090,15 @@ function showHub(){
     else if(ch){ ed.textContent="Prepare the expedition →"; ed.disabled=false;
       ed.onclick=()=>{ Audio2.sfx.brush(); FX.buzz(16); openChapter(ch); }; }
     else { ed.textContent="All expeditions complete"; ed.disabled=true; }
+    const hg=$('#hub-go'), hn=$('#hub-go-note');
+    if(hg){ hg.style.display=(ch && !S().finished)?"":"none";
+      if(ch){ const w=E.partyFor(ch).builders.length;
+        hg.textContent=`Walk to ${ch.dest} →`;
+        if(hn) hn.textContent=w?`${w} word${w===1?"":"s"} to build, then the road`:"Straight to the bench, then the road"; }
+      else if(hn) hn.textContent="";
+      hg.onclick=()=>{ Audio2.sfx.brush(); FX.buzz(16); if(ch) startChapter(ch); }; }
+    const hd=$('#hub-drill');
+    if(hd) hd.onclick=()=>{ Audio2.sfx.paper(); if(window.__RD_ARCADE) window.__RD_ARCADE.quick("hub"); };
     $('#radix-note').textContent = ch
       ? "Radix sniffs the air — a root-seal calls from "+ch.dest+"."
       : "Radix dozes by the tea kettle, the roads all walked.";
@@ -12292,13 +12381,24 @@ function renderRegions(){
 }
 
 /* ================= CHAPTER BRIEF ================= */
-function openChapter(chapter){
+function beginChapter(chapter){
   // the party ladder decides who actually walks this chapter — the rest wait their turn
   S().emberDebt=0; persist();     // naming debt is owed per-road, not forever
   const party=E.partyFor(chapter);
   const flow={ chapter, party, builders:party.builders.slice(), members:party.members.slice(),
     idx:0, results:{}, forged:[], route:null, stats:{} };
   E.setFlow(flow);
+  return flow;
+}
+/* Straight to the first word. The company's page is still one press away on the
+   map and from the builder's own back button; it is reading, and it no longer
+   stands between a player and the next word. */
+function startChapter(chapter){
+  const flow=beginChapter(chapter);
+  if(flow.builders.length) openBuilder(); else window.__RD_PREP.openPrep();
+}
+function openChapter(chapter){
+  const flow=beginChapter(chapter), party=flow.party;
   go("s-case",{onShow:()=>{
     buildBackdrop($('#case-bg'),"valley");
     $('#case-brand').textContent=chapter.house;
@@ -12389,6 +12489,9 @@ function distractorsFor(neededIds, count){
   }
   return out;
 }
+/* First-try words in a row, across roads. Lazily written, so an old save needs no
+   migration, and read through one guard so a mangled one cannot reach the page. */
+function wordStreak(){ const n=S().wordStreak; return (typeof n==="number" && isFinite(n) && n>0) ? Math.floor(n) : 0; }
 function currentTraveler(){ const f=E.getFlow(); return TRAVELERS[f.builders[f.idx]]; }
 function openBuilder(){
   const f=E.getFlow(); const tid=f.builders[f.idx]; const t=TRAVELERS[tid]; const term=TERMS[t.term];
@@ -12400,7 +12503,8 @@ function openBuilder(){
     $('#build-port').innerHTML=portraitSVG(t.color, t.id || t.name);
     $('#build-forname').textContent=t.name;
     $('#build-forrole').textContent=t.role;
-    $('#build-progress').textContent=`Term ${f.idx+1} / ${f.builders.length}`;
+    { const run=wordStreak();
+      $('#build-progress').textContent=`Term ${f.idx+1} / ${f.builders.length}`+(run>1?` · ${run} in a row`:""); }
     const needed=term.build.slice(); needed.forEach(markPartSeen);
     /* THE TRAY IS THE QUESTION.
        Tier 1 used to be handed zero distractors while the line above the tray
@@ -12662,6 +12766,20 @@ function checkBuild(){
     renderNamingRecord();
   }
   const fb=$('#build-feedback'); fb.className="build-feedback bad show"; fb.innerHTML=msg+" <b>Try again.</b>"+costLine;
+  S().wordStreak=0;
+  /* THE WRONG PIECE LEAVES BY ITSELF. The line above has just named it, so
+     making the player fetch it out by hand was a chore after the lesson. A
+     stranger to the word goes back alone; a right piece in the wrong place
+     takes what follows with it, because the order is what has to be redone. */
+  const at=placed.findIndex((id,i)=>id!==need[i]);
+  if(at>=0){
+    const was=builderState, before=placed.join("|");
+    setTimeout(()=>{
+      if(builderState!==was || was.solved || was.placed.join("|")!==before) return;
+      if(need.includes(was.placed[at])) was.placed.splice(at); else was.placed.splice(at,1);
+      Audio2.sfx.paper(); syncBuilder();
+    }, 420);
+  }
 }
 /* a running tally on the builder screen, so the cost is felt while it happens
    rather than being a surprise at the results table */
@@ -12765,9 +12883,18 @@ function onBuildSuccess(){
   if(t.tier>=2) M.definition=true;
   if(t.tier>=3) M.application=true;
   if(!S().completedTerms.includes(builderState.term)) S().completedTerms.push(builderState.term);
+  /* A RUN OF CLEAN WORDS PAYS. Capped low: it is a reason to think before
+     stamping, not a second income. */
+  const run=S().wordStreak = clean ? wordStreak()+1 : 0;
+  if(run>1){
+    const ink=Math.min(10, run*2);
+    S().coin+=ink;
+    FX.pop(asm, `${run} in a row · +${ink} ink`, "big");
+    if(run%5===0) FX.celebrate(3, asm, {pal:"gold", still:true});
+  }
   persist();
   const tcs=$('#tcs-'+tid); if(tcs){ tcs.textContent="named ✓"; tcs.className="tc-status ready"; }
-  setTimeout(()=>showReveal(term),620);
+  FX.beat(run>1?520:340, ()=>showReveal(term));
 }
 /* ==================================================================
    THE PRETEST.
@@ -12900,7 +13027,9 @@ function showReveal(term){
   const repeat=(S().mastery.terms[termId] && (S().mastery.terms[termId].reps||0)>0);
   const sibs=pretestSiblings(term);
   if(!pre || !body || !trav || trav.tier<2 || bDefShown || repeat || !sibs.length){
-    if(pre) pre.hidden=true; body.hidden=false; return; }
+    if(pre) pre.hidden=true; body.hidden=false;
+    try{ $('#reveal-continue').focus({preventScroll:true}); }catch(e){}
+    return; }
 
   body.hidden=true; pre.hidden=false; pre.innerHTML="";
   const q=el("div","rp-q",`Before it opens &mdash; what do you think <b>${term.spell}</b> means?`);
@@ -12930,7 +13059,7 @@ function showReveal(term){
         Audio2.speak(term.spell);
         FX.revealText($('#reveal-read'),{mode:"char",stagger:40});
         const c=$('#reveal-continue'); if(c) c.focus();
-      }, 420);
+      }, 240);
     };
     opts.appendChild(b);
   });
@@ -13152,7 +13281,7 @@ function renderSettings(){
   body.appendChild(dz);
 }
 
-window.__RD_SCREENS = { showTitle, startIntro, showHub, openChapter, openBuilder, openGloss, openSettings, renderLedger, renderChapters, showDifficulty,
+window.__RD_SCREENS = { showTitle, startIntro, showHub, openChapter, startChapter, openBuilder, openGloss, openSettings, renderLedger, renderChapters, showDifficulty,
   /* the debrief lives in the MISSION block and each block is its own IIFE,
      so the seal table has to be handed across rather than reached for */
   SEAL_GRADES, sealFor, sealPayoff,
@@ -13772,7 +13901,8 @@ function stepDecode(){
         fb.innerHTML=`Not quite — ${q.teach} The fine stock stays in the crate; you'll craft with <b>basic stock</b>, and a shaky build on basic stock can ruin the piece.`;
       }
       persist();
-      setTimeout(stepMaterial, 1050);
+      const cur=W.cur;
+      FX.beat(ok?800:2600, ()=>{ if(W && W.cur===cur) stepMaterial(); });
     };
     opts.appendChild(b);
   });
@@ -13965,6 +14095,8 @@ function stepBuild(){
     // so the build trial sits a shade easier than the same archetype does on a
     // road that is trying to kill you
     diff: MG.diffFor(0.42),
+    // the first of a pattern is introduced; after that the hand knows the work
+    holdFor: bpMastery(bp.id).forged>0 ? 0.9 : 2.2,
     title: W.cur.itemName || (W.cur.variant?W.cur.variant.name:bp.name),
     payoff:(res)=> res.tier<=0 ? "the piece is spoiled on the bench"
                  : res.tier>=4 ? "not a fault in it — that is masterwork work"
@@ -14010,7 +14142,7 @@ function finishBuild(q){
   // shard burst on the bench
   spawnShards();
   Audio2.sfx.hammer(); FX.buzz(24); radixReact();
-  setTimeout(()=>stepTest(), 620);
+  setTimeout(()=>stepTest(), 260);
 }
 function spawnShards(){
   const host=$('#workshop'); if(!host || FX.reduced()) return;
@@ -14223,17 +14355,18 @@ function offerMakerMark(qtier, verdict, stage){
         toast(`${p.text} means "${p.mean}" — a fine mark, but it doesn't match what this piece does.`);
         Audio2.sfx.tick&&Audio2.sfx.tick();
       }
-      setTimeout(()=>{ panel.remove(); finishTest(qtier, verdict, stage); }, 650);
+      setTimeout(()=>{ panel.remove(); finishTest(qtier, verdict, stage); }, 420);
     };
     row.appendChild(b);
   });
   panel.appendChild(row);
-  const skip=el("button","btn ghost"); skip.type="button"; skip.textContent="Leave it unmarked →";
-  skip.onclick=()=>{ if(picked) return; picked=true; panel.remove(); finishTest(qtier, verdict, stage); };
+  const skip=el("button","btn ghost"); skip.type="button"; skip.textContent="Carry on →";
+  // one press, not two: declining the mark IS the decision to move along
+  skip.onclick=()=>{ if(picked) return; picked=true; panel.remove(); finishTest(qtier, verdict, stage, true); };
   panel.appendChild(skip);
   stage.appendChild(panel);
 }
-function finishTest(qtier, verdict, stage){
+function finishTest(qtier, verdict, stage, onward){
   // A RUINED piece never reaches the tray — the ember is spent, the bench is empty.
   // This is the teeth: careless work at the forge now genuinely costs you a slot.
   if(qtier==="ruined"){
@@ -14256,6 +14389,7 @@ function finishTest(qtier, verdict, stage){
     Audio2.sfx.brush(); if(willEnd){ toArmory(); } else openCommission(); };
   verdict.appendChild(document.createElement("br"));
   stage.appendChild(cont);
+  if(onward) cont.onclick();
 }
 function testWhy(bp, qtier, mat){
   const m = mat? mat.flavor : "basic stock";
@@ -14519,9 +14653,9 @@ function commitItem(){
   persist();
 }
 
-/* short test animations; call done() when finished (~1.4s) */
+/* short test animations; call done() when finished (~0.8s) */
 function runTestAnim(type, ctx, cv, q, done){
-  const W2=cv.width, H2=cv.height; let t=0; const dur=90;
+  const W2=cv.width, H2=cv.height; let t=0; const dur=40;
   const good=q>=0.55;
   let raf;
   const step=()=>{
@@ -14570,7 +14704,7 @@ function runTestAnim(type, ctx, cv, q, done){
       ctx.beginPath(); ctx.arc(W2/2,H2/2,r*p,0,6.28); ctx.stroke();
       if(p>=1 && !good){ ctx.fillStyle="#d5643a"; ctx.font="15px sans-serif"; ctx.fillText("thin cover",W2/2,54); }
     } else { drawTiny(ctx,W2/2,H2/2); }
-    if(t<dur) raf=requestAnimationFrame(step); else { setTimeout(done,300); }
+    if(t<dur) raf=requestAnimationFrame(step); else { setTimeout(done,120); }
   };
   step();
   function drawTiny(ctx,x,y){ ctx.save(); ctx.translate(x,y);
@@ -14601,7 +14735,7 @@ let selectedGear=null;
 function toArmory(){
   const f=E.getFlow();
   if(f && !f.vigil && window.__RD_META && window.__RD_META.openVigil){
-    window.__RD_META.openVigil(()=>openAssign());
+    window.__RD_META.openVigil((straight)=>{ if(straight){ armSquad(f); depart(); } else openAssign(); });
     return;
   }
   openAssign();
@@ -14627,17 +14761,29 @@ function renderVigilBrief(){
       v.shaky.length?`<br>The road will keep offering <b>${v.shaky.map(id=>D.PARTS[id].text).join(", ")}</b> until they have them.`:""}</div>`;
   host.insertBefore(card, host.firstChild);
 }
+/* THE TOOLS GO OUT IN SOMEBODY'S HANDS WITHOUT BEING ASKED TO. Who carries a
+   piece changes the picture and the debrief, never the numbers, so an empty rack
+   was a chore dressed as a choice. Each unclaimed tool goes to whoever is
+   carrying least; anything the player hands out themselves stays put. */
+function armSquad(f){
+  const load=(id)=>f.forged.filter(x=>x.assignedTo===id).length;
+  (f.forged||[]).forEach(it=>{
+    if((it.assignedTo && f.members.includes(it.assignedTo)) || !f.members.length) return;
+    it.assignedTo=f.members.slice().sort((a,b)=>load(a)-load(b))[0];
+  });
+}
 function openAssign(){
   const f=E.getFlow();
   if(!f.forged) f.forged=[];
   // clear stale assignments if re-entered
   f.forged.forEach(it=>{ if(it.assignedTo && !f.members.includes(it.assignedTo)) it.assignedTo=null; });
   selectedGear=null;
+  armSquad(f);
   go("s-assign",{onShow:()=>{
     buildBackdrop($('#assign-bg'),"workshop");
     $('#assign-dest-tag').textContent=f.chapter.dest;
     $('#assign-note').innerHTML = f.forged.length
-      ? `You forged <b>${f.forged.length}</b> ${f.forged.length===1?'tool':'tools'}. Give each to the operative who will use it best — their gear goes with them into the cavern.`
+      ? `You forged <b>${f.forged.length}</b> ${f.forged.length===1?'tool':'tools'}. Each is already in someone's hands. Swap them if you like, or just walk.`
       : `No gear was forged — the squad goes in light. You can still send them, but the cavern will be harder.`;
     renderVigilBrief();
     renderWarriors();
@@ -16975,9 +17121,23 @@ function schoolCards(){
          </ul>` }
   ];
 }
+function schoolQuick(){
+  const touch=FX.isTouch;
+  const opt=(ic,txt)=>`<li><span class="so-ic">${D.mark(ic)}</span><span>${txt}</span></li>`;
+  return { quick:true, t:"Steer. Gather. Build.", b:`<ul class="school-opts">
+      ${opt("lanes", touch?"<b>Drag</b> up and down to lead them. Dodge what is in the way.":"They follow the <b>mouse</b>. Dodge what is in the way.")}
+      ${opt("word", "<b>Gather word-parts</b> that fit together. A finished word makes them faster.")}
+      ${opt("stamina", "<b>Stamina</b> is the clock. Reach the waystation before it runs out.")}
+    </ul>` };
+}
 function schoolOpen(fromPause){
   if(!M) return;
-  M.school = { i:0, cards:schoolCards(), fromPause:!!fromPause, wasPaused:!!M.paused };
+  /* SEVEN PAGES OF RULES STOOD BETWEEN A NEW PLAYER AND THEIR FIRST STEP. The
+     first walk opens on one card with the three things that matter and a button
+     that walks. The full lesson is behind the other button, and in the pause
+     menu for good. */
+  M.school = { i:0, cards:(fromPause?[]:[schoolQuick()]).concat(schoolCards()),
+               fromPause:!!fromPause, wasPaused:!!M.paused };
   M.paused = true;
   const pm=$('#pause-menu'); if(fromPause && pm) pm.classList.remove('show');
   schoolRender();
@@ -16989,13 +17149,20 @@ function schoolRender(){
   const c=sc.cards[sc.i]; if(!c) return schoolClose();
   const step=$('#school-step'), title=$('#school-title'), body=$('#school-body'),
         dots=$('#school-dots'), next=$('#school-next'), skip=$('#school-skip');
-  if(step)  step.textContent = `The walk — ${sc.i+1} of ${sc.cards.length}`;
+  if(step)  step.textContent = c.quick ? "Your first road" : `The walk — ${sc.i+1} of ${sc.cards.length}`;
   if(title) title.textContent = c.t;
   if(body)  body.innerHTML = c.b;
   if(dots)  dots.innerHTML = sc.cards.map((_,i)=>`<i class="${i===sc.i?'on':''}"></i>`).join("");
   const last = sc.i===sc.cards.length-1;
   if(next) next.innerHTML = last ? (sc.fromPause?"Back to the road &rarr;":"Set out &rarr;") : "Next &rarr;";
   if(skip) skip.style.display = last ? "none" : "";
+  /* on the quick card walking is the main road and the lesson is the side door,
+     so the two buttons trade ranks and places */
+  if(skip) skip.innerHTML = c.quick ? "Walk &rarr;" : "Skip &mdash; I know the road";
+  if(next && c.quick) next.innerHTML = "Teach me everything";
+  if(next){ next.classList.toggle("verd", !c.quick); next.classList.toggle("ghost", !!c.quick); next.style.order=c.quick?"2":""; }
+  if(skip){ skip.classList.toggle("ghost", !c.quick); skip.classList.toggle("verd", !!c.quick); }
+  if(c.quick && skip) try{ skip.focus({preventScroll:true}); }catch(e){}
 }
 function schoolClose(){
   const sc=M && M.school;
@@ -17790,14 +17957,14 @@ function tick(t){
     M.paceTarget = momoFactor * rushBoost();
     const chase = M.paceTarget>M.paceNow ? 2.6 : 1.5;   // quick to gather speed, slow to shed it
     M.paceNow += (M.paceTarget-M.paceNow)*Math.min(1, dt*chase);
-    M.paceLive = M.paceNow * surgeBoost * forkPace;
+    M.paceLive = M.paceNow * surgeBoost * forkPace * gateStride(dt);
     updatePaceGauge();
     // slower base pace than before — the road gives real time to read hazards and decide
     /* FOCUS buys thinking time out of the squad's legs. Holding it slows the
        road to a little over a third — enough to actually read a rune gate — and
        drains stamina the whole while, so it is a cost, not a pause button. */
     const focusPen = M.focusing ? 0.38 : 1;
-    const spd = (0.0135 + M.speedStat/9500) * weatherPenalty * tired * strong * laneSpd * slowPen * finalStretch * M.paceLive * 1.55 * focusPen;
+    const spd = (0.0135 + M.speedStat/9500) * weatherPenalty * tired * strong * laneSpd * slowPen * finalStretch * M.paceLive * ROAD_PACE * focusPen;
     // the final boss holds the road at the Archive's threshold until the Chorus is sung;
     // the Endless Road has no destination at all, so progress simply never caps
     // The road holds at 0.90 so Radicida's Chorus can play before the waystation.
@@ -17896,10 +18063,10 @@ function tick(t){
        genuinely thick — the ceiling moves with the difficulty, the interval
        alone never could. */
     M.spawnPickT-=dt;
-    if(M.spawnPickT<=0) M.spawnPickT = spawnOffer() ? (3.4+Math.random()*1.6) : 0.5;
+    if(M.spawnPickT<=0) M.spawnPickT = spawnOffer() ? (3.0+Math.random()*1.4) : 0.5;
     M.spawnHazT-=dt;
     if(M.spawnHazT<=0) M.spawnHazT = spawnHazard(diffCurve.field)
-      ? (2.6+Math.random()*1.6)/diffCurve.density : 0.5;
+      ? (2.3+Math.random()*1.4)/diffCurve.density : 0.5;
 
     // hazards crossing the squad
     const sx=M.cv.width*0.30;
@@ -18457,6 +18624,30 @@ const GATE_CLEAR_BEFORE=0.26, GATE_CLEAR_AFTER=0.04;
    gate is never stacked with a reflex dodge (Design Rule 2). */
 /* a hook balanced for reach throws the line further ahead, which literally buys
    more road to read the gate over — the bench choice paying out in thinking time */
+/* THE WALK UP TO A GATE THE PLAYER HAS ALREADY ANSWERED. The lead is long because
+   reading a gate takes time, and the corridor is swept clear because a question
+   should not share the road with a dodge. Together they meant a player who knew
+   the word at a glance then strolled an empty road for up to eighteen seconds.
+
+   So the squad strides out once the choice looks made: six seconds of reading
+   first, and then only while they hold one path. Changing path is changing your
+   mind, and it hands the slow walk straight back. Focus and the relaxed setting
+   are both the player asking for time, so neither is ever hurried. */
+const ROAD_PACE=1.8;
+const STRIDE_READ=6, STRIDE_HOLD=1.5, STRIDE_MAX=2.4;
+function gateStride(dt){
+  const G=M.gate; let want=1;
+  if(G && !G.resolved){
+    G.readT=(G.readT||0)+dt;
+    const at=bandAt(M.laneY);
+    if(at!==G.heldLane){ G.heldLane=at; G.holdT=0; } else G.holdT=(G.holdT||0)+dt;
+    if(G.readT>=STRIDE_READ && G.holdT>=STRIDE_HOLD && !M.focusing && !S().settings.timerRelax) want=STRIDE_MAX;
+  }
+  const now=M.stride||1;
+  // gathers over most of a second, and lets go at once
+  M.stride = want>now ? Math.min(want, now+dt*1.8) : want;
+  return M.stride;
+}
 function gateLead(){
   // a fast road eats reading time; the lead buys it back, so the seconds the
   // player gets to think are roughly the same whether they are strolling or flying
@@ -19030,7 +19221,7 @@ function closeChallenge(box, correct, q, correctText){
   goBtn.onclick=done;
   window.addEventListener('keydown', onKey, true);
   try{ goBtn.focus({preventScroll:true}); }catch(e){}
-  if(!S().settings.timerRelax) M._teachTimer=setTimeout(done, correct?3200:7000);
+  if(!S().settings.timerRelax) M._teachTimer=setTimeout(done, correct?1800:7000);
 }
 
 /* ---------- draw ---------- */
@@ -20081,7 +20272,7 @@ function showResult(){
        answers when it lands — three numbers finishing on the same frame read
        as one event, and the player earned three */
     const tally=(node,to,o,i)=>{ if(!node) return; setTimeout(()=>FX.countUp(node,to,Object.assign({punch:true,
-      done:()=>{ if(to>0){ FX.burst(node,{n:8,pal:"gold",speed:170,life:0.5,size:2.6}); Audio2.sfx.tick&&Audio2.sfx.tick(); } }},o)), 300+i*260); };
+      done:()=>{ if(to>0){ FX.burst(node,{n:8,pal:"gold",speed:170,life:0.5,size:2.6}); Audio2.sfx.tick&&Audio2.sfx.tick(); } }},o)), 160+i*110); };
     tally(repEl,repGain,{prefix:"+"},0); tally(coinEl,coinGain,{prefix:"+"},1); tally(chEl,termsBuilt,{},2);
     /* THE ROAD THAT LEARNS reports itself. An arrival is worth the run's overall
        quality; the panel below always says what level the road is running at, and
@@ -20120,10 +20311,10 @@ function showResult(){
       $('#page-body').innerHTML = pg.body + (chapter.story?`<div style="margin-top:8px" class="muted">${chapter.story}</div>`:"");
       pr.classList.add("page-unfold");
       if(!FX.reduced()){ pr.style.transform="scaleY(0)"; pr.style.opacity="0";
-        setTimeout(()=>FX.to(pr,{scaleY:1,opacity:1,duration:0.6}),700); }
-      setTimeout(()=>Audio2.sfx.page(),700);
+        setTimeout(()=>FX.to(pr,{scaleY:1,opacity:1,duration:0.35}),300); }
+      setTimeout(()=>Audio2.sfx.page(),300);
       // a page of the Lexicon coming back is what the whole road was for
-      setTimeout(()=>{ if(pr.offsetParent!==null){ FX.sheen(pr); FX.burst($('#page-title'),{n:22,pal:"gold",speed:260,life:0.9,kinds:["star","mote","glyph"]}); } },1350);
+      setTimeout(()=>{ if(pr.offsetParent!==null){ FX.sheen(pr); FX.burst($('#page-title'),{n:22,pal:"gold",speed:260,life:0.9,kinds:["star","mote","glyph"]}); } },650);
     } else { pr.style.display=chapter.story?"block":"none";
       if(chapter.story){ $('#page-title').textContent="What the road revealed"; $('#page-body').innerHTML=chapter.story; } }
     if(grade==="excellent"||grade==="good"){ const sup=S().support; sup.hint=Math.min(3,sup.hint+1); }
@@ -20153,14 +20344,23 @@ function showResult(){
        once, after the first road, every word in it describes something that just
        happened to them — and they can still leave it on adaptive by walking on. */
     const firstRoad = !S().settings.diffAsked && (S().runCount||0) <= 1;
+    /* THE NEXT ROAD IS ONE PRESS AWAY. The only way on used to run back through
+       the school, and after the first road through the difficulty chooser as
+       well. The question is still offered here, once, but as a door and not as
+       a wall. */
+    const SC=window.__RD_SCREENS, nextCh=isFinal ? null : E.chapterForToday();
+    if(firstRoad){ S().settings.diffAsked=true; persist(); }
     $('#result-continue').textContent = isFinal ? "See how the tale ends →"
-      : firstRoad ? "Set the road ahead →" : "Back to the school →";
-    $('#result-continue').onclick=()=>{ Audio2.sfx.paper();
+      : nextCh ? `Next road: ${nextCh.dest} →` : "Back to the school →";
+    $('#result-hub').style.display = nextCh ? "" : "none";
+    $('#result-ease').style.display = (firstRoad && !isFinal) ? "" : "none";
+    let leaving=false;       // one arrival, one chest, whichever door is used
+    const leaveBy=(where)=>{ if(leaving) return; leaving=true; Audio2.sfx.paper();
       const after=()=>{
         if(isFinal){ showEnding(); return; }
-        if(firstRoad){ S().settings.diffAsked=true; persist();
-          window.__RD_SCREENS.showDifficulty({from:"result"}); return; }
-        window.__RD_SCREENS.showHub();
+        if(where==="ease"){ SC.showDifficulty({from:"result"}); return; }
+        if(where==="next" && nextCh){ SC.startChapter(nextCh); return; }
+        SC.showHub();
       };
       /* A chest for every arrival, but the RANK is bought with the walk: an
          excellent road opens reliquaries, a poor one opens a travelling case. */
@@ -20180,6 +20380,9 @@ function showResult(){
           { pin:[ pendingPatternLoot(chapter) ] });
       } else after();
     };
+    $('#result-continue').onclick=()=>leaveBy("next");
+    $('#result-hub').onclick=()=>leaveBy("hub");
+    $('#result-ease').onclick=()=>leaveBy("ease");
   }});
 }
 /* THE PATTERN THIS MISSION EARNED, as a line of chest loot.
@@ -20498,6 +20701,7 @@ window.__RD_MISSION = { runMission, showResult, endDay, showEnding, reviewChalle
   _progressCeiling:()=>progressCeiling(),
   /* --- pause menu hooks (headless tests) --- */
   GATE_LEAD:()=>GATE_LEAD,
+  _gateStride:(dt)=>gateStride(dt),
   _gateLead:()=>gateLead(),
   _diff:()=>M&&M.diff,
   _openPause:()=>{ openPauseMenu(); return M&&{paused:M.paused, pausedByMenu:M.pausedByMenu}; },
@@ -20548,6 +20752,48 @@ function bindPauseMenu(){
   const gearBtn=$('#mission-gear-btn'); if(gearBtn) gearBtn.onclick=()=>{ if(M) setGearStripOpen(!M.gearPinned); };
   const retry=$('#collapse-retry'); if(retry) retry.onclick=retryMission;
 }
+/* THE NUMBER ROW ANSWERS EVERYTHING. A question with four answers is four keys,
+   and a tray of word-parts is as many as it holds; crossing the screen with a
+   mouse for each was the slowest part of answering something you already knew.
+   One table, so a new screen is one line. On the road 1, 2 and 3 are the forged
+   charges, and stay so unless a question is actually open over it. */
+function quickChoices(){
+  if(document.documentElement.classList.contains("mg-open")) return null;
+  if($('.modal.show') || $('#chest-veil.show')) return null;
+  const all=(sel)=>$$(sel).filter(n=>n.offsetParent!==null);
+  switch(E.current()){
+    case "s-build":  return $('#reveal').classList.contains('show') ? all('#reveal-pretest .rp-opt') : all('#tray .tile');
+    case "s-forge":  { const a=all('#forge-body .decode-opt'); if(a.length) return a;
+                       const m=all('#forge-body .mat-card'); return m.length ? m : all('#forge-body .comm-card,#forge-body .mm-opt'); }
+    case "s-mission":return $('#mini-challenge').classList.contains('show') ? all('#mini-opts .btn') : null;
+    case "s-trial":  return all('#trial-opts .trial-opt');
+    case "s-vigil":  return all('#vigil-opts .trial-opt');
+    case "s-arcade": { const o=all('#arcade-stage .rush-opts .frag'); return o.length ? o : all('#arcade-stage .trial-opt,#arcade-stage .sp-seal,#fg-tray .frag'); }
+  }
+  return null;
+}
+function bindQuickKeys(){
+  window.addEventListener("keydown",(e)=>{
+    if(e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    const at=document.activeElement;
+    if(at && /^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName)) return;
+    if(/^[1-9]$/.test(e.key)){
+      const list=quickChoices(); if(!list || !list.length) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      const n=list[+e.key-1]; if(n && !n.disabled) n.click();
+      return;
+    }
+    if(E.current()!=="s-build" || $('.modal.show')) return;
+    const open=$('#reveal').classList.contains('show');
+    if(e.key==="Backspace" && !open){
+      const t=$$('#slotted .tile').pop();
+      if(t && !t.disabled){ e.preventDefault(); t.click(); }
+    } else if(e.key==="Enter" && !(at && at.closest && at.closest('button,a,[role="button"]'))){
+      if(!open){ e.preventDefault(); $('#build-check').click(); }
+      else if(!$('#reveal-body').hidden){ e.preventDefault(); $('#reveal-continue').click(); }
+    }
+  }, true);
+}
 function boot(){
   const S0=E.S();
   E.applySettings();
@@ -20556,7 +20802,7 @@ function boot(){
   if(window.__RD_META) window.__RD_META.init();
   // hide loader
   const loader=$('#loader'); if(loader){ setTimeout(()=>{ loader.classList.add("hide");
-    setTimeout(()=>loader.remove(),600); }, 380); }
+    setTimeout(()=>loader.remove(),600); }, 60); }
   /* "Skip to the game" has to land somewhere useful, and which screen is live
      changes constantly — so it resolves at click time to the first thing on the
      active screen that can actually be pressed. */
@@ -20568,6 +20814,7 @@ function boot(){
     try{ (first||scr).focus({preventScroll:true}); }catch(err){}
   };
   window.__RD_SCREENS.showTitle({instant:true});
+  bindQuickKeys();
   // keyboard: Esc closes any open modal first; on the road with nothing else
   // already claiming the pause (a gate, a raid, the boss Chorus), it toggles
   // the pause menu instead of doing nothing.
@@ -20715,7 +20962,7 @@ function soloPart(kind){
 }
 
 /* ---------------- menu ---------------- */
-function open(from){
+function open(from, then){
   A.from = from || "hub";
   go("s-arcade",{ onShow:()=>{
     // any route off this screen — not only the back arrow — ends the live mode
@@ -20731,7 +20978,18 @@ function open(from){
     rb.onclick=()=>{ A.relax=!A.relax; Audio2.sfx.clink(); syncRelax(); };
     syncRelax();
     renderMenu();
+    if(then) then();
   }});
+}
+/* ONE PRESS, ONE ROUND. The Hall's menu is a choice between four doors, which is
+   the right thing for somebody who came to choose and one screen too many for
+   somebody with two minutes. This picks a door, never the same one twice
+   running, and "Play again" and the menu are both on the card at the end. */
+let lastQuick=null;
+function quick(from){
+  const id=pick(["slice","match","forge","spirit"].filter(m=>m!==lastQuick));
+  lastQuick=id;
+  open(from, ()=>startMode(id));
 }
 function leave(){
   if(A.cleanup){ try{A.cleanup();}catch(e){} A.cleanup=null; }
@@ -20956,7 +21214,7 @@ function startSlice(){
       banner(`<b style="color:var(--verd-deep)">${PARTS[t.id].text}</b> — ${PARTS[t.id].mean}. ✓`);
       // brief beat, then next — tiles keep falling underneath, nothing freezes
       G.waveActive=false;
-      setTimeout(()=>{ if(!G.over) newPrompt(); }, 260);
+      setTimeout(()=>{ if(!G.over) newPrompt(); }, 140);
     } else {
       // wrong part sliced — teach, small penalty, no life lost
       QE.record([t.id], false);
@@ -21033,7 +21291,7 @@ function startSlice(){
           t.gone=true;
           if(t.ok && !G.correctSliced){ // missed the right one
             G.flow=1; updateFlow(); loseLife(`Missed <b>${PARTS[t.id].text}</b> — ${G.prompt}.`);
-            if(!G.over){ G.waveActive=false; setTimeout(()=>{ if(!G.over) newPrompt(); }, 260); }
+            if(!G.over){ G.waveActive=false; setTimeout(()=>{ if(!G.over) newPrompt(); }, 200); }
           }
         }
       }
@@ -21135,8 +21393,10 @@ function startSlice(){
    ================================================================ */
 function startMatch(){
   const stage=stageMode("match");
-  const mode = pick(["partMean","termDef"]);
   const nPairs = 6;
+  /* Terms are drawn only from the ones this player has built, so somebody one
+     word into the game was dealt a "matching" round of a single pair. */
+  const mode = (S().completedTerms||[]).length>=nPairs ? pick(["partMean","termDef"]) : "partMean";
   const { pairs, mode:realMode } = QE.matchPairs(nPairs, mode);
   // build tile list: each pair → two tiles
   let tiles=[];
@@ -21188,7 +21448,7 @@ function startMatch(){
         FX.celebrate(1, a.btn, {pal:"jade"}); FX.celebrate(1, btn, {pal:"jade"});
         FX.punch($('#mt-pairs'));
         if(G.matched===pairs.length) win();
-      }, 240);
+      }, 110);
     } else {
       // miss
       QE.record(t.conceptIds, false); if(a.t.conceptIds) QE.record(a.t.conceptIds, false);
@@ -21198,7 +21458,7 @@ function startMatch(){
       setTimeout(()=>{
         a.btn.classList.remove("flipped","miss"); btn.classList.remove("flipped","miss");
         G.lock=false;
-      }, 820);
+      }, 600);
     }
   }
   function tick(){ if(G.over) return; const s=Math.floor((performance.now()-G.t0)/1000);
@@ -21556,7 +21816,7 @@ function startForge(){
     else cry("");
     heat(); setHud();
     // the animations get faster as the forge gets hotter; the questions do not
-    const wait = A.relax ? 1800 : Math.max(900, 1550 - G.streak*70);
+    const wait = A.relax ? 1800 : Math.max(520, 950 - G.streak*60);
     if(rushDue(G) && G.done < FORGE_GOAL){
       G.rushed=true;
       later(()=>{ G.stopRush=masteryRush($('#arcade-stage'), (bonus)=>{
@@ -21875,7 +22135,7 @@ function startTrial(){
     Audio2.sfx.bow();      // the spirit bows out
     wisp("leave");
     setHud();
-    const wait = A.relax ? 1700 : Math.max(900, 1500 - G.streak*60);
+    const wait = A.relax ? 1700 : Math.max(520, 950 - G.streak*60);
     if(rushDue(G) && G.done<SPIRIT_GOAL){
       G.rushed=true;
       later(()=>{ G.stopRush=masteryRush($('#arcade-stage'), (bonus)=>{
@@ -22085,7 +22345,7 @@ function backToMenu(){
   $('#arcade-stage').style.display="none"; $('#arcade-menu').style.display="grid"; renderMenu();
   $('#arcade-back').onclick=leave;
 }
-window.__RD_ARCADE = { open, startMode,
+window.__RD_ARCADE = { open, quick, startMode,
   stageMode, endCard, backToMenu, bareOf, signOf,
   setCleanup:(fn)=>{ stopMode(); A.cleanup=fn; },
   relaxed:()=>A.relax,
@@ -23628,7 +23888,7 @@ function grantChest(quality, reason, onDone, opts){
     if(opened) return; opened=true;
     box.classList.add("shake");
     Audio2.sfx.chestRattle ? Audio2.sfx.chestRattle() : Audio2.sfx.grind();
-    setTimeout(()=>{ box.classList.remove("shake"); addPatternStock(); reveal(); }, 900);
+    setTimeout(()=>{ box.classList.remove("shake"); addPatternStock(); reveal(); }, 320);
   }
   let revealed=false;
   function reveal(){
@@ -23656,7 +23916,7 @@ function grantChest(quality, reason, onDone, opts){
       FX.celebrate(Math.min(4,2+Math.max(0,heft-1)), box, {pal:heft>=2?"ember":"gold", still:true});
       loot.forEach((it,i)=>{
         const row=el("div","loot-row"+(it.rare?" rare":""));
-        row.style.animationDelay=(i*0.14)+"s";
+        row.style.animationDelay=(i*0.06)+"s";
         row.innerHTML=`<div class="lg">${it.glyph}</div>
           <div><div class="ln">${it.name}</div><div class="ll">${it.note}</div></div>`;
         lootBox.appendChild(row);
@@ -23670,10 +23930,10 @@ function grantChest(quality, reason, onDone, opts){
                          else if(it.rare){ (Audio2.sfx.great&&Audio2.sfx.great());
                            FX.burst(gl,{n:16,pal:"gold",speed:240,life:0.7,kinds:["mote","star"]}); FX.sheen(row); }
                          else { (Audio2.sfx.coin&&Audio2.sfx.coin());
-                           FX.burst(gl,{n:6,pal:"gold",speed:150,life:0.45,size:2.4}); } }, 340+i*140);
+                           FX.burst(gl,{n:6,pal:"gold",speed:150,life:0.45,size:2.4}); } }, 200+i*60);
       });
       applyLoot(loot);
-      setTimeout(()=>btn.focus(), 900);
+      setTimeout(()=>btn.focus(), 300);
     }
   }
   box.onclick=open;
@@ -23702,6 +23962,7 @@ function bestOf(mode){
    the duration so the day's score means the same thing for two players.
    ================================================================== */
 const TRIAL_N = 12;
+const TAP_ON = `<div class="tt-go">press anywhere to go on</div>`;
 function utcDay(d){
   d=d||new Date();
   return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")
@@ -23914,12 +24175,12 @@ function answer(idx){
   teach.innerHTML=`<div class="trial-teach${ok?"":" miss"}">
     <div class="tt-h">${ok?(fast?"Clean and quick.":"Correct."):(timedOut?"Out of time.":"Not that one.")}
       ${gained?`<span style="color:var(--cinnabar-deep)"> +${gained}</span>`:""}</div>
-    <div class="tt-b">${q.explanation||""}</div></div>`;
+    <div class="tt-b">${q.explanation||""}</div>${ok?"":TAP_ON}</div>`;
 
   const wantExtra = !ok && !isExtra && q.conceptIds && q.conceptIds.length
                     && PARTS[q.conceptIds[0]];
   const gen=T.gen;
-  setTimeout(()=>{
+  FX.beat(ok?650:2200, ()=>{
     if(!T || T.gen!==gen) return;
     if(T.lives<=0){ finishTrial(); return; }
     if(wantExtra){
@@ -23932,7 +24193,7 @@ function answer(idx){
     if(!isExtra) T.i++;
     if(T.i>=TRIAL_N){ finishTrial(); return; }
     renderTrial();
-  }, ok?1050:2100);
+  });
 }
 function finishTrial(){
   if(!T || T.done) return;
@@ -24313,7 +24574,11 @@ function renderVigil(){
       ${q.pron?`<div class="tq-sub">${q.pron}</div>`:""}
     </div>
     <div class="trial-opts" id="vigil-opts" role="group" aria-label="Answers"></div>
-    <div id="vigil-teach" role="status" aria-live="polite" aria-atomic="true"></div>`;
+    <div id="vigil-teach" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="vigil-leave"><button class="btn quiet sm" id="vigil-leave">${V.i?"That is enough. Walk now":"Skip the study"} →</button></div>`;
+  /* The Vigil is worth sitting through and it is not a toll gate: what has been
+     earned so far is kept, and the road reads it exactly as it would have. */
+  $('#vigil-leave').onclick=()=>{ Audio2.sfx.paper && Audio2.sfx.paper(); finishVigil(); };
   const host=$('#vigil-opts');
   q.options.forEach((o,idx)=>{
     const b=el("button","trial-opt"); b.innerHTML=o.label;
@@ -24376,14 +24641,14 @@ function vigilAnswer(idx){
   const teach=$('#vigil-teach');
   if(teach) teach.innerHTML=`<div class="trial-teach${ok?"":" miss"}">
     <div class="tt-h">${ok?(fast?"Cold and quick.":"Held."):(idx<0?"The lamp burned down.":"Not that one — worth another look on the road.")}</div>
-    <div class="tt-b">${q.explanation||""}</div></div>`;
+    <div class="tt-b">${q.explanation||""}</div>${ok?"":TAP_ON}</div>`;
   const gen=V.gen;
-  setTimeout(()=>{
-    if(!V || V.gen!==gen) return;
+  FX.beat(ok?650:2400, ()=>{
+    if(!V || V.gen!==gen || V.done) return;
     V.i++;
     if(V.i>=V.qs.length){ finishVigil(); return; }
     renderVigil();
-  }, ok?1150:2400);
+  });
 }
 function finishVigil(){
   if(!V || V.done) return;
@@ -24425,15 +24690,21 @@ function renderVigilEnd(){
     ${V.shaky.length?`<div class="vigil-marks shaky"><b>Still shaky:</b> ${
       V.shaky.map(id=>PARTS[id].text).join(", ")} — the road will keep putting these in front of you.</div>`:""}
     <div class="build-controls mt" style="justify-content:center;">
-      <button class="btn ghost" id="vigil-again">Sit with them again</button>
-      <button class="btn" id="vigil-go">Arm the squad →</button>
+      <button class="btn quiet" id="vigil-again">Sit with them again</button>
+      <button class="btn ghost" id="vigil-arm">Check the gear</button>
+      <button class="btn lg" id="vigil-go">Walk the road →</button>
     </div>`;
   const fin=$('#vigil-final'); if(fin) FX.countUp(fin, V.readiness, {dur:900});
   Audio2.sfx.stamp && Audio2.sfx.stamp();
   $('#vigil-again').onclick=()=>{ Audio2.sfx.paper&&Audio2.sfx.paper(); openVigil(vigilDone); };
-  $('#vigil-go').onclick=()=>{ Audio2.sfx.brush&&Audio2.sfx.brush(); FX.buzz(18);
+  let left=false;      // the wipe takes a moment, and two presses must not start two roads
+  const leave=(straight)=>{ if(left) return; left=true;
+    Audio2.sfx.brush&&Audio2.sfx.brush(); FX.buzz(18);
     const done=vigilDone; V=null;
-    if(done) done(); else window.__RD_SCREENS.showHub(); };
+    if(done) done(straight); else window.__RD_SCREENS.showHub(); };
+  $('#vigil-arm').onclick=()=>leave(false);
+  $('#vigil-go').onclick=()=>leave(true);
+  try{ $('#vigil-go').focus({preventScroll:true}); }catch(e){}
 }
 
 function ensureScreens(){
