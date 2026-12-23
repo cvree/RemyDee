@@ -2385,7 +2385,31 @@ input[type=range]:hover::-moz-range-thumb{background:var(--gold-soft);}
    Surfaces only. Every control in it is a .btn, a .seg-btn, a .trial-opt, a
    .gloss-search or a .fg-cut that already exists, so it takes its press, its
    corners and its touch floor from the control layer instead of restating them. */
-.arcade-menu .ac-guest{grid-column:1/-1;}
+.arcade-menu .ac-guest,.ac-source{grid-column:1/-1;}
+.ac-source{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;min-width:0;}
+.ac-source .seg{max-width:100%;flex-wrap:wrap;}
+.ac-src-say{font-family:var(--font-cal);font-size:1.05rem;color:var(--ink);}
+.ac-set{flex:1 1 100%;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0;}
+.ac-set-name{font-family:var(--font-cal);font-size:1.4rem;color:var(--ink);overflow-wrap:anywhere;}
+.ac-set-note{color:var(--verd-deep);font-weight:600;}
+.ac-set-eg{overflow-wrap:anywhere;}
+.ac-set .gs-actions{justify-content:center;margin-top:4px;}
+.arcade-card[disabled]{opacity:.55;cursor:default;}
+.gs-clip{width:100%;justify-content:center;margin:4px 0 8px;}
+.gs-peek{margin:0 0 8px;color:var(--ink);} .gs-peek:empty{display:none;}
+.gs-more{margin-top:10px;} .gs-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink-soft);font-size:.86rem;}
+.ar-yours{margin-top:4px;overflow-wrap:anywhere;}
+.ar-prompt.long{font-size:clamp(1.02rem,2.4vw,1.35rem);line-height:1.3;}
+.sp-sign.long{font-size:clamp(1.05rem,2.6vw,1.5rem);letter-spacing:.02em;line-height:1.3;overflow-wrap:anywhere;}
+.sp-seal,.fg-word,.frag{overflow-wrap:anywhere;}
+/* the player's own words run longer than a word-part: three across on a phone */
+.match-grid.own{grid-template-columns:repeat(4,1fr);}
+@media(max-width:560px){.match-grid.own{grid-template-columns:repeat(3,1fr);}}
+.match-grid.own .seal-front{overflow-wrap:anywhere;}
+.match-grid.own .seal-part.small{font-size:clamp(.78rem,2vw,1.1rem);}
+.match-grid.own .seal-part.tiny{font-size:clamp(.7rem,1.8vw,1rem);}
+.match-grid.own .seal-mean{font-size:clamp(.74rem,1.7vw,.9rem);}
+.ar-banner{overflow-wrap:anywhere;}
 .guest,.guest-play{max-width:820px;margin:0 auto;}
 .guest [hidden],.guest-play [hidden],.guest .btn[hidden],.guest-play .btn[hidden]{display:none;}
 .gs-head{text-align:center;margin-bottom:16px;}
@@ -2407,7 +2431,7 @@ input[type=range]:hover::-moz-range-thumb{background:var(--gold-soft);}
 .gs-grid .panel{padding:16px;min-width:0;}
 .gs-grid h4{font-family:var(--font-cal);font-size:1.12rem;margin:0 0 10px;color:var(--ink);}
 .guest .seg{max-width:100%;flex-wrap:wrap;margin-bottom:10px;}
-.gs-paste{min-height:9em;resize:vertical;line-height:1.45;font-size:.86rem;}
+.gs-paste{min-height:5em;resize:vertical;line-height:1.45;font-size:.86rem;}
 .gs-sep{display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
 .gs-help{margin:2px 0 10px;padding-left:1.1em;line-height:1.5;}
 .gs-how,.gs-count{margin:8px 0 0;}
@@ -3273,8 +3297,13 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
    they differ in weight and in height, which a column never touches. */
 #s-title .title-actions{
   margin-top:3.4vh;flex-direction:column;align-items:stretch;
-  gap:10px;width:min(300px,64vw);
+  gap:10px;width:min(330px,64vw);
 }
+/* The two places to look around share the last line: a fourth full row ran the
+   menu into the legal note on a laptop. */
+#s-title .title-actions{flex-flow:row wrap;}
+#s-title .title-actions>*{flex:1 1 100%;}
+#s-title .title-actions>#btn-glossary-title,#s-title .title-actions>#btn-arcade-title{flex:1 1 0;width:auto;padding-inline:.6em;justify-content:center;text-align:center;white-space:nowrap;}
 #s-title .title-actions .btn{width:100%;justify-content:flex-start;text-align:left;}
 #s-title .btn-continue-wrap{align-items:stretch;width:100%;}
 #s-title .continue-note{text-align:left;}
@@ -3285,6 +3314,17 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
   position:absolute;left:var(--gutter);right:var(--gutter);bottom:2.4vh;
   max-width:none;z-index:4;font-size:.7rem;line-height:1.5;opacity:.8;
   padding-top:10px;border-top:1px solid rgba(74,63,49,.22);
+}
+/* A laptop window is short, and a player with a save has one more line in the
+   menu: the last of it lay under the legal note. The emblem and the name give up
+   the height. */
+@media (min-aspect-ratio:11/10) and (max-height:900px){
+  #s-title .title-wrap{padding-top:2vh;padding-bottom:64px;}
+  #s-title .title-seal{width:56px;height:56px;font-size:1.2rem;margin-bottom:1vh;}
+  #s-title .title-seal span{font-size:1.4rem;}
+  #s-title .game-title{font-size:min(6.4vw,9.5vh);}
+  #s-title .brush-underline{margin-top:.6vh;}
+  #s-title .title-actions{margin-top:1.6vh;gap:8px;}
 }
 @media (max-aspect-ratio:11/10){
   /* On a phone the frame is portrait and there is no "rest of the scene" to
@@ -3472,6 +3512,7 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
             <button class="btn lg" id="btn-continue">Continue</button>
             <span class="continue-note" id="continue-note"></span>
           </div>
+          <button class="btn ghost" id="btn-set-title">Play your Quizlet set</button>
           <button class="btn ghost" id="btn-glossary-title">Lexicon</button>
           <button class="btn ghost" id="btn-arcade-title">Training Hall</button>
         </div>
@@ -3553,6 +3594,7 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
         <div class="hub-go">
           <button class="btn lg" id="hub-go">Set out &rarr;</button>
           <button class="btn ghost" id="hub-drill">Quick drill</button>
+          <button class="btn ghost" id="hub-set">Play your Quizlet set</button>
           <span class="small muted" id="hub-go-note"></span>
         </div>
         <div class="hub-grid">
@@ -11982,6 +12024,7 @@ function showTitle(opts){
       // adopt the existing save (if any) so arcade best-scores persist onto real progress
       if(Save.has()){ const s=Save.read(); if(s){ E.setS(s); applySettings(); } }
       if(window.__RD_ARCADE) window.__RD_ARCADE.open("title"); };
+    $('#btn-set-title').onclick=()=>{ Audio2.resume(); Audio2.sfx.paper(); if(window.__RD_DECK) window.__RD_DECK.enter("title"); };
   }});
 }
 /* falling page + Silent Archive riders + ink title strike */
@@ -12099,6 +12142,8 @@ function showHub(){
       hg.onclick=()=>{ Audio2.sfx.brush(); FX.buzz(16); if(ch) startChapter(ch); }; }
     const hd=$('#hub-drill');
     if(hd) hd.onclick=()=>{ Audio2.sfx.paper(); if(window.__RD_ARCADE) window.__RD_ARCADE.quick("hub"); };
+    const hs=$('#hub-set');
+    if(hs) hs.onclick=()=>{ Audio2.sfx.paper(); if(window.__RD_DECK) window.__RD_DECK.enter("hub"); };
     $('#radix-note').textContent = ch
       ? "Radix sniffs the air — a root-seal calls from "+ch.dest+"."
       : "Radix dozes by the tea kettle, the roads all walked.";
@@ -20905,7 +20950,22 @@ function bareOf(id){
   const p=PARTS[id]; if(!p) return "";
   return p.kind==="root" ? (p.stem || p.text.replace(/\/.*$/,"")) : p.text.replace(/-/g,"");
 }
-function fragOf(id){ return bareOf(id).toUpperCase(); }
+/* A SHARD is a piece of a guest word the Lexicon cannot read: a whole word of a
+   phrase, or a run of letters. It carries its own text in its id and claims no
+   meaning, because it has none that anybody checked. */
+const isShard=(id)=>typeof id==="string" && id[0]==="~";
+const shardText=(id)=>id.slice(id.indexOf(":")+1);
+const esc=(t)=>String(t==null?"":t).replace(/[&<>"']/g,
+  c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fragOf(id){ return (isShard(id)?shardText(id):bareOf(id)).toUpperCase(); }
+const samePiece=(a,b)=>a===b || (isShard(a) && isShard(b) && fragOf(a)===fragOf(b));
+/* a piece named the way a reveal names it; a shard is only its letters */
+function glossOf(id){
+  return isShard(id) ? `<b>${esc(fragOf(id))}</b>` : `<b>${signOf(id)}</b> = ${PARTS[id].mean}`;
+}
+/* THE HALL CAN BE PLAYED ON THE PLAYER'S OWN SET. Null means the Lexicon. Each
+   mode asks once, as it opens, so a session never changes vocabulary midway. */
+const guest=()=>(window.__RD_DECK && window.__RD_DECK.source) ? window.__RD_DECK.source() : null;
 function signOf(id){
   const p=PARTS[id]; if(!p) return "";
   return p.kind==="suffix" ? "-"+fragOf(id) : p.kind==="prefix" ? fragOf(id)+"-" : fragOf(id);
@@ -20987,9 +21047,13 @@ function open(from, then){
    running, and "Play again" and the menu are both on the card at the end. */
 let lastQuick=null;
 function quick(from){
-  const id=pick(["slice","match","forge","spirit"].filter(m=>m!==lastQuick));
-  lastQuick=id;
+  const id=anotherMode(lastQuick);
   open(from, ()=>startMode(id));
+}
+function anotherMode(not){
+  const gd=guest();
+  const id=pick(["slice","match","forge","spirit"].filter(m=>m!==not && !(m==="forge" && gd && !gd.canForge)));
+  lastQuick=id; return id;
 }
 function leave(){
   if(A.cleanup){ try{A.cleanup();}catch(e){} A.cleanup=null; }
@@ -21005,8 +21069,11 @@ function showHallHead(v){
 function renderMenu(){
   showHallHead(true);
   $('#arcade-back').onclick=leave;   // menu-level back always exits the hall
-  const st=S().arcade||{};
+  const st=S().arcade||{}, gd=guest();
   const menu=$('#arcade-menu'); menu.innerHTML="";
+  /* whose words the four doors below are about to use, said above them */
+  if(window.__RD_DECK) menu.appendChild(window.__RD_DECK.sourceRow());
+  if(gd) showHallHead(false);
   /* FOUR CARDS, AND EVERY INSTRUCTION ON THEM IS FOUR WORDS OR FEWER. The two
      that were here carried a tag, a sub-line and a forty-word paragraph each,
      which is a manual for a game whose whole argument is that you learn it by
@@ -21020,8 +21087,10 @@ function renderMenu(){
     { id:"spirit", glyph:"\u03a8", tag:"Applied recall", title:"Spirit Trial", sub:"Decode the sign." }
   ];
   cards.forEach(c=>{
-    const rec=st[c.id]||{best:0,plays:0};
-    const card=el("button","arcade-card"); card.type="button";
+    const rec=gd?{best:gd.best(c.id)}:(st[c.id]||{best:0,plays:0});
+    const card=el("button","arcade-card"); card.type="button"; card.dataset.mode=c.id;
+    if(gd && c.id==="slice") c.sub="Slash the right term.";
+    if(gd && c.id==="forge" && !gd.canForge){ card.disabled=true; c.sub="Needs longer words."; }
     card.innerHTML=`<span class="ac-glyph">${c.glyph}</span>
       <span class="ac-tag">${c.tag}</span>
       <h3>${c.title}</h3>
@@ -21042,7 +21111,7 @@ function renderMenu(){
     strip.innerHTML=`<span class="ac-glyph">\u039e</span>
       <span class="ac-tag">Your own deck</span>
       <h3>Guest Scroll</h3>
-      <div class="ac-sub">Bring Quizlet or Anki.</div>
+      <div class="ac-sub">Paste, then play.</div>
       <div class="ac-foot"><span>${g.decks?`${g.decks} deck${g.decks>1?"s":""} \u00b7 ${g.cards} cards`:"Import \u00b7 export"}</span><span class="ac-best">${(st.deck&&st.deck.best)||0}</span></div>`;
     strip.onclick=()=>{ Audio2.sfx.stamp(); FX.buzz(14); window.__RD_DECK.openShelf(); };
     menu.appendChild(strip);
@@ -21092,18 +21161,23 @@ function stageMode(mode){
 }
 function endCard(stage, mode, score, breakdownHTML){
   const meta=MODE_META[mode]||{name:mode, end:"Done"};
-  const nb=saveBest(mode, score);
-  if(window.__RD_META) window.__RD_META.recordScore(mode, score, {label:meta.name});
+  /* a score on somebody's own set is not comparable with one on the Lexicon, so
+     it is kept with the set and never enters the Hall of Records */
+  const gd=mode==="deck"?null:guest();
+  const nb=gd ? gd.saveBest(mode, score) : saveBest(mode, score);
+  if(window.__RD_META && !gd) window.__RD_META.recordScore(mode, score, {label:meta.name});
   if(nb) Audio2.sfx.chime(); else Audio2.sfx.page();
   const snap=QE.snapshot();
   const card=el("div","ar-endcard");
   card.innerHTML=`<h3>${meta.end}</h3>
     <div class="ar-score">${score}</div>
-    ${nb?'<div class="ar-newbest">◆ New best ◆</div>':`<div class="small muted">Best ${S().arcade[mode].best}</div>`}
+    ${nb?'<div class="ar-newbest">◆ New best ◆</div>':`<div class="small muted">Best ${gd?gd.best(mode):S().arcade[mode].best}</div>`}
     <div class="ar-breakdown">${breakdownHTML}</div>
-    <div class="small muted">Lexicon: ${snap.strong} parts strong · ${snap.weak} still shaky · ${snap.seen}/${snap.total} seen</div>
+    <div class="small muted ar-whose">${gd ? `\u201c${esc(gd.name)}\u201d: ${gd.known()}/${gd.cards.length} cards known`
+      : `Lexicon: ${snap.strong} parts strong · ${snap.weak} still shaky · ${snap.seen}/${snap.total} seen`}</div>
     <div class="ar-actions">
-      <button class="btn" id="ar-again">Play again</button>
+      ${gd?'<button class="btn" id="ar-next">Next game \u2192</button>':""}
+      <button class="btn${gd?" ghost":""}" id="ar-again">Play again</button>
       <button class="btn ghost" id="ar-menu">Training Hall</button>
     </div>`;
   stage.innerHTML=""; stage.appendChild(card);
@@ -21117,6 +21191,7 @@ function endCard(stage, mode, score, breakdownHTML){
           if(nb){ FX.celebrate(3, sc, {pal:"gold"}); FX.sheen($('.ar-newbest',card)||sc); }
           else FX.celebrate(1, sc, {pal:"gold"}); }}); } }
   $('#ar-again').onclick=()=>{ Audio2.sfx.stamp(); startMode(mode); };
+  if(gd) $('#ar-next').onclick=()=>{ Audio2.sfx.stamp(); startMode(anotherMode(mode)); };
   $('#ar-menu').onclick=()=>{ Audio2.sfx.paper();
     $('#arcade-stage').style.display="none"; $('#arcade-menu').style.display="grid"; renderMenu(); };
 }
@@ -21125,19 +21200,29 @@ function endCard(stage, mode, score, breakdownHTML){
    MODE 1 — REED SLICE  (definition → slice the matching part)
    ================================================================ */
 function startSlice(){
-  const stage=stageMode("slice");
+  const stage=stageMode("slice"), GD=guest();
   stage.innerHTML=`
     <div class="ar-hud">
       <span class="ar-chip">Score <b id="sl-score">0</b></span>
       <span class="ar-chip">Lives <b id="sl-lives">♥♥♥</b></span>
       <span class="ar-chip ar-flow" id="sl-flow">Flow ×1</span>
     </div>
-    <div class="ar-prompt" id="sl-prompt"><small>Slice the part that means</small><span id="sl-mean">…</span></div>
+    <div class="ar-prompt" id="sl-prompt"><small>${GD?"Slice the term":"Slice the part that means"}</small><span id="sl-mean">…</span></div>
     <div class="ar-canvas-wrap slice-wrap"><canvas id="sliceCanvas" width="760" height="620"></canvas></div>
-    <div class="ar-banner" id="sl-banner">${A.relax?"Relaxed: nothing is lost.":"Swipe the part that fits. Dodge the bursts."}</div>`;
+    <div class="ar-banner" id="sl-banner">${A.relax?"Relaxed: nothing is lost.":`Swipe the ${GD?"term":"part"} that fits. Dodge the bursts.`}</div>`;
 
   const cv=$('#sliceCanvas'), ctx=cv.getContext('2d');
+  /* The drawing was 760x620 whatever shape the screen gave it, so on a phone
+     every seal was squeezed to half its width and its label with it. It takes the
+     shape of the box it is shown in. */
+  { const b=cv.getBoundingClientRect();
+    if(b.width>0 && b.height>0) cv.width=Math.round(clamp(cv.height*b.width/b.height, 360, 1700)); }
   const W=cv.width, H=cv.height;
+  /* what a tile says and what it means, from whichever vocabulary is in play;
+     a guest tile's id is the card itself */
+  const nameOf=(id)=>GD?GD.front(id,60):PARTS[id].text;
+  const meanOf=(id)=>GD?GD.back(id,140):PARTS[id].mean;
+  const promptHTML=()=>GD?esc(G.prompt):G.prompt;
   const G = { score:0, lives:3, flow:1, best:0, tiles:[], trail:[], blade:[], speed:1.0,
     prompt:null, target:null, spawnedAt:0, waveActive:false, over:false, ready:false, readyT:0,
     correctSliced:false, level:0, pointerDown:false, last:null, questions:0, hits:0 };
@@ -21146,11 +21231,11 @@ function startSlice(){
     if(G.ready) return;   // never restart a beat already in progress
     // adaptive: bias toward a part-kind at random, weak parts surfaced by QE
     const kind = pick(["prefix","root","suffix"]);
-    const targetId = QE.pickPart(kind);
-    const p = PARTS[targetId];
-    G.prompt = p.mean; G.target = targetId;
+    const targetId = GD ? (GD.pick(c=>c.f.length<=48)||GD.pick()) : QE.pickPart(kind);
+    G.prompt = GD ? GD.hint(targetId,140) : PARTS[targetId].mean; G.target = targetId;
     G.questions++; G.roundN=(G.roundN||0)+1;
-    $('#sl-mean').textContent = p.mean;
+    $('#sl-mean').textContent = G.prompt;
+    $('#sl-prompt').classList.toggle('long', G.prompt.length>44);
     const promptEl=$('#sl-prompt');
     if(promptEl){ promptEl.classList.remove('pulse','flash'); void promptEl.offsetWidth;
       promptEl.classList.add(G.roundN<=1?'pulse':'flash'); }
@@ -21159,13 +21244,15 @@ function startSlice(){
     // nothing freezes, so it reads as one continuous stream rather than a restart.
     G.ready=true;
     G.readyT = G.roundN<=1 ? (A.relax?0.9:0.7) : (A.relax?0.42:0.3);
+    // a definition is a sentence, and a sentence takes longer to read than "heart"
+    if(GD) G.readyT=Math.max(G.readyT, Math.min(2.4, 0.3+G.prompt.split(/\s+/).length*0.13)*(A.relax?1.3:1));
     G._pending = { targetId, kind };
   }
   function launchPending(){
     const targetId=G._pending.targetId; G._pending=null;
     // build the toss: 1 correct + 2 distractors (same kind, distinct meaning) + rare bomb
     const nWrong = 2 + (G.level>=6?1:0);
-    const wrong = QE.distractParts(targetId, nWrong);
+    const wrong = GD ? GD.wrong(targetId, 2) : QE.distractParts(targetId, nWrong);
     const items = [{id:targetId, ok:true}].concat(wrong.map(id=>({id, ok:false})));
     if(!A.relax && Math.random() < 0.16 + Math.min(0.12,G.level*0.015)) items.push({bomb:true});
     tossWave(shuffle(items));
@@ -21178,17 +21265,36 @@ function startSlice(){
     // slow, floaty arc: tiles rise gently to the upper third and hang, giving read + react time
     const gravity = (A.relax?0.072:0.088) + G.level*0.003;
     const baseVy = -(A.relax?9.0:9.6) - G.level*0.08;
+    /* on a narrow board there is no room side by side, so they rise in a column */
+    const step = GD ? 92 : W<560 ? 70 : 0, rank=shuffle(items.map((_,i)=>i));
     items.forEach((it,i)=>{
       const x = spread*(i+1) + (Math.random()*30-15);
       const vx = (x < W/2 ? 1 : -1) * (0.25+Math.random()*0.6);
+      const face = it.bomb ? null : GD ? tabletOf(it.id) : null;
       G.tiles.push({
-        id:it.id, ok:!!it.ok, bomb:!!it.bomb,
-        x, y:H+46, r:56, vx, vy: baseVy - Math.random()*0.8,
+        face, id:it.id, ok:!!it.ok, bomb:!!it.bomb,
+        x: face ? clamp(x, face.w/2+6, W-face.w/2-6) : x, y:H+46+rank[i]*step, r:56, vx: face?vx*0.4:vx, vy: baseVy - (step?0:Math.random()*0.8),
         g:gravity, rot:Math.random()*6.28, vr:(Math.random()-0.5)*0.06,
-        sliced:false, gone:false, label: it.bomb?"":(PARTS[it.id]?PARTS[it.id].text:"?"),
-        color: it.bomb?"#8a241f":( PARTS[it.id]?kindColor(PARTS[it.id].kind):"#4f7261")
+        sliced:false, gone:false, label: it.bomb||GD?"":(PARTS[it.id]?PARTS[it.id].text:"?"),
+        color: it.bomb?"#8a241f":( !GD && PARTS[it.id]?kindColor(PARTS[it.id].kind):"#4f7261")
       });
     });
+  }
+  /* A guest term can be "acute renal failure", which no disc holds. It goes on a
+     tablet cut to fit: wrapped to three lines at most, shrunk until it fits. */
+  function wrapLines(text, size, maxW, font){
+    ctx.font=font(size); const lines=[]; let cur="";
+    String(text).split(/\s+/).forEach(w=>{ const t=cur?cur+" "+w:w;
+      if(cur && ctx.measureText(t).width>maxW){ lines.push(cur); cur=w; } else cur=t; });
+    if(cur) lines.push(cur);
+    return { lines, w:Math.max(...lines.map(l=>ctx.measureText(l).width)) };
+  }
+  const FACE_FONT=(z)=>`600 ${z}px "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif`;
+  function tabletOf(card){
+    const text=GD.frontText(card,48), maxW=Math.min(W*0.56, 300);
+    let size=27, f=wrapLines(text,size,maxW,FACE_FONT);
+    while(size>15 && (f.lines.length>3 || f.w>maxW || f.lines.length*size*1.12>74)){ size-=2; f=wrapLines(text,size,maxW,FACE_FONT); }
+    return { size, lines:f.lines, w:Math.max(96, Math.min(f.w,maxW)+34), h:Math.max(58, f.lines.length*size*1.12+22) };
   }
   function kindColor(k){ return k==="prefix"?"#b5322b":k==="root"?"#33513f":"#8a6a2b"; }
 
@@ -21205,24 +21311,24 @@ function startSlice(){
       const gain = 10*G.flow + Math.max(0, 6 - Math.floor((performance.now()-G.spawnedAt)/500));
       G.score += Math.round(gain); $('#sl-score').textContent=G.score;
       G.flow = Math.min(8, G.flow+1); updateFlow();
-      QE.record([t.id], true);
+      if(GD) GD.note(t.id, true); else QE.record([t.id], true);
       Audio2.sfx.great(); FX.buzz(16);
       burst(t.x,t.y,t.color,14);
       FX.fly({x:rectOf().left+t.x*rectOf().width/cv.width, y:rectOf().top+t.y*rectOf().height/cv.height},
         "#sl-score", {n:3+Math.min(5,G.flow), pal:"gold"});
       if(G.flow===4 || G.flow===8) FX.swell(G.flow/4, 360);
-      banner(`<b style="color:var(--verd-deep)">${PARTS[t.id].text}</b> — ${PARTS[t.id].mean}. ✓`);
+      banner(`<b style="color:var(--verd-deep)">${nameOf(t.id)}</b> — ${meanOf(t.id)} ✓`);
       // brief beat, then next — tiles keep falling underneath, nothing freezes
       G.waveActive=false;
       setTimeout(()=>{ if(!G.over) newPrompt(); }, 140);
     } else {
       // wrong part sliced — teach, small penalty, no life lost
-      QE.record([t.id], false);
+      if(GD) GD.note(G.target, false); else QE.record([t.id], false);
       G.flow=1; updateFlow();
       G.score=Math.max(0,G.score-4); $('#sl-score').textContent=G.score;
       Audio2.sfx.bad(); FX.buzz(20);
       burst(t.x,t.y,"#8a5a2b",8);
-      banner(`That is <b>${PARTS[t.id].text}</b> (${PARTS[t.id].mean}) — you want <b>${G.prompt}</b>.`);
+      banner(`That is <b>${nameOf(t.id)}</b> (${meanOf(t.id)}) — you want <b>${promptHTML()}</b>.`);
     }
   }
   function loseLife(msg){
@@ -21246,15 +21352,22 @@ function startSlice(){
     const cx=(e.touches?e.touches[0].clientX:e.clientX), cy=(e.touches?e.touches[0].clientY:e.clientY);
     return { x:(cx-rc.left)*sx, y:(cy-rc.top)*sy }; }
   function segHitTile(p1,p2,t){
+    if(t.face) return segHitsBox(p1,p2,t);
     // distance from tile center to segment
     const dx=p2.x-p1.x, dy=p2.y-p1.y; const len2=dx*dx+dy*dy||1;
     let u=((t.x-p1.x)*dx+(t.y-p1.y)*dy)/len2; u=clamp(u,0,1);
     const px=p1.x+u*dx, py=p1.y+u*dy; const d=Math.hypot(t.x-px,t.y-py);
     return d < t.r+6;
   }
+  const inBox=(p,t,pad)=>Math.abs(p.x-t.x)<t.face.w/2+pad && Math.abs(p.y-t.y)<t.face.h/2+pad;
+  function segHitsBox(p1,p2,t){
+    const n=Math.max(1,Math.ceil(Math.hypot(p2.x-p1.x,p2.y-p1.y)/12));
+    for(let i=0;i<=n;i++) if(inBox({x:p1.x+(p2.x-p1.x)*i/n, y:p1.y+(p2.y-p1.y)*i/n}, t, 4)) return true;
+    return false;
+  }
   function onDown(e){ e.preventDefault(); G.pointerDown=true; G.last=toLocal(e);
     // tap-slice: if pressing directly on a tile
-    const p=G.last; G.tiles.forEach(t=>{ if(!t.sliced && Math.hypot(t.x-p.x,t.y-p.y)<t.r) sliceTile(t,true); }); }
+    const p=G.last; G.tiles.forEach(t=>{ if(!t.sliced && (t.face?inBox(p,t,8):Math.hypot(t.x-p.x,t.y-p.y)<t.r)) sliceTile(t,true); }); }
   function onMove(e){ if(!G.pointerDown) return; e.preventDefault();
     const p=toLocal(e); const prev=G.last||p; G.last=p;
     G.trail.push({x:p.x,y:p.y,life:1}); if(G.trail.length>16) G.trail.shift();
@@ -21270,7 +21383,7 @@ function startSlice(){
     A.cleanup&&A.cleanup();
     const acc = G.questions? Math.round(100*G.hits/G.questions):0;
     endCard($('#arcade-stage'),"slice", G.score,
-      `${G.hits} parts sliced clean · ${acc}% accuracy<br>Longest flow reached ×${G.flowMax||G.flow}`);
+      `${G.hits} ${GD?"terms":"parts"} sliced clean · ${acc}% accuracy<br>Longest flow reached ×${G.flowMax||G.flow}`);
   }
 
   let raf=null, lastT=performance.now();
@@ -21287,10 +21400,11 @@ function startSlice(){
       if(t.sliced){ t.rot += (t.va||0.2)*dt; if(t.y>H+80) t.gone=true; }
       else {
         anyLive=true;
-        if(t.y>H+70){ // fell off bottom un-sliced
+        // on the way down only: a tile waiting its turn below the board has not been missed
+        if(t.y>H+70 && t.vy>0){ // fell off bottom un-sliced
           t.gone=true;
           if(t.ok && !G.correctSliced){ // missed the right one
-            G.flow=1; updateFlow(); loseLife(`Missed <b>${PARTS[t.id].text}</b> — ${G.prompt}.`);
+            G.flow=1; updateFlow(); if(GD) GD.note(t.id, false); loseLife(`Missed <b>${nameOf(t.id)}</b> — ${promptHTML()}.`);
             if(!G.over){ G.waveActive=false; setTimeout(()=>{ if(!G.over) newPrompt(); }, 200); }
           }
         }
@@ -21308,6 +21422,18 @@ function startSlice(){
     render(ctx);
     if(!G.over) raf=requestAnimationFrame(loop);
   }
+  function drawTablet(t){
+    const f=t.face, w=f.w, h=f.h;
+    ctx.save(); ctx.translate(t.x,t.y); if(t.sliced){ ctx.globalAlpha=0.5; ctx.rotate(t.rot*0.05); }
+    ctx.beginPath(); ctx.rect(-w/2,-h/2,w,h);
+    ctx.fillStyle="#f3ecd8"; ctx.fill();
+    ctx.lineWidth=5; ctx.strokeStyle=t.color; ctx.stroke();
+    ctx.fillStyle="#191510"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.font=FACE_FONT(f.size);
+    f.lines.forEach((l,i)=>ctx.fillText(l, 0, (i-(f.lines.length-1)/2)*f.size*1.12));
+    if(t.sliced){ ctx.strokeStyle="rgba(181,50,43,.8)"; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(-w/2-6,4); ctx.lineTo(w/2+6,-4); ctx.stroke(); }
+    ctx.restore();
+  }
   function render(ctx){
     ctx.clearRect(0,0,W,H);
     // reed ambience
@@ -21318,6 +21444,7 @@ function startSlice(){
     ctx.restore();
     // tiles
     G.tiles.forEach(t=>{ if(t.gone) return;
+      if(t.face){ drawTablet(t); return; }
       ctx.save(); ctx.translate(t.x,t.y); ctx.rotate(t.rot);
       if(t.sliced) ctx.globalAlpha=0.5;
       // seal disc
@@ -21348,7 +21475,12 @@ function startSlice(){
     });
     // read-first overlay: full treatment only for the very first prompt (empty board).
     // Later rounds get a small, unobtrusive corner tag so the stream never feels like a restart.
-    if(G.ready && G.prompt){
+    if(G.ready && G.prompt && GD){
+      // the definition stands above the board already; the board only points at it
+      if(G.roundN<=1){ ctx.save(); ctx.globalAlpha=clamp(G.readyT*1.4,0,1); ctx.fillStyle="#f3ecd8";
+        ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.font=FACE_FONT(30);
+        ctx.fillText("Which term is it?", W/2, H*0.4); ctx.restore(); }
+    } else if(G.ready && G.prompt){
       if(G.roundN<=1){
         ctx.save(); ctx.globalAlpha=clamp(G.readyT*1.4,0,1);
         ctx.fillStyle="rgba(216,189,132,0.9)"; ctx.textAlign="center"; ctx.textBaseline="middle";
@@ -21392,17 +21524,17 @@ function startSlice(){
    MODE 2 — SEAL MATCH  (flip pairs: part↔meaning or term↔def)
    ================================================================ */
 function startMatch(){
-  const stage=stageMode("match");
+  const stage=stageMode("match"), GD=guest();
   const nPairs = 6;
   /* Terms are drawn only from the ones this player has built, so somebody one
      word into the game was dealt a "matching" round of a single pair. */
   const mode = (S().completedTerms||[]).length>=nPairs ? pick(["partMean","termDef"]) : "partMean";
-  const { pairs, mode:realMode } = QE.matchPairs(nPairs, mode);
+  const { pairs, mode:realMode } = GD ? { pairs:GD.pairs(nPairs), mode:"termDef" } : QE.matchPairs(nPairs, mode);
   // build tile list: each pair → two tiles
   let tiles=[];
   pairs.forEach(pr=>{
-    tiles.push({ key:pr.key, side:"a", text:pr.a.t, cls:pr.a.cls, conceptIds:pr.conceptIds, matched:false });
-    tiles.push({ key:pr.key, side:"b", text:pr.b.t, cls:pr.b.cls, conceptIds:pr.conceptIds, matched:false });
+    tiles.push({ key:pr.key, side:"a", text:pr.a.t, cls:pr.a.cls, full:pr.a.full, card:pr.card, conceptIds:pr.conceptIds, matched:false });
+    tiles.push({ key:pr.key, side:"b", text:pr.b.t, cls:pr.b.cls, full:pr.b.full, card:pr.card, conceptIds:pr.conceptIds, matched:false });
   });
   tiles=shuffle(tiles);
   const cols = tiles.length<=8?4 : tiles.length<=12?4:5;
@@ -21414,7 +21546,7 @@ function startMatch(){
       <span class="ar-chip">Time <b id="mt-time">0s</b></span>
     </div>
     <div class="ar-banner" id="mt-banner">${realMode==="termDef"?"Term to definition.":"Part to meaning."}</div>
-    <div class="match-grid" id="mt-grid" style="grid-template-columns:repeat(${cols},1fr);"></div>`;
+    <div class="match-grid${GD?" own":""}" id="mt-grid" ${GD?"":`style="grid-template-columns:repeat(${cols},1fr);"`}></div>`;
 
   const grid=$('#mt-grid');
   const G={ flips:0, matched:0, first:null, lock:false, t0:performance.now(), over:false, timer:null };
@@ -21431,6 +21563,8 @@ function startMatch(){
   function flip(t, btn){
     if(G.lock||G.over||t.matched||btn.classList.contains("flipped")) return;
     btn.classList.add("flipped"); Audio2.sfx.snap();
+    // a seal is small and a definition may not be: the whole of it is read below
+    if(t.full){ $('#mt-banner').textContent=t.full; btn.setAttribute("aria-label",t.full); }
     if(!G.first){ G.first={t,btn}; return; }
     // second flip
     G.flips++; $('#mt-moves').textContent=G.flips;
@@ -21441,7 +21575,7 @@ function startMatch(){
       setTimeout(()=>{
         a.btn.classList.add("matched"); btn.classList.add("matched");
         a.btn.setAttribute("aria-label","Matched"); btn.setAttribute("aria-label","Matched");
-        QE.record(t.conceptIds, true);
+        if(GD) GD.mark(t.card, true); else QE.record(t.conceptIds, true);
         G.matched++; $('#mt-pairs').textContent=`${G.matched}/${pairs.length}`;
         Audio2.sfx.great(); FX.buzz(14); G.lock=false;
         // the two halves of one fact, lit together — the pairing is the lesson
@@ -21451,14 +21585,16 @@ function startMatch(){
       }, 110);
     } else {
       // miss
-      QE.record(t.conceptIds, false); if(a.t.conceptIds) QE.record(a.t.conceptIds, false);
+      // two of the player's own cards turned over blind say nothing about knowing them
+      if(!GD){ QE.record(t.conceptIds, false); if(a.t.conceptIds) QE.record(a.t.conceptIds, false); }
       G.lock=true; Audio2.sfx.bad(); FX.buzz(18);
       a.btn.classList.add("miss"); btn.classList.add("miss");
-      $('#mt-banner').innerHTML=`Not a pair — turn them back and remember where they sit.`;
+      if(!GD) $('#mt-banner').innerHTML=`Not a pair — turn them back and remember where they sit.`;
       setTimeout(()=>{
         a.btn.classList.remove("flipped","miss"); btn.classList.remove("flipped","miss");
+        if(GD){ a.btn.setAttribute("aria-label","Face-down seal"); btn.setAttribute("aria-label","Face-down seal"); }
         G.lock=false;
-      }, 600);
+      }, GD?1100:600);
     }
   }
   function tick(){ if(G.over) return; const s=Math.floor((performance.now()-G.t0)/1000);
@@ -21502,23 +21638,29 @@ const FORGE_KINDS = ["build","finish","break","repair"];
    by the same rule the game teaches. Shared: the forge smashes it on an
    anvil and the spirit hall burns it off a seal, but the corruption is the
    same corruption. */
-function makeRepair(){
+function makeRepair(gd){
   for(let tries=0; tries<6; tries++){
-    const t=pickTermFrom(termPool(2)); if(!t) return null;
-    const need=TERMS[t].build.slice();
+    const t=gd ? gd.pick(c=>{ const w=gd.term(c); return !!w && !w.shards; }) : pickTermFrom(termPool(2));
+    if(!t) return null;
+    const T=gd?gd.term(t):TERMS[t], need=T.build.slice();
     const at=Math.floor(Math.random()*need.length);
     const real=need[at], bad=QE.distractParts(real,1)[0];
     if(!bad) continue;
     const broken=need.slice(); broken[at]=bad;
     const word=wordOf(broken);
-    if(!word || word.word===TERMS[t].spell) continue;
+    if(!word || word.word===T.spell) continue;
     return { term:t, need, at, real, bad, word };
   }
   return null;
 }
 
 function startForge(){
-  const stage=stageMode("forge");
+  const stage=stageMode("forge"), GD=guest();
+  const termOf=(t)=>GD?GD.term(t):TERMS[t];
+  /* a term of at least two pieces that passes `ok`, from whichever set is in play */
+  const choose=(ok)=>GD ? GD.pick(c=>{ const T=GD.term(c); return !!T && (!ok || ok(T)); })
+                        : pickTermFrom(termPool(2).filter(id=>!ok || ok(TERMS[id])));
+  const miss=()=>{ if(GD && G.round) GD.note(G.round.term, false, false, true); };
   stage.innerHTML=`
     <div class="ar-hud">
       <span class="ar-chip">Score <b id="fg-score">0</b></span>
@@ -21630,7 +21772,7 @@ function startForge(){
       renderBillet(); renderTray(); return;
     }
     if(r.kind==="finish"){
-      if(id===r.missing){ r.placed[r.at]=id; renderBillet(); renderTray();
+      if(samePiece(id,r.missing)){ r.placed[r.at]=id; renderBillet(); renderTray();
         later(()=>win(r.term, r.need), 140); }
       else blast(id, "Not what finishes it.");
       return;
@@ -21672,7 +21814,7 @@ function startForge(){
     // against that piece — not knowing where a root ends IS not knowing the root
     let n=0, hit=r.need[r.need.length-1];
     for(let k=0;k<r.segs.length;k++){ n+=r.segs[k].text.length; if(i<n){ hit=r.segs[k].id; break; } }
-    QE.record([hit], false);
+    QE.record([hit], false); miss();
     crack(`The cut falls inside <b>${signOf(hit)}</b> = ${PARTS[hit].mean}`);
   }
 
@@ -21695,7 +21837,7 @@ function startForge(){
     const r=G.round; if(r.kind!=="repair" || r.phase!=="smash") return;
     const sg=r.word.segs[i];
     if(sg.id!==r.bad){
-      QE.record([sg.id], false);
+      QE.record([sg.id], false); miss();
       crack(`<b>${signOf(sg.id)}</b> = ${PARTS[sg.id].mean}. That piece is sound.`);
       return;
     }
@@ -21710,9 +21852,9 @@ function startForge(){
 
   /* ---- the four rounds ---- */
   function roundBuild(){
-    const t=pickTermFrom(termPool(2)); if(!t) return false;
-    const T=TERMS[t], need=T.build.slice(), wrong=[];
-    need.forEach(id=>{ const d=QE.distractParts(id,1)[0];
+    const t=choose(); if(!t) return false;
+    const T=termOf(t), need=T.build.slice(), wrong=T.shards?GD.decoys(t,2):[];
+    if(!T.shards) need.forEach(id=>{ const d=QE.distractParts(id,1)[0];
       if(d && need.indexOf(d)<0 && wrong.indexOf(d)<0) wrong.push(d); });
     G.round={ kind:"build", term:t, need, placed:[],
               tray:shuffle(need.concat(wrong.slice(0,2))) };
@@ -21721,27 +21863,27 @@ function startForge(){
     return true;
   }
   function roundFinish(){
-    const t=pickTermFrom(termPool(2)); if(!t) return false;
-    const T=TERMS[t], need=T.build.slice();
+    const t=choose(); if(!t) return false;
+    const T=termOf(t), need=T.build.slice();
     const at=Math.floor(Math.random()*need.length), missing=need[at];
-    const wrong=QE.distractParts(missing,2); if(wrong.length<2) return false;
+    const wrong=T.shards?GD.decoys(t,2):QE.distractParts(missing,2); if(wrong.length<2) return false;
     G.round={ kind:"finish", term:t, need, at, missing,
               placed:need.map((id,i)=>i===at?null:id),
               tray:shuffle([missing].concat(wrong)) };
-    ask("Finish", cap(short(PARTS[missing].mean)));
+    ask("Finish", T.shards ? T.def : cap(short(PARTS[missing].mean)));
     renderBillet(); renderTray(); strikeOn(false);
     return true;
   }
   function roundBreak(){
     // only words the rule can cut: where two pieces share a letter across the
     // junction there is no honest boundary to tap, so those are never asked
-    const ids=termPool(2).filter(id=>{
-      const w=wordOf(TERMS[id].build);
-      return w && !w.fused && w.word===TERMS[id].spell
+    const t=choose(T=>{
+      const w=T.shards?null:wordOf(T.build);
+      return w && !w.fused && w.word===T.spell
           && w.word.length>=8 && w.segs.every(s=>s.text.length>=3);
     });
-    const t=pickTermFrom(ids); if(!t) return false;
-    const T=TERMS[t], w=wordOf(T.build), cuts=[]; let n=0;
+    if(!t) return false;
+    const T=termOf(t), w=wordOf(T.build), cuts=[]; let n=0;
     w.segs.forEach((s,i)=>{ n+=s.text.length; if(i<w.segs.length-1) cuts.push(n); });
     G.round={ kind:"break", term:t, need:T.build.slice(), segs:w.segs, cuts, found:[],
               spell:T.spell.toUpperCase() };
@@ -21750,10 +21892,10 @@ function startForge(){
     return true;
   }
   function roundRepair(){
-    const R=makeRepair(); if(!R) return false;
+    const R=makeRepair(GD); if(!R) return false;
     G.round={ kind:"repair", term:R.term, need:R.need, at:R.at, real:R.real, bad:R.bad,
               word:R.word, phase:"smash", placed:null, tray:[] };
-    ask("Repair", TERMS[R.term].def);
+    ask("Repair", termOf(R.term).def);
     if(G.firstRepair){ say("Smash the wrong piece."); G.firstRepair=false; }
     renderChips(); const tray=$('#fg-tray'); if(tray) tray.innerHTML=""; strikeOn(false);
     return true;
@@ -21764,7 +21906,7 @@ function startForge(){
     if(G.busy || !G.round || G.round.kind!=="build") return;
     const r=G.round;
     if(!r.placed.length){ crack("Nothing on the anvil yet."); return; }
-    const bad=r.placed.findIndex((id,i)=>id!==r.need[i]);
+    const bad=r.placed.findIndex((id,i)=>!samePiece(id,r.need[i]));
     if(bad<0){
       if(r.placed.length===r.need.length){ win(r.term, r.need); return; }
       crack("The word is not finished.");   // a true prefix: nothing to blast
@@ -21773,8 +21915,8 @@ function startForge(){
     const id=r.placed[bad];
     if(r.need.indexOf(id)>=0){
       // the right piece in the wrong place: it stays in the game
-      r.placed.splice(bad,1); renderBillet(); renderTray();
-      crack(`<b>${signOf(id)}</b> belongs — but not there.`);
+      r.placed.splice(bad,1); renderBillet(); renderTray(); miss();
+      crack(`<b>${esc(isShard(id)?fragOf(id):signOf(id))}</b> belongs — but not there.`);
       return;
     }
     blast(id, "");
@@ -21784,10 +21926,10 @@ function startForge(){
   function win(t, ids){
     if(G.busy || G.over) return;
     G.busy=true;
-    const T=TERMS[t], secs=(performance.now()-G.t0)/1000;
+    const T=termOf(t), secs=(performance.now()-G.t0)/1000;
     G.done++; G.streak++; G.streakMax=Math.max(G.streakMax,G.streak);
     ids.forEach(id=>G.worked.add(id));
-    QE.record(ids, true, secs<7);
+    if(GD) GD.note(t, true, secs<7); else QE.record(ids, true, secs<7);
     const mult = G.streak>=10?2 : G.streak>=5?1.5 : G.streak>=3?1.25 : 1;
     G.score += Math.round((60 + Math.max(0, 40-secs*4)) * mult);
     /* CLANG. The hammer, then the seal, a lean of the frame and light off the
@@ -21805,11 +21947,11 @@ function startForge(){
     sparks(16+Math.min(26, G.streak*3));
     const billet=$('#fg-billet');
     if(billet){ billet.classList.remove("empty");
-      billet.innerHTML=`<span class="fg-word stamped">${T.spell.toUpperCase()}</span>`; }
+      billet.innerHTML=`<span class="fg-word stamped">${esc(T.spell.toUpperCase())}</span>`; }
     const tray=$('#fg-tray'); if(tray) tray.innerHTML="";
     strikeOn(false);
     // the micro-reveal: the pieces, named, and not one word more
-    say(ids.map(id=>`<b>${signOf(id)}</b> = ${PARTS[id].mean}`).join("<br>"));
+    say((T.shards?"":ids.map(glossOf).join("<br>"))+(GD?`<div class="ar-yours">${GD.line(t)}</div>`:""));
     if(G.streak===3){ cry("Forge heating"); Audio2.sfx.chime(); }
     else if(G.streak===5){ cry("White hot"); Audio2.sfx.chime(); }
     else if(G.streak===10){ cry("Master forge"); Audio2.sfx.trophy(); }
@@ -21835,8 +21977,9 @@ function startForge(){
      teaches — while every correct piece stays exactly where it was lying. */
   function blast(id, why){
     const r=G.round;
-    QE.record([id], false);
-    crack(`${why?why+" ":""}<b>${signOf(id)}</b> = ${PARTS[id].mean}`);
+    if(!isShard(id)) QE.record([id], false);
+    miss();
+    crack(`${why?why+" ":isShard(id)?"Not in this one: ":""}${glossOf(id)}`);
     $$('#fg-tray .frag').concat($$('#fg-billet .frag'))
       .forEach(n=>{ if(n.dataset.id===id) n.classList.add("dead"); });
     if(r.tray){ const i=r.tray.indexOf(id); if(i>=0) r.tray.splice(i,1); }
@@ -21867,7 +22010,7 @@ function startForge(){
     Audio2.sfx.pour();     // the quench: the session's last sound
     endCard($('#arcade-stage'), "forge", G.score,
       `${G.done} terms forged &middot; ${G.cracks} cracked<br>
-       Longest streak ${G.streakMax} &middot; ${G.worked.size} parts worked`);
+       Longest streak ${G.streakMax}${GD?"":` &middot; ${G.worked.size} parts worked`}`);
   }
 
   const sb=$('#fg-strike'); if(sb) sb.onclick=strike;
@@ -21898,7 +22041,8 @@ const WISP = `<svg class="sp-wisp" id="sp-wisp" viewBox="0 0 48 58" aria-hidden=
   <circle cx="18" cy="23" r="2.6" fill="#0b0f0d"/><circle cx="30" cy="23" r="2.6" fill="#0b0f0d"/></svg>`;
 
 function startTrial(){
-  const stage=stageMode("spirit");
+  const stage=stageMode("spirit"), GD=guest();
+  const termOf=(t)=>GD?GD.term(t):TERMS[t];
   stage.innerHTML=`
     <div class="ar-hud">
       <span class="ar-chip">Score <b id="sp-score">0</b></span>
@@ -21961,7 +22105,7 @@ function startTrial(){
     if(a){ a.innerHTML=`<span class="ar-kind">${spec.kind}</span>${spec.ask}`;
       a.classList.remove("flash"); void a.offsetWidth; a.classList.add("flash"); }
     const sign=$('#sp-sign');
-    if(sign){ sign.innerHTML=spec.sign||""; sign.style.display=spec.sign?"":"none"; }
+    if(sign){ sign.innerHTML=spec.sign||""; sign.classList.toggle("long", !!spec.long); sign.style.display=spec.sign?"":"none"; }
     const fuse=$('#sp-fuse');
     if(fuse){ fuse.style.display=G.limit?"":"none"; fuse.classList.remove("urgent");
       const i=fuse.querySelector('i'); if(i) i.style.width="100%"; }
@@ -21985,7 +22129,23 @@ function startTrial(){
   }
 
   /* ---- the five signs ---- */
+  /* the player's own set, asked both ways: the term for its definition, and the
+     definition for its term. Reading time is the player's, so the fuse is cut to
+     the length of what has to be read. */
+  function guestSign(spot){
+    const c=GD.pick(); if(!c) return false;
+    const opts=[c].concat(GD.wrong(c,3));
+    const text=spot ? opts.map(o=>GD.front(o,60)) : opts.map(o=>GD.back(o,110));
+    const read=(text.join(" ")+" "+(spot?GD.hint(c,140):c.f)).split(/\s+/).length;
+    const sign=spot?esc(GD.hint(c,140)):GD.front(c,60);
+    setRound({ kind:spot?"Spot":"Decode", sign, long:sign.length>30, ask:spot?"Name the term.":"Decode the sign.",
+      ids:[], card:c, wordSeals:spot && opts.every(o=>o.f.length<=18), limit:A.relax?0:Math.min(26, 8+read*0.25),
+      seals:shuffle(opts.map((o,i)=>({label:text[i], ok:o===c, card:o}))), reveal:GD.line(c) });
+    return true;
+  }
+  const guestRead=(n)=>GD.pick(c=>{ const T=GD.term(c); return !!T && !T.shards && T.build.length>=n; });
   function roundDecode(){
+    if(GD) return guestSign(false);
     const t=pickTermFrom(termPool(2)); if(!t) return false;
     const T=TERMS[t];
     const others=Object.keys(TERMS).filter(x=>x!==t && TERMS[x].def!==T.def);
@@ -22005,6 +22165,7 @@ function startTrial(){
     return true;
   }
   function roundSpot(){
+    if(GD) return guestSign(true);
     const id=soloPart(pick(["prefix","root","suffix"])); if(!id) return false;
     const wrong=QE.distractParts(id,2); if(wrong.length<2) return false;
     setRound({ kind:"Spot", sign:cap(PARTS[id].mean), ask:"Name the piece.",
@@ -22043,9 +22204,9 @@ function startTrial(){
     return true;
   }
   function roundRepair(){
-    const R=makeRepair(); if(!R) return false;
-    setRound({ kind:"Repair", sign:R.word.word.toUpperCase(), ask:cap(TERMS[R.term].def),
-      ids:R.need, repair:R, phase:"smash", wordSeals:true, limit:A.relax?0:12,
+    const R=makeRepair(GD); if(!R) return false;
+    setRound({ kind:"Repair", sign:R.word.word.toUpperCase(), ask:cap(termOf(R.term).def),
+      card:GD?R.term:null, ids:R.need, repair:R, phase:"smash", wordSeals:true, limit:A.relax?0:12,
       seals:R.word.segs.map(sg=>({label:sg.text.toUpperCase(), ok:sg.id===R.bad, id:sg.id})),
       reveal:R.need.map(id=>`<b>${signOf(id)}</b> = ${PARTS[id].mean}`).join(" &middot; ") });
     say("Smash the wrong piece.");
@@ -22054,9 +22215,9 @@ function startTrial(){
   /* CHAIN — three retrievals inside five seconds, and the third one is only
      answerable because the first two just happened. */
   function roundChain(){
-    const three=termPool(3);
-    const t=pickTermFrom(three.length?three:termPool(2)); if(!t) return false;
-    const T=TERMS[t];
+    const three=GD?[]:termPool(3);
+    const t=GD ? (guestRead(3)||guestRead(2)) : pickTermFrom(three.length?three:termPool(2)); if(!t) return false;
+    const T=termOf(t);
     const links=T.build.map(id=>({ id, opts:shuffle([id].concat(QE.distractParts(id,2))) }));
     if(links.some(l=>l.opts.length<2)) return false;
     G.chainOf={ term:t, links, at:0 };
@@ -22066,7 +22227,7 @@ function startTrial(){
   function chainLink(){
     const C=G.chainOf, L=C.links[C.at];
     setRound({ kind:"Chain", sign:cap(short(PARTS[L.id].mean)), ask:"Tap the piece.",
-      ids:[L.id], wordSeals:true, chainStep:true, limit:A.relax?0:5,
+      card:GD?C.term:null, ids:[L.id], wordSeals:true, chainStep:true, limit:A.relax?0:5,
       seals:shuffle(L.opts.map(o=>({label:signOf(o), ok:o===L.id, id:o}))),
       reveal:`<b>${signOf(L.id)}</b> = ${PARTS[L.id].mean}` });
     chain(C.at ? "Chain ×"+C.at : "");
@@ -22078,7 +22239,9 @@ function startTrial(){
     const r=G.round;
     if(!sl.ok){
       if(node) node.classList.add("burn");
-      if(sl.id){ QE.record([sl.id], false);
+      if(GD && r.card) GD.note(r.card, false, false, !!sl.id);
+      if(sl.card) say(`<span class="bad">That is ${GD.line(sl.card)}</span>`);
+      else if(sl.id){ QE.record([sl.id], false);
         say(`<span class="bad"><b>${signOf(sl.id)}</b> = ${PARTS[sl.id].mean}</span>`); }
       else say(`<span class="bad">Not that one.</span>`);
       Audio2.sfx.bad(); FX.buzz(18);
@@ -22106,13 +22269,13 @@ function startTrial(){
       const C=G.chainOf; C.at++;
       if(C.at<C.links.length){ chain("Chain ×"+C.at); later(chainLink, 240); return; }
       chain("Chain ×"+C.links.length);
-      land(TERMS[C.term], TERMS[C.term].build.slice(),
-        TERMS[C.term].build.map(id=>`<b>${signOf(id)}</b> = ${PARTS[id].mean}`).join(" &middot; "));
+      land(termOf(C.term), termOf(C.term).build.slice(),
+        termOf(C.term).build.map(id=>`<b>${signOf(id)}</b> = ${PARTS[id].mean}`).join(" &middot; "));
       return;
     }
     burnOthers(node);
     const t=r.repair?r.repair.term:null;
-    land(t?TERMS[t]:null, r.ids, r.reveal);
+    land(t?termOf(t):null, r.ids, r.reveal);
   }
   /* the spirit recovers and vanishes — no explanation screen, and the next
      one is already on its way in */
@@ -22121,13 +22284,15 @@ function startTrial(){
     const secs=G.t;
     G.done++; G.right++; G.streak++; G.streakMax=Math.max(G.streakMax,G.streak);
     (ids||[]).forEach(id=>{ if(PARTS[id]) G.worked.add(id); });
-    QE.record(ids||[], true, secs<4);
+    const card=GD && G.round.card;
+    if(card){ GD.note(card, true, secs<4); if(T) revealHTML=(revealHTML||"")+`<div class="ar-yours">${GD.line(card)}</div>`; }
+    else QE.record(ids||[], true, secs<4);
     const mult = G.streak>=10?2 : G.streak>=5?1.5 : G.streak>=3?1.25 : 1;
     G.score += Math.round((50 + (G.limit?Math.max(0, 50*(1-secs/G.limit)):20)) * mult);
     Audio2.sfx.great(); FX.buzz(22); FX.impact("#bd9d5f", 0.13, 200);
     FX.swell(0.6+Math.min(1.4,G.streak*0.14), 320);
     const sign=$('#sp-sign');
-    if(sign && T){ sign.style.display=""; sign.innerHTML=cap(T.spell); }
+    if(sign && T){ sign.style.display=""; sign.innerHTML=esc(cap(T.spell)); }
     { const at=sign||$('#arcade-stage');
       FX.celebrate(G.streak===10?3 : (G.streak===5||G.streak===3)?2 : 1, at, {pal:"jade", still:true});
       if(sign && T) FX.sheen(sign,{delay:80}); }
@@ -22146,6 +22311,7 @@ function startTrial(){
     if(G.busy || !G.round) return;
     G.busy=true; G.done++; G.streak=0;
     const r=G.round;
+    if(GD && r.card) GD.note(r.card, false);
     if(!A.relax) G.lives--;
     Audio2.sfx.bad(); FX.buzz(26); FX.shake(7,220);
     wisp("fell");
@@ -22157,7 +22323,7 @@ function startTrial(){
     if(G.over) return;
     if(G.done>=SPIRIT_GOAL || (G.lives<=0 && !A.relax)){ finish(); return; }
     G.busy=false; say(""); chain("");
-    if(!G.queue.length) G.queue=shuffle(SPIRIT_KINDS.slice());
+    if(!G.queue.length) G.queue=shuffle(GD ? ["decode","spot","decode","spot"].concat(GD.reads>=3?["repair","chain"]:[]) : SPIRIT_KINDS.slice());
     const kind=G.queue.shift();
     const made = kind==="spot"     ? roundSpot()
                : kind==="impostor" ? roundImpostor()
@@ -22174,7 +22340,7 @@ function startTrial(){
     G.over=true;
     endCard($('#arcade-stage'), "spirit", G.score,
       `${G.right} signs read &middot; ${G.lives} ${G.lives===1?"life":"lives"} left<br>
-       Longest streak ${G.streakMax} &middot; ${G.worked.size} parts worked`);
+       Longest streak ${G.streakMax}${GD?"":` &middot; ${G.worked.size} parts worked`}`);
   }
 
   /* the fuse burns on its own clock so a stalled answer costs the spirit,
@@ -22207,6 +22373,7 @@ const RUSH_SECS = 20;
 /* When it fires: the first time a session's streak reaches five, once. Earned
    rather than rolled, so a player can feel what caused it. */
 function rushDue(G){
+  if(guest()) return false;   // the Rush asks about the Lexicon's words, not the player's
   if(A.rush===false) return false;
   if(G.rushed) return false;
   return A.rush===true || G.streak>=5;
@@ -22345,7 +22512,7 @@ function backToMenu(){
   $('#arcade-stage').style.display="none"; $('#arcade-menu').style.display="grid"; renderMenu();
   $('#arcade-back').onclick=leave;
 }
-window.__RD_ARCADE = { open, quick, startMode,
+window.__RD_ARCADE = { open, quick, startMode, next:()=>startMode(anotherMode(lastQuick)),
   stageMode, endCard, backToMenu, bareOf, signOf,
   setCleanup:(fn)=>{ stopMode(); A.cleanup=fn; },
   relaxed:()=>A.relax,
@@ -22485,11 +22652,74 @@ function detectSep(body){
   if(share(l=>l.indexOf(":")>=0)>=0.6) return {sep:":", rowSep:"\n"};
   return {sep:"\t", rowSep:"\n"};
 }
+/* A WHOLE QUIZLET PAGE, SELECTED AND COPIED. Export is offered only to the
+   person who made a set, and only on the website, so for most sets a player
+   actually studies from, the page is the only text there is. It reads as a line
+   for the term and a line for its meaning, under "Terms in this set (24)", with
+   the page's own buttons and progress headings mixed in. `loose` accepts such a
+   list without the heading; it is a guess, and the result says so. */
+const PAGE_HEAD=/^(?:terms|flashcards|cards) in (?:this|the) set\s*(?:\(?\s*(\d+)\s*\)?)?$/i;
+const PAGE_END=/^(?:students (?:also|have also)\b.*|other sets by\b.*|other quizlet sets\b.*|recommended for you.*|related (?:sets|questions|textbook).*|verified questions.*|recent flashcard sets.*|sets? found in .*|about us|quizlet for schools)$/i;
+const PAGE_NOISE=/^(?:still learning(?: \(\d+\))?|mastered(?: \(\d+\))?|not studied(?: \(\d+\))?|not started(?: \(\d+\))?|you(?:'|\u2019)ve (?:begun|started|been) learning these.*|you haven(?:'|\u2019)t studied these.*|you know these.*|keep it up!?|select these \d+|star(?:red)? \(\d+\)|your stats|sort by.*|alphabetical|original order|add to folder|play audio|get a hint|see more|show more|view more|hide definitions|show definitions|terms and definitions|image:?|\d+ ?(?:\/|of) ?\d+)$/i;
+function pageRows(body, loose){
+  const lines=body.split(/\r?\n/).map(l=>l.trim());
+  let at=lines.findIndex(l=>PAGE_HEAD.test(l)), want=0;
+  if(at<0 && !loose) return null;
+  if(at>=0) want=+(PAGE_HEAD.exec(lines[at])[1]||0);
+  let rest=lines.slice(at+1);
+  if(at>=0){
+    const end=rest.findIndex(l=>PAGE_END.test(l)); if(end>=0) rest=rest.slice(0,end);
+    rest=rest.filter(l=>!PAGE_NOISE.test(l) && !(l && !/[\p{L}\p{N}]/u.test(l)));   // and icons, which copy as a lone star
+  }
+  const full=rest.filter(Boolean);
+  let flat=full;
+  /* a meaning of several lines breaks the count of two; where the copy left a
+     blank line between faces or between cards, that says where one stops */
+  if(!want ? full.length%2 : full.length>want*2){
+    const blocks=[]; let cur=[];
+    rest.concat("").forEach(l=>{ if(l) cur.push(l); else if(cur.length){ blocks.push(cur); cur=[]; } });
+    if(want ? blocks.length===want*2 : blocks.length%2===0 && blocks.length>=8) flat=blocks.map(b=>b.join(" "));
+    else if(blocks.length>=4 && (!want || blocks.length===want) && blocks.every(b=>b.length>=2))
+      flat=[].concat(...blocks.map(b=>[b[0], b.slice(1).join(" ")]));
+  }
+  const unsure = !!want && flat.length!==want*2;
+  if(want) flat=flat.slice(0,want*2);
+  const rows=[]; rows.unsure=unsure; for(let i=0;i+1<flat.length;i+=2) rows.push([flat[i],flat[i+1]]);
+  return rows.length ? rows : null;
+}
+/* The same page pasted into a box also carries its markup, where each face is
+   its own element, so a meaning of five lines is still one face. Parsed into a
+   document that is never shown and never runs anything. */
+function pageHTMLRows(html){
+  if(!html || html.length>MAX_TEXT) return null;
+  try{
+    const doc=new DOMParser().parseFromString(html,"text/html");
+    const faces=Array.from(doc.querySelectorAll('[class*="TermText"]')).filter(n=>!n.querySelector('[class*="TermText"]'));
+    if(faces.length<4 || faces.length%2){
+      /* no names to go by (a browser may strip them): the blocks still say where
+         a face ends, and a line break inside one is only a line break */
+      doc.querySelectorAll("script,style").forEach(n=>n.remove());
+      doc.querySelectorAll("br").forEach(n=>n.replaceWith(" "));
+      doc.querySelectorAll("div,p,li,ul,ol,h1,h2,h3,h4,h5,h6,section,article,header,footer,button,a,tr,td,th,table")
+        .forEach(n=>{ n.before("\uE000"); n.after("\uE000"); });
+      return pageRows((doc.body.textContent||"").replace(/\s+/g," ").replace(/\uE000/g,"\n"));
+    }
+    const rows=[]; for(let i=0;i<faces.length;i+=2) rows.push([clean(faces[i].innerHTML,true), clean(faces[i+1].innerHTML,true)]);
+    return rows;
+  }catch(e){ return null; }
+}
+/* a link, or the sentence Quizlet's own Share button writes around one */
+const isSetLink=(t)=>{ t=String(t||"").trim();
+  return t.length<400 && /(?:quizlet\.com|quizlet\.app|qzlt)\S*/i.test(t) && !/\t/.test(t) && t.split(/\n/).length<=3; };
+
 function parse(text, opt){
   opt=opt||{};
   text=String(text||"").replace(/^\ufeff/,"");
   if(text.length>MAX_TEXT) text=text.slice(0,MAX_TEXT);
+  const auto=!opt.sep || opt.sep==="auto";
   const { h, body, anki } = readHeaders(text);
+  const page=!anki && auto ? (pageHTMLRows(opt.html) || pageRows(body)) : null;
+  if(page){ const p=toCards(page, new Set(), false, opt); if(p.cards.length) return Object.assign(p,{source:"quizlet", deck:"", sep:"page", unsure:!!page.unsure}); }
   let sep, rowSep="\n";
   if(opt.sep && opt.sep!=="auto") sep=SEP_NAMES[opt.sep]||opt.sep;
   else if(h.separator){ const v=h.separator; sep=SEP_NAMES[v.toLowerCase()]||(v.length===1?v:"\t"); }
@@ -22500,7 +22730,17 @@ function parse(text, opt){
   const meta=new Set();
   ["notetype column","deck column","guid column","tags column"].forEach(k=>{
     const n=parseInt(h[k],10); if(n>0) meta.add(n-1); });
-  const rows=splitRows(body, sep, rowSep, quotes);
+  const res=toCards(splitRows(body, sep, rowSep, quotes), meta, html, opt);
+  /* no separator most lines agree on: a term on one line and its meaning on the
+     next, which is what copying part of a page gives */
+  const n=body.split(/\r?\n/).filter(l=>l.trim()).length;
+  if(!anki && auto && n>=8 && res.cards.length*3<n){
+    const rows=pageRows(body, true), g=rows && toCards(rows, new Set(), html, opt);
+    if(g && g.cards.length>=MIN_PLAY) return Object.assign(g,{source:opt.source||"text", deck:"", sep:"lines", guessed:true});
+  }
+  return Object.assign(res,{ source: anki?"anki":(opt.source||"text"), deck: h.deck || "", sep });
+}
+function toCards(rows, meta, html, opt){
   const out=[], dupe=new Set(); let skipped=0;
   for(const r of rows){
     const fields=r.filter((_,i)=>!meta.has(i)).map(x=>clean(x, html)).filter(x=>x);
@@ -22512,8 +22752,7 @@ function parse(text, opt){
     if(out.length>=MAX_CARDS) break;
   }
   const flipped = opt.noOrient ? false : orient(out);
-  return { cards:out, skipped, flipped, source: anki?"anki":(opt.source||"text"),
-           deck: h.deck || "", sep };
+  return { cards:out, skipped, flipped };
 }
 /* A deck exported definition-first reads as a list of paragraphs to take apart.
    The test is shape, not content: a term is a word or two, a definition is a
@@ -22672,13 +22911,14 @@ function tally(cards){
 /* ==================================================================
    3. THE SHELF — decks in their own corner of storage
    ================================================================== */
+const GAMES=["slice","match","forge","spirit"];
 let SHELF=null, writeFailing=false, writeT=null;
 function shelf(){
   if(SHELF) return SHELF;
   SHELF={v:1, decks:[]};
   try{
     const raw=localStorage.getItem(KEY);
-    if(raw){ const j=JSON.parse(raw); if(j && Array.isArray(j.decks)) SHELF={v:1, decks:j.decks.filter(okDeck).map(fixDeck)}; }
+    if(raw){ const j=JSON.parse(raw); if(j && Array.isArray(j.decks)) SHELF={v:1, play:typeof j.play==="string"?j.play:null, decks:j.decks.filter(okDeck).map(fixDeck)}; }
   }catch(e){ SHELF={v:1, decks:[]}; }
   return SHELF;
 }
@@ -22688,6 +22928,7 @@ function okDeck(d){ return d && typeof d==="object" && typeof d.id==="string" &&
 function fixDeck(d){
   return { id:d.id, name:String(d.name||"Untitled deck").slice(0,80), source:String(d.source||"text"),
     added:+d.added||Date.now(), best:+d.best||0,
+    bests:GAMES.reduce((o,m)=>{ o[m]=+(d.bests&&d.bests[m])||0; return o; },{}),
     cards:d.cards.filter(c=>c && typeof c.f==="string" && typeof c.b==="string" && c.f && c.b)
       .slice(0,MAX_CARDS).map(c=>({f:c.f.slice(0,600), b:c.b.slice(0,600), s:+c.s||0, r:+c.r||0})) };
 }
@@ -22712,8 +22953,180 @@ function addDeck(name, cards, source){
 function removeDeck(id){ const sh=shelf(); sh.decks=sh.decks.filter(d=>d.id!==id); writeNow(); }
 function getDeck(id){ return shelf().decks.find(d=>d.id===id)||null; }
 function flipDeck(id){ const d=getDeck(id); if(!d) return;
-  d.cards.forEach(c=>{ const t=c.f; c.f=c.b; c.b=t; c.s=0; c.r=0; }); writeNow(); }
+  d.cards.forEach(c=>{ const t=c.f; c.f=c.b; c.b=t; c.s=0; c.r=0; }); SRC=null; writeNow(); }
 function summary(){ const sh=shelf(); return { decks:sh.decks.length, cards:sh.decks.reduce((n,d)=>n+d.cards.length,0) }; }
+
+/* ==================================================================
+   3b. THE SET IN PLAY — what the four mini games draw from
+
+   One set can be put in play, and then the Hall's four games ask about it
+   instead of the Lexicon until the player says otherwise. The games see it only
+   through `source()`: a card to ask about, wrong answers that are really wrong,
+   and somewhere to write the result. Faces leave here escaped unless the name
+   says Text.
+   ================================================================== */
+const faceKey=(s)=>String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim() || String(s).trim();
+/* cards no two of which share a face: two seals reading "heart" is two right
+   answers, whichever side they are on */
+function distinct(cards, n, seed){
+  const f=new Set(), b=new Set(), out=[];
+  (seed||[]).forEach(c=>{ f.add(faceKey(c.f)); b.add(faceKey(c.b)); });
+  for(const c of cards){ const x=faceKey(c.f), y=faceKey(c.b);
+    if(f.has(x) || b.has(y)) continue;
+    f.add(x); b.add(y); out.push(c); if(out.length>=n) break; }
+  return out;
+}
+const playable=(d)=>!!d && distinct(d.cards, MIN_PLAY).length>=MIN_PLAY;
+function active(){ const id=shelf().play, d=id && getDeck(id); return playable(d) ? d : null; }
+
+/* the pieces a word the Lexicon cannot read is forged from: the words of a
+   phrase, or runs of letters broken before a consonant that opens a syllable */
+function shardsOf(front){
+  const t=String(front).replace(/\([^)]*\)|\[[^\]]*\]/g," ").trim().split(/\s+/).filter(Boolean);
+  if(t.length>=2) return t.length<=6 && t.join(" ").length<=60 ? t : null;
+  const w=Array.from(t[0]||"");
+  if(w.length<5 || w.length>24 || !/^[\p{L}\p{M}'\u2019-]+$/u.test(w.join(""))) return null;
+  const n=Math.max(2, Math.min(5, Math.round(w.length/3.5))), out=[]; let from=0;
+  const vowel=(c)=>/[aeiouy]/i.test(c||"");
+  for(let i=1;i<n;i++){
+    const at=Math.round(i*w.length/n);
+    const cut=[at,at-1,at+1].find(k=>k-from>=2 && w.length-k>=2 && !vowel(w[k]) && vowel(w[k+1])) || at;
+    if(cut-from<2) continue;
+    out.push(w.slice(from,cut).join("")); from=cut;
+  }
+  out.push(w.slice(from).join(""));
+  return out.length>=2 ? out : null;
+}
+const escRe=(s)=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+/* "Gastritis: inflammation of the stomach" asks for gastritis by saying it */
+function hintText(c, n){
+  let b=c.b; const f=c.f.replace(/\([^)]*\)|\[[^\]]*\]/g," ").trim();
+  if(f.length>=2) try{ b=b.replace(new RegExp("(^|[^\\p{L}\\p{N}])"+escRe(f)+"(?=$|[^\\p{L}\\p{N}])","giu"),"$1____"); }catch(e){}
+  return trim(b, n);
+}
+let SRC=null;
+function source(){
+  const d=active(); if(!d) return null;
+  if(SRC && SRC.deck===d) return SRC;
+  const terms=new Map(); let recent=[], live=null;
+  function term(c){
+    if(terms.has(c)) return terms.get(c);
+    const a=analyse(c.f); let t=null;
+    const def=esc(hintText(c,140));
+    if(a.kind==="read" && a.build.length>=2) t={ spell:a.word, def, build:a.build.slice() };
+    else { const sh=shardsOf(c.f);
+      if(sh) t={ spell:c.f.replace(/\([^)]*\)|\[[^\]]*\]/g," ").replace(/\s+/g," ").trim(), def, shards:true, build:sh.map((x,i)=>"~"+i+":"+x) }; }
+    terms.set(c,t); return t;
+  }
+  const forgeable=d.cards.filter(term);
+  const mark=(c,ok)=>{ c.s=(c.s||0)+1; if(ok) c.r=(c.r||0)+1; writeSoon(); };
+  SRC={ deck:d, name:d.name, cards:d.cards, term, mark,
+    canForge:forgeable.length>=3, reads:forgeable.filter(c=>!term(c).shards).length,
+    pick(ok){
+      const pool=ok?d.cards.filter(ok):d.cards;
+      if(!pool.length) return null;
+      const fresh=pool.filter(c=>recent.indexOf(c)<0);
+      const c=draw(fresh.length?fresh:pool, 1)[0];
+      recent.push(c); if(recent.length>Math.min(8, d.cards.length>>1)) recent.shift();
+      live=c; return c;
+    },
+    wrong:(c,n)=>distinct(shuffle(d.cards), n, [c]),
+    pairs:(n)=>distinct(draw(d.cards, Math.min(d.cards.length, 60)).concat(shuffle(d.cards)), n).map((c,i)=>({ key:"g"+i, card:c, conceptIds:[],
+      a:{t:esc(trim(c.f,46)), full:c.f, cls:"seal-part"+((k)=>k>13?" tiny":k>10||c.f.length>14?" small":"")(Math.max(...c.f.split(/\s+/).map(x=>x.length)))},
+      b:{t:esc(trim(c.b,64)), full:c.b, cls:"seal-mean"} })),
+    decoys(c,n){
+      const have=new Set(term(c).build.map(x=>x.slice(x.indexOf(":")+1).toLowerCase())), out=[];
+      shuffle(d.cards).some(o=>{ if(o===c) return false; const sh=shardsOf(o.f); if(!sh) return false;
+        const x=sh[Math.floor(Math.random()*sh.length)], k=x.toLowerCase();
+        if(!have.has(k)){ have.add(k); out.push("~d"+out.length+":"+x); } return out.length>=n; });
+      return out;
+    },
+    /* One question moves a card's tally once, on the first answer: getting it
+       right after being told is not knowing it. The parts of a word the Lexicon
+       reads are the game's own and go to the mastery model like any answer. */
+    note(c, ok, fast, tallyOnly){
+      if(live===c){ live=null; mark(c,ok); }
+      if(tallyOnly || !QE) return;
+      const a=analyse(c.f), ids=a.kind==="read"?a.build:a.kind==="part"?[a.id]:[];
+      if(ids.length) QE.record(ids, ok, fast);
+    },
+    frontText:(c,n)=>trim(c.f,n), hint:hintText,
+    front:(c,n)=>esc(trim(c.f,n)), back:(c,n)=>esc(trim(c.b,n)),
+    line:(c)=>`<b>${esc(trim(c.f,60))}</b> \u2014 ${esc(trim(c.b,200))}`,
+    known:()=>d.cards.filter(c=>c.r>0 && c.r*2>=c.s).length,
+    best:(m)=>(d.bests&&d.bests[m])||0,
+    saveBest(m,score){ const nb=score>(d.bests[m]||0); if(nb) d.bests[m]=score; writeNow(); return nb; }
+  };
+  return SRC;
+}
+/* Put a set in play and stand the player in front of the four games. */
+let NOTE="";
+function play(id, note){
+  shelf().play=id||null; SRC=null; NOTE=note||""; writeNow();
+  AR.backToMenu();
+  const row=$('#ac-source');
+  // the paste box may have been scrolled to; the games start at the top
+  for(let n=row; n; n=n.parentElement) if(n.scrollTop) n.scrollTop=0;
+  return row;
+}
+/* The one door from outside the Hall: to the games when there is a set to play,
+   to the paste box when there is not. */
+function enter(from){
+  if(from==="title") adoptSave();
+  AR.open(from, ()=>{
+    if(active()) return;
+    const d=shelf().decks.find(playable);
+    if(d) play(d.id); else openShelf();
+  });
+}
+function sourceRow(){
+  const row=el("div","ac-source"); row.id="ac-source";
+  const ds=shelf().decks.filter(playable), d=active();
+  if(!ds.length){
+    row.innerHTML=`<span class="ac-src-say">Play these with your own words.</span>
+      <button class="btn sm" type="button" id="ac-add">Add a Quizlet set</button>`;
+    row.querySelector("#ac-add").onclick=()=>{ Audio2.sfx.paper(); openShelf(); };
+    return row;
+  }
+  row.innerHTML=`<div class="seg" role="group" aria-label="Whose words to play"></div>`;
+  renderSeg(row.querySelector(".seg"), [["","The Lexicon"]].concat(ds.map(x=>[x.id, trim(x.name,28)])), d?d.id:"", (v)=>play(v));
+  if(d){
+    const c=d.cards[0], box=el("div","ac-set");
+    box.innerHTML=`<b class="ac-set-name"></b><span class="small ac-set-note" aria-live="polite"></span>
+      <span class="small muted ac-set-eg"></span><span class="small muted ac-set-eg"></span>
+      <div class="gs-actions"><button class="btn" type="button" id="ac-play">Play now \u2192</button>
+        <button class="btn quiet sm" type="button" id="ac-flip">Swap sides</button>
+        <button class="btn quiet sm" type="button" id="ac-more">Add another set</button></div>`;
+    box.querySelector(".ac-set-name").textContent=d.name;
+    box.querySelector(".ac-set-note").textContent=NOTE || `${d.cards.length} cards \u00b7 ${source().known()} known`;
+    box.querySelector(".ac-set-eg").textContent=`First: ${trim(c.f,40)} \u2014 ${trim(c.b,60)}`;
+    // a pairing that slipped a line is right at the top and wrong at the bottom
+    const z=d.cards[d.cards.length-1]; box.querySelectorAll(".ac-set-eg")[1].textContent=`Last: ${trim(z.f,40)} \u2014 ${trim(z.b,60)}`;
+    box.querySelector("#ac-play").onclick=()=>{ Audio2.sfx.stamp(); AR.next(); };
+    box.querySelector("#ac-flip").onclick=()=>{ Audio2.sfx.paper(); flipDeck(d.id); play(d.id, "Sides swapped."); };
+    box.querySelector("#ac-more").onclick=()=>{ Audio2.sfx.paper(); openShelf(); };
+    row.appendChild(box); NOTE="";
+  }
+  return row;
+}
+/* Paste anywhere outside a game and a set comes in. Only text that is plainly a
+   set: a list this had to guess at waits for the box, where guessing is asked for. */
+document.addEventListener("paste",(e)=>{
+  const at=E.current(), t=e.target, st=$('#arcade-stage');
+  if(t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||"") || t.isContentEditable)) return;
+  if(document.querySelector('.modal.show,.modal.open')) return;
+  if(at==="s-arcade" ? (st && st.style.display!=="none" && !$('#gs-decks')) : (at!=="s-title" && at!=="s-hub")) return;
+  const cd=e.clipboardData; if(!cd) return;
+  const text=cd.getData("text/plain")||"", res=parse(text,{html:cd.getData("text/html"), source:/\t/.test(text)?"quizlet":"text"});
+  if(res.guessed || distinct(res.cards,MIN_PLAY).length<MIN_PLAY) return;
+  e.preventDefault();
+  const go=()=>afterImport(res, "", res.source, "#gs-paste-peek");
+  if(at==="s-arcade") go();
+  else { if(at==="s-title") adoptSave(); AR.open(at==="s-title"?"title":"hub", go); }
+});
+/* the title screen holds a blank state until a save is loaded; playing on it
+   would write that blank state over the player's progress */
+function adoptSave(){ if(E.Save.has()){ const s=E.Save.read(); if(s){ E.setS(s); E.applySettings(); } } }
 
 /* ==================================================================
    4. TEXT OUT — the verified Lexicon, in the shapes Anki and Quizlet import
@@ -22865,15 +23278,14 @@ function renderShelf(stage){
   const wrap=el("div","guest");
   wrap.innerHTML=`
     <div class="gs-head">
-      <span class="eyebrow">Your own deck \u00b7 read through the Lexicon</span>
-      <h3>Guest Scroll</h3>
-      <p class="small muted">Bring a Quizlet or Anki deck. Every word its parts can spell, you take apart;
-        the rest you play as cards. Your deck stays yours \u2014 it never enters the Lexicon.</p>
+      <span class="eyebrow">Guest Scroll</span>
+      <h3>Play your own set</h3>
+      <p class="small muted">Copy it, paste it, play it in all four games.</p>
     </div>
     <div class="gs-decks" id="gs-decks"></div>
     <div class="gs-grid">
       <section class="panel gs-in" aria-labelledby="gs-in-h">
-        <h4 id="gs-in-h">Bring a deck in</h4>
+        <h4 id="gs-in-h">Add a set</h4>
         <div class="seg" id="gs-src" role="tablist"></div>
         <div class="gs-src-body" id="gs-src-body"></div>
       </section>
@@ -22937,12 +23349,13 @@ function renderOutCount(){
   say("#gs-out-count", rows.length ? `${rows.length} verified cards \u00b7 ${t} terms, ${p} parts, each term with its breakdown.`
                                    : UI.scope==="shaky" ? "No shaky parts \u2014 nothing to send." : "Nothing met yet. Play a little first.");
 }
+const playBtn=(b,id)=>{ b.onclick=()=>{ Audio2.sfx.stamp(); play(id); }; };
 function renderDecks(){
   const host=$('#gs-decks'); if(!host) return;
   host.innerHTML="";
   const sh=shelf();
   if(!sh.decks.length){
-    host.innerHTML=`<p class="gs-empty small muted">No guest decks yet. Bring one in below.</p>`;
+    host.innerHTML=`<p class="gs-empty small muted">No sets yet. Paste one below.</p>`;
     return;
   }
   sh.decks.forEach(d=>{
@@ -22958,13 +23371,17 @@ function renderDecks(){
       </div>
       <div class="gs-deck-act">
         <button class="btn sm" type="button" data-act="play">Play</button>
+        <button class="btn ghost sm" type="button" data-act="cards">Cards</button>
         <button class="btn ghost sm" type="button" data-act="look">Look inside</button>
         <button class="btn quiet sm" type="button" data-act="drop">Remove</button>
       </div>`;
     $('.gs-name',row).textContent=d.name;
     const play=row.querySelector('[data-act="play"]');
-    if(d.cards.length<MIN_PLAY){ play.disabled=true; play.title=`A round needs ${MIN_PLAY} cards`; }
-    play.onclick=()=>{ Audio2.sfx.stamp(); start(d.id); };
+    const cards=row.querySelector('[data-act="cards"]');
+    if(!playable(d)) play.disabled=cards.disabled=true;
+    playBtn(play, d.id);
+    cards.title="One card at a time: cut it apart, or say what it means";
+    cards.onclick=()=>{ Audio2.sfx.stamp(); start(d.id); };
     row.querySelector('[data-act="look"]').onclick=()=>{ Audio2.sfx.paper(); lookInside(d.id); };
     const drop=row.querySelector('[data-act="drop"]');
     drop.onclick=()=>{
@@ -22975,46 +23392,93 @@ function renderDecks(){
     host.appendChild(row);
   });
 }
+/* Every way in ends here, and here ends at the games: a set that can be played
+   is put in play at once, with what was made of it said in one line beside the
+   first card, so a wrong reading is seen before it is studied. */
 function afterImport(res, name, source, where){
   if(!res.cards.length){
-    say(where, res.skipped ? "No card in there had both a front and a back. Check the separator." : "Nothing to bring in.");
+    say(where, res.skipped ? "No card in there had both a front and a back. Check the separator under Options." : "Nothing to bring in.");
     Audio2.sfx.bad(); return null;
   }
-  const d=addDeck(name || res.deck, res.cards, source);
+  const same=shelf().decks.find(d=>d.cards.length===res.cards.length &&
+    d.cards.every((c,i)=>(c.f===res.cards[i].f && c.b===res.cards[i].b) || (c.f===res.cards[i].b && c.b===res.cards[i].f)));
+  const d=same || addDeck(String(name||"").trim() || res.deck || nameFor(res.cards), res.cards, source);
   if(!d) return null;
   const t=tally(d.cards);
   Audio2.sfx.page();
-  say(where, `\u201c${d.name}\u201d: ${t.n} cards${res.skipped?` (${res.skipped} skipped)`:""}${res.flipped?", sides swapped to term-first":""}. The Lexicon reads ${t.read} in full.`);
-  renderDecks();
-  const first=$('#gs-decks .gs-deck'); if(first) FX.celebrate(t.read?2:1, first, {pal:"gold"});
+  if(!playable(d)){
+    say(where, `\u201c${d.name}\u201d is on the shelf, but a game needs ${MIN_PLAY} different cards and it has ${distinct(d.cards,MIN_PLAY).length}.`);
+    renderDecks(); return d;
+  }
+  const row=play(d.id, same ? "Already on your shelf. Ready to play."
+    : `${t.n} cards ready${res.skipped?` \u00b7 ${res.skipped} skipped`:""}${res.flipped?" \u00b7 sides swapped so the term comes first":""}${res.unsure?". Some lines didn't pair up, so check these two cards":""}`);
+  if(row) FX.celebrate(2, row, {pal:"gold"});
   return d;
+}
+/* nobody should have to name a set to play it */
+function nameFor(cards){ return trim(cards[0].f,24)+(cards.length>1?` + ${cards.length-1} more`:""); }
+/* everything the paste box, its button and the clipboard share */
+function bringText(text, opt){
+  opt=opt||{};
+  const where="#gs-paste-peek";
+  if(!String(text||"").trim()){ say(where,"Nothing is copied yet. Copy your set in Quizlet, then come back."); return null; }
+  if(isSetLink(text)){ Audio2.sfx.bad();
+    say(where,"That's the link. Quizlet doesn't let other sites open a set from its link, so copy the words: open it in your browser, Select All, Copy, then paste here."); return null; }
+  const res=parse(text,{sep:opt.sep, html:opt.html, source: /\t/.test(text) && !/^#/m.test(text) ? "quizlet" : "text"});
+  return afterImport(res, opt.name, res.source, where);
 }
 function renderSource(){
   const host=$('#gs-src-body'); if(!host) return;
   host.innerHTML="";
   if(UI.src==="paste"){
     host.innerHTML=`
-      <input class="gloss-search gs-name-in" id="gs-name" type="text" maxlength="80" placeholder="Deck name" aria-label="Deck name">
-      <textarea class="gloss-search gs-paste" id="gs-paste" rows="7" spellcheck="false"
-        aria-label="Paste a deck" placeholder="gastritis&#9;inflammation of the stomach&#10;cardi/o&#9;heart"></textarea>
-      <div class="gs-sep"><span class="small muted">Between term and definition</span><div class="seg" id="gs-sep"></div></div>
-      <ul class="small muted gs-help">
-        <li><b>Quizlet:</b> open the set \u2192 \u22ef \u2192 Export \u2192 Copy text.</li>
-        <li><b>Anki:</b> File \u2192 Export \u2192 Notes in Plain Text.</li>
-      </ul>
-      <div class="gs-actions"><button class="btn sm" type="button" id="gs-paste-go">Bring it in</button>
-        <span class="small muted" id="gs-paste-peek" aria-live="polite"></span></div>`;
+      <ol class="small gs-help">
+        <li><b>Any set:</b> open it in your browser, not the app. Select All, then Copy.</li>
+        <li><b>A set you made:</b> on quizlet.com, \u22ef \u2192 Export \u2192 Copy text.</li>
+      </ol>
+      <button class="btn lg gs-clip" type="button" id="gs-clip">Paste and play</button>
+      <p class="small gs-peek" id="gs-paste-peek" aria-live="polite"></p>
+      <textarea class="gloss-search gs-paste" id="gs-paste" rows="3" spellcheck="false"
+        aria-label="Paste a set" placeholder="Or paste here"></textarea>
+      <div class="gs-actions"><button class="btn sm" type="button" id="gs-paste-go" hidden>Play it</button></div>
+      <details class="gs-more"><summary>Options</summary>
+        <input class="gloss-search gs-name-in" id="gs-name" type="text" maxlength="80" placeholder="Name this set" aria-label="Name this set">
+        <div class="gs-sep"><span class="small muted">Between term and definition</span><div class="seg" id="gs-sep"></div></div>
+        <p class="small muted">Anki: File \u2192 Export \u2192 Notes in Plain Text, and paste that.</p>
+      </details>`;
     let sep="auto";
-    const peek=()=>{ const v=$('#gs-paste').value; if(!v.trim()){ say("#gs-paste-peek",""); return; }
+    const peek=()=>{ const v=$('#gs-paste').value; if(!v.trim() || isSetLink(v)){ say("#gs-paste-peek",""); return; }
       const r=parse(v,{sep}); const t=tally(r.cards);
-      say("#gs-paste-peek", `${r.cards.length} cards \u00b7 ${t.read} the Lexicon can read`); };
+      say("#gs-paste-peek", `${r.cards.length} cards found${t.read?` \u00b7 ${t.read} the Lexicon can take apart`:""}`); };
     renderSeg($('#gs-sep'), [["auto","Auto"],["tab","Tab"],["comma","Comma"],[" - ","Dash"]], sep, (v)=>{ sep=v; peek(); });
-    let pt=null; $('#gs-paste').oninput=()=>{ clearTimeout(pt); pt=setTimeout(peek, 220); };
-    $('#gs-paste-go').onclick=()=>{
-      const v=$('#gs-paste').value;
-      const res=parse(v,{sep, source: /\t/.test(v) && !/^#/m.test(v) ? "quizlet" : "text"});
-      const d=afterImport(res, $('#gs-name').value, res.source, "#gs-paste-peek");
-      if(d){ $('#gs-paste').value=""; $('#gs-name').value=""; }
+    const box=$('#gs-paste'), goBtn=$('#gs-paste-go');
+    const bring=(text,html)=>bringText(text,{sep, html, name:$('#gs-name').value});
+    let pt=null; box.oninput=()=>{ goBtn.hidden=!box.value.trim(); clearTimeout(pt); pt=setTimeout(()=>{ if(box.isConnected) peek(); }, 220); };
+    goBtn.onclick=()=>bring(box.value);
+    /* a paste into an empty box is the whole request; nobody pastes a set in
+       order to look at it. If it cannot be played the text stays, to be fixed. */
+    box.onpaste=(e)=>{
+      const cd=e.clipboardData, text=cd && cd.getData("text/plain");
+      if(!text || box.value.trim()) return;
+      e.preventDefault(); box.value=text; goBtn.hidden=false;
+      bring(text, cd.getData("text/html"));
+    };
+    $('#gs-clip').onclick=async ()=>{
+      /* one read for both the words and the page's markup: a second read would
+         raise the browser's paste prompt a second time */
+      let text=null, html="";
+      const cb=navigator.clipboard;
+      try{
+        if(cb.read){
+          const get=async (it,ty)=>it.types.indexOf(ty)>=0 ? (await it.getType(ty)).text() : "";
+          text="";
+          for(const it of await cb.read()){ text=text||await get(it,"text/plain"); html=html||await get(it,"text/html"); }
+        } else text=await cb.readText();
+      }catch(e){ text=null; }
+      if(!box.isConnected) return;
+      if(text===null){ say("#gs-paste-peek","Your browser kept the clipboard to itself. Paste into the box below instead."); box.focus(); return; }
+      if(text.trim()){ box.value=text; goBtn.hidden=false; }
+      bring(text, html);
     };
   } else if(UI.src==="file"){
     host.innerHTML=`
@@ -23079,6 +23543,7 @@ function lookInside(id){
   wrap.innerHTML=`
     <div class="gs-head"><span class="eyebrow">Look inside</span><h3 class="gs-name"></h3>
       <p class="small muted">${t.n} cards \u00b7 ${t.read} read in full \u00b7 ${t.part} parts it knows \u00b7 ${t.some} partly read \u00b7 ${t.plain} not in the Lexicon</p></div>
+    <input class="gloss-search" id="gs-li-name" type="text" maxlength="80" aria-label="Set name">
     <div class="gs-actions">
       <button class="btn ghost sm" type="button" id="gs-li-back">\u2190 Shelf</button>
       <button class="btn quiet sm" type="button" id="gs-li-flip">Swap sides</button>
@@ -23088,6 +23553,8 @@ function lookInside(id){
     <div class="gs-actions"><button class="btn ghost sm" type="button" id="gs-li-more" hidden>Show more</button></div>`;
   stage.appendChild(wrap);
   $('.gs-name',wrap).textContent=d.name;
+  { const nm=$('#gs-li-name'); nm.value=d.name;
+    nm.oninput=()=>{ d.name=nm.value.trim()||nameFor(d.cards); $('.gs-name',wrap).textContent=d.name; SRC=null; writeSoon(); }; }
   $('#gs-li-back').onclick=()=>{ Audio2.sfx.paper(); backToShelf(); };
   $('#gs-li-flip').onclick=()=>{ flipDeck(id); Audio2.sfx.paper(); lookInside(id); };
   let filter="all", shown=0;
@@ -23366,7 +23833,7 @@ function finish(){
     b.onclick=()=>{ Audio2.sfx.paper(); openShelf(); }; acts.appendChild(b); }
 }
 
-window.__RD_DECK = { openShelf, start, replay, summary,
+window.__RD_DECK = { openShelf, start, replay, summary, enter, play, source, sourceRow, bringText, playable, shardsOf,
   parse, analyse, tally, segment, partial, clean, exportRows, ankiText, quizletText,
   addDeck, removeDeck, getDeck, flipDeck, shelf:()=>shelf(),
   ankiDecks, ankiPull, ankiPush, acWhy,

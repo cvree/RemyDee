@@ -484,6 +484,12 @@ to 23; everything cut was the game's own waiting or a screen in the way. Use
 through: it can be cut short by a press. `startChapter` goes straight to the
 first word and `openChapter` still shows the brief. `test45` guards it.
 
+**16. A set is played, not filed.** See `docs/SET_PASS.md`. A pasted Quizlet set
+(an export or a whole copied page) goes straight to the four mini games, which
+draw from it through `__RD_DECK.source()` until the player switches back to the
+Lexicon. Each mode asks `guest()` once as it opens. Guest text reaches the modes
+escaped unless the accessor's name says Text. `test46` guards it.
+
 ### What is left — verified, not speculation
 
 **Art.**
