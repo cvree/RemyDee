@@ -1,0 +1,25 @@
+name: Test
+
+# Every suite, on every pull request. Nothing here deploys.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  suites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock jsdom playwright
+      - run: node syntaxcheck.js
+      - name: jsdom suites
+        run: ls test[0-9]*.js | xargs -P 4 -I{} sh -c 'node {} > {}.log 2>&1 && echo "ok {}" || { cat {}.log; echo "FAILED {}"; exit 1; }'
+      - name: Layout in a real browser
+        run: npx playwright install --with-deps chromium && node browsercheck.js

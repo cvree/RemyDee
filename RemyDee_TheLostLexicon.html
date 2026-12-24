@@ -11,6 +11,15 @@
 <meta property="og:type" content="website" />
 <!-- The tab icon is the game's own seal, drawn inline: the file ships with no assets, and that includes this one. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='%23b5322b'/%3E%3Crect x='7' y='7' width='50' height='50' rx='8' fill='none' stroke='%23f3ecd8' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Palatino,Georgia,serif' font-weight='700' font-size='30' fill='%23f3ecd8'%3E%CE%A1%CE%94%3C/text%3E%3C/svg%3E" />
+<!-- These four are served beside the page on the site and only matter there. Opened as a bare file, the game does not miss them. -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:image" content="https://cvree.github.io/RemyDee/preview.png" />
+<meta property="og:url" content="https://cvree.github.io/RemyDee/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Remy Dee" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- THE FONT LINK USED TO HOLD THE WHOLE GAME HOSTAGE.
@@ -509,6 +518,7 @@ h1,h2,h3{font-family:var(--font-cal);font-weight:700;line-height:1.12;color:var(
   background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:shine 6s linear infinite;}
 /* SplitText reveal */
+.split-word{display:inline-block;white-space:nowrap;}
 .split-piece{display:inline-block;opacity:0;transform:translateY(.4em);}
 .split-piece.rb-in{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease);}
 .blur-in{opacity:0;filter:blur(8px);transform:translateY(8px);}
@@ -1204,7 +1214,7 @@ h1,h2,h3{font-family:var(--font-cal);font-weight:700;line-height:1.12;color:var(
   box-shadow:0 18px 44px var(--shadow),inset 0 0 60px rgba(0,0,0,.5);min-height:440px;}
 .workshop-bench{position:absolute;inset:0;z-index:1;pointer-events:none;}
 /* the busy backdrop: training warriors, hanging blueprints, lanterns */
-.bench-scene{position:absolute;left:0;right:0;bottom:0;height:100%;opacity:.9;}
+.bench-scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;opacity:.9;}
 .bench-lantern{position:absolute;top:14px;width:26px;height:34px;border-radius:6px 6px 8px 8px;
   background:radial-gradient(circle at 50% 40%,#ffcf7a,#d5643a);box-shadow:0 0 24px 6px rgba(230,140,58,.4);
   animation:lanternSway 4s ease-in-out infinite;}
@@ -3463,6 +3473,36 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
   .decode-opts .decode-opt:not(.right):not(.wrong)::before,
   .rp-opts .rp-opt::before{content:counter(key);margin-right:9px;font-size:.78em;opacity:.55;}
 }
+/* ---------- THE RELEASE PASS ---------- */
+.been-card{padding:14px 16px;}
+.been-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(74,63,49,.16);}
+.been-row:first-of-type{border-top:0;}
+.been-t{min-width:0;display:flex;flex-direction:column;}
+.been-row .btn{flex:0 0 auto;}
+.ask-card{max-width:440px;}
+.ask-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+.ask-actions .btn{flex:1 1 150px;}
+.set-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;}
+.set-about{line-height:1.55;}
+.end-next{margin-top:12px;}
+/* Taller than a phone, the last page scrolled its own backdrop away. The page
+   scrolls inside the scene now, like every other one. */
+#s-end .title-wrap{min-height:0;overflow-y:auto;overflow-x:hidden;justify-content:safe center;}
+/* The bench is dark and its scout's report, road code and footnote were set in
+   the ink the parchment screens use. They could not be read at all. */
+#forge-body>.road-report,#forge-body>.comm-note,
+#forge-body>.road-code .muted{color:rgba(243,236,216,.86);}
+#forge-body>.road-code .rc-code{background:rgba(243,236,216,.14);color:var(--parch);}
+#forge-body>div>b{color:#e2c98f;}
+.bench-scene{opacity:.5;}
+.forge-blueprint:empty{display:none;}
+/* The fox sat on top of the list it is keeping company, and on the bench's own heading. */
+#radix-hub{z-index:3;}
+@media(max-width:700px){
+  .set-btns{justify-content:flex-start;}
+  .forge-radix{display:none;}
+  #s-title .title-wrap{min-height:0;overflow-y:auto;overflow-x:hidden;justify-content:safe center;}
+}
 </style>
 </head>
 <body>
@@ -3573,7 +3613,7 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
       <div class="backdrop" id="hub-bg"></div>
       <header class="topbar">
         <span class="brand">&#929;&#916; Remy<b>&middot;</b>Dee</span>
-        <span class="stat"><span class="k">Day</span> <span id="hub-day">1</span></span>
+        <span class="stat"><span class="k">Road</span> <span id="hub-day">1</span></span>
         <span class="stat"><span class="k">Reputation</span> <span id="hub-rep">0</span></span>
         <span class="stat"><span class="k">Ink</span> <span id="hub-coin">0</span></span>
         <span class="stat"><span class="k">Pages</span> <span id="hub-pages">0</span>/8</span>
@@ -3629,7 +3669,7 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
               <p class="small muted" id="ledger-note">Serve travelers well and recover the lost pages of the Great Medical Lexicon.</p>
               <div class="meter-row"><span>Lexicon mastery</span><span id="mastery-pct">0%</span></div>
               <div class="meter"><i id="mastery-bar" style="width:0%"></i></div>
-              <div class="meter-row"><span>Today&rsquo;s parties</span><span id="day-progress-txt">0 / 0</span></div>
+              <div class="meter-row"><span>Roads recovered</span><span id="day-progress-txt">0 / 0</span></div>
               <div class="meter"><i id="day-progress-bar" style="width:0%"></i></div>
               <div class="radix-nap" id="radix-note">Radix dozes by the tea kettle&hellip;</div>
               <div class="mt center">
@@ -4037,7 +4077,9 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
         <div class="intro-text" id="end-body" style="min-height:auto;margin-top:16px;"></div>
         <div class="reward-grid" id="end-rewards"></div>
         <div class="title-actions">
-          <button class="btn" id="end-continue"></button>
+          <button class="btn lg" id="end-continue"></button>
+          <button class="btn ghost" id="end-hub">Back to the school</button>
+          <button class="btn ghost" id="end-share">Share</button>
         </div>
       </div>
     </section>
@@ -4089,6 +4131,19 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
           <button class="icon-btn" id="settings-close" aria-label="Close">✕</button>
         </div>
         <div class="modal-body" id="settings-body"></div>
+      </div>
+    </div>
+
+    <div class="modal" id="modal-ask">
+      <div class="modal-card ask-card">
+        <div class="modal-hd"><h2 id="ask-title"></h2></div>
+        <div class="modal-body">
+          <p id="ask-body"></p>
+          <div class="ask-actions">
+            <button class="btn" id="ask-no" type="button"></button>
+            <button class="btn ghost" id="ask-yes" type="button"></button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -5532,8 +5587,96 @@ function mark(k){
   return `<svg class="mk" viewBox="0 0 16 16" aria-hidden="true" focusable="false">${p}</svg>`;
 }
 
+/* ==================================================================
+   THE SCATTERED WORDS
+   The campaign's travelers ask for forty-three of the Lexicon's
+   seventy-eight terms. The other thirty-five were only ever seen as wrong
+   answers, and the trophy for building every term could not be earned.
+
+   So a recovered road can be walked again. The people who live along it come
+   back with one more word, and each asks as somebody who remembers the first
+   one. An entry borrows its traveler whole and changes only the asking.
+   ================================================================== */
+const RETURNS = {};      // chapter id -> traveler ids, in the order they ask
+[
+  ["prologue", "lio", "gastric", 2,
+   "My belly has mended. Now the infirmary wants one word for its shelf of stomach remedies: not the inflammation, only the word that says whose shelf it is."],
+  ["ch1", "cai", "nasal", 2,
+   "The apothecary sells me a spray and will not label it until I give the plain describing word for where it goes. Take the Latin root this time, not the Greek."],
+  ["ch1", "bo", "aural", 2,
+   "The harbour clerk wrote that my trouble was of the mouth. One wrong letter! Give me the Latin describing word for where the water sat."],
+  ["ch1", "fen", "rhinoplasty", 2,
+   "A practice blade broke my nose and it healed crooked. The surgeon offers to rebuild it, not remove it. What do I ask for?"],
+  ["ch1", "mei", "subcutaneous", 3,
+   "This remedy must go under the skin and no deeper. Build me the describing word for that layer: under, then skin, then the ending."],
+  ["ch1", "ai", "arthritis", 2,
+   "Forty years at the ferry rope, and now my knuckles are hot and swollen. Not merely painful. Name what the swelling makes it."],
+  ["ch2", "kuang", "tachypnea", 2,
+   "I counted a climber's breaths against my drum and they ran at twice the beat. Not laboured, not stopped. Fast. Name it."],
+  ["ch2", "anshi", "pulmonary", 1,
+   "A torn page speaks of the great vessel that leaves the heart for the lungs. Its first word is missing: the Latin one that only says which organ."],
+  ["ch2", "shen", "pneumonia", 2,
+   "What began in my nose has gone to a friend's chest, and the healer hears water in the small air sacs. Name the condition, silent letter and all."],
+  ["ch2", "jun", "arthrocentesis", 3,
+   "My knee holds water like a skin flask. The healer will neither cut it open nor take anything out. She will put a needle in and draw it off."],
+  ["ch3", "xuemei", "carditis", 2,
+   "You have named the lining for me, and the sac. Now a case where the fire is in the heart as a whole. Mind how many times you write the i."],
+  ["ch3", "rongshu", "bradycardia", 3,
+   "My heart is large, and now it is lazy too: forty beats where there should be seventy. Name the slowness."],
+  ["ch3", "bai", "tachycardia", 3,
+   "Before every shot my heart runs like a deer, even lying still. The record shows it plainly. Name the fast one."],
+  ["ch3", "yun", "cardiologist", 2,
+   "You gave me the name of the field. A visitor asks for the person: the one who practises it. Change the ending and leave the rest alone."],
+  ["ch3", "song", "angiogram", 2,
+   "The blood-readers have made a picture of a vessel without opening it. The page needs a word for that record."],
+  ["ch4", "tan", "nephrology", 2,
+   "The pilgrim lives. The monastery now means to teach what saved him, and needs a sign for the door: the whole study of that organ."],
+  ["ch4", "yingzhao", "renal", 2,
+   "In my notes I write the Greek root, and the hospital answers in the Latin one. Give me their short describing word for the same organ."],
+  ["ch4", "ting", "hematology", 2,
+   "She has spun so many tubes that they are giving her a room of her own. Name the study she keeps in it."],
+  ["ch4", "changpu", "hemolysis", 3,
+   "I left a sample in plain water overnight, and by morning the red cells had burst and stained it through. Name the breaking apart."],
+  ["ch4", "meiying", "erythrocyte", 2,
+   "I named the protein. Now the little red vessel that carries it needs its own line in the ledger."],
+  ["ch4", "luo", "hepatitis", 2,
+   "A traveler's eyes have gone yellow, and the physician presses below the ribs on the right and frowns. Name the inflamed organ for the camp records."],
+  ["ch5", "banshi", "paraplegia", 3,
+   "My old comrade fell from the wall. Both his legs are still, and both his arms are strong. My word does not fit him. Find his."],
+  ["ch5", "biyu", "arteritis", 3,
+   "She woke with a tender cord at her temple and her sight dimming. The eye-healer fears an inflamed vessel, and not a vein. Name it quickly."],
+  ["ch5", "hua", "venous", 2,
+   "This blood is dark and slow, on its way home to the heart. One describing word for the vessels it travels in, please. Latin."],
+  ["ch5", "yewen", "intravenous", 3,
+   "She cannot swallow, so the remedy has to go straight into the vessel. Take the describing word you built for those vessels and put within in front."],
+  ["ch6", "beicook", "hemostasis", 2,
+   "Press hard, hold, and wait until it stops. I have done it in kitchens all my life. What do the surgeons call the stopping?"],
+  ["ch6", "kang", "coagulopathy", 3,
+   "He bleeds from every scratch and nothing I do thickens it. The fault lies in the clotting itself. Name that kind of disorder."],
+  ["ch6", "daowen", "phlebitis", 2,
+   "A red, tender line is running up my shin where the timber struck. Not the joint, not the bone: the vein. Name it."],
+  ["ch6", "feng2", "phlebectasis", 3,
+   "Years of standing guard, and the veins of my legs have stretched wide as rope. They do not hurt. They are only too wide. Name the widening."],
+  ["ch6", "jinhai", "gastrostomy", 3,
+   "He lives, but he cannot swallow. My teacher makes a small doorway into the stomach so that he can be fed. She takes nothing out this time."],
+  ["ch7", "lai", "leukocyte", 2,
+   "Under the lens there are crowds of red ones, and here and there a pale one, standing guard. Name the pale kind."],
+  ["ch7", "mei", "leukopenia", 3,
+   "Every cough in the village settles on this child. I counted the pale cells and there are far too few. Name the shortage."],
+  ["ch7", "zan", "thrombocyte", 2,
+   "My clot had a maker. The physician calls it a platelet, but the old page gives it a longer name, built like the other cells."],
+  ["ch7", "yingzhao", "lymphocyte", 2,
+   "This cell is pale like the rest, but it keeps house in the nodes and the clear vessels. Its first root says so. Name it."],
+  ["ch7", "meiying", "hematopoiesis", 3,
+   "I have named the cells one by one. The last blank in my ledger is where they come from: the marrow, making new blood. Name the making."]
+].forEach(([ch, from, term, tier, clue])=>{
+  const id="r_"+term;
+  TRAVELERS[id]=Object.assign({}, TRAVELERS[from], { id:from, from, term, tier, clue, concern:"" });
+  (RETURNS[ch]=RETURNS[ch]||[]).push(id);
+});
+
 /* expose */
-window.__RD_DATA = { PARTS, DIRECTIONS, TERMS, TERM_PRON, ROLES, TRAVELERS, SUPPLIES, SUPPLY_ICONS,
+window.__RD_DATA = { RETURNS, PARTS, DIRECTIONS, TERMS, TERM_PRON, ROLES, TRAVELERS, SUPPLIES, SUPPLY_ICONS,
   WEAPON_GLYPH, ENEMIES, CHAPTERS, ROUTES, REGIONS, PAGES, INTRO, SAFETY_NOTE,
   PARTY_LADDER, ESCORT_LADDER, BENCH_LADDER, ladderAt,
   BP_UNLOCK, BP_STARTING, blueprintsEarnedBy,
@@ -5680,8 +5823,21 @@ function killLenis(){
 /* ================= SplitText / BlurText reveals ================= */
 function splitText(node, mode){ // mode: 'char' | 'word'
   const text=node.textContent; node.textContent="";
-  const units = mode==="word" ? text.split(/(\s+)/) : text.split("");
   const spans=[];
+  /* Letter by letter, every letter was its own inline block, so a title could
+     break anywhere: on a phone the last screen of the game read "Lexic / on".
+     Each word is one unbreakable box with its letters inside. */
+  if(mode!=="word"){
+    text.split(/(\s+)/).forEach(w=>{
+      if(!w) return;
+      if(/^\s+$/.test(w)){ node.appendChild(document.createTextNode(w)); return; }
+      const box=document.createElement("span"); box.className="split-word"; node.appendChild(box);
+      w.split("").forEach(u=>{ const sp=document.createElement("span"); sp.className="split-piece"; sp.textContent=u;
+        box.appendChild(sp); spans.push(sp); });
+    });
+    return spans;
+  }
+  const units = text.split(/(\s+)/);
   units.forEach(u=>{
     if(/^\s+$/.test(u)){ node.appendChild(document.createTextNode(u)); return; }
     const s=document.createElement("span"); s.className="split-piece"; s.textContent=u;
@@ -6857,7 +7013,12 @@ const OLD_KEYS=["remydee_ink_remedy_v2","remydee_ink_remedy_v1"];
    saving starts working again so the player knows the earlier warning is over. */
 let saveFailing=false;
 const Save = {
+  /* TWO TABS, ONE SAVE. Each kept its own copy in memory and wrote the whole of
+     it, so the older tab put its old campaign back over the newer one the next
+     time anything was saved. A tab that hears another one write stops writing. */
+  asleep:false,
   write(state){
+    if(this.asleep) return false;
     let ok=true;
     try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){ ok=false; }
     if(!ok && !saveFailing){
@@ -6896,6 +7057,9 @@ const Save = {
     }catch(e){}
     return null;
   },
+  isKey(k){ return k===SAVE_KEY; },
+  /* a save from outside (a backup file), held to the same checks as a stored one */
+  check(o){ try{ return (o && typeof o==="object" && !Array.isArray(o) && o.ver>=3) ? migrate(JSON.parse(JSON.stringify(o))) : null; }catch(e){ return null; } },
   clear(){ try{ localStorage.removeItem(SAVE_KEY); localStorage.removeItem(SAVE_KEY+"_bak"); OLD_KEYS.forEach(k=>localStorage.removeItem(k)); }catch(e){} },
   has(){ return !!this.read(); }
 };
@@ -7257,7 +7421,8 @@ function newGame(){
        onBuildSuccess too, so an older save grows one on its next named term
        rather than needing a migration step. */
     seals:{},
-    finished:false
+    finished:false,
+    whole:false                // every term in the Lexicon has been built, and the game has said so
   };
 }
 let S = newGame();
@@ -7826,6 +7991,7 @@ function chapterForToday(){
    the list, so every authored traveler still gets their term built — just at a
    pace the player can actually absorb. */
 function partyFor(chapter){
+  if(S.servedChapterIds.includes(chapter.id)) return returnPartyFor(chapter);
   const num = chapter.num!=null ? chapter.num : CHAPTERS.findIndex(c=>c.id===chapter.id);
   const cap     = ladderAt(PARTY_LADDER, num);
   const escCap  = ladderAt(ESCORT_LADDER, num);
@@ -7852,6 +8018,54 @@ function partyFor(chapter){
   const escorts = escCap>=99 ? escortPool : escortPool.slice(0, escCap);
 
   return { builders, escorts, members: builders.concat(escorts), pending: nextPending };
+}
+/* THE SECOND WALK. A recovered road is walked with whoever on it still has a
+   scattered word to ask for. When they have all been answered the road is a
+   review, and it asks for the three words along it the player holds least well. */
+function scatteredOn(chapterId){
+  const done=new Set(S.completedTerms||[]);
+  const back=((D.RETURNS||{})[chapterId]||[]);
+  /* The chapter box can carry a player past roads they never built a word on.
+     Once the tale is told those first words are scattered too, or the Lexicon
+     could never be finished from there. */
+  const ch=S.finished ? CHAPTERS.find(c=>c.id===chapterId) : null;
+  const met=new Set();
+  return (ch?ch.builders:[]).concat(back).filter(id=>{ const t=TRAVELERS[id], who=t && (t.from||id);
+    if(!t || done.has(t.term) || met.has(who)) return false; met.add(who); return true; }).slice(0,7);
+}
+function scatteredLeft(){
+  if(S.finished) return Object.keys(TERMS).length-new Set(S.completedTerms||[]).size;
+  return CHAPTERS.reduce((n,c)=>n+scatteredOn(c.id).length,0); }
+/* how well a term is held, by its weakest part: reviews that stuck, less lapses */
+function termHold(term){
+  const t=TERMS[term]; if(!t) return 99;
+  return Math.min.apply(null, t.build.map(p=>{ const r=S.mastery.parts[p]||{}; return (+r.reps||0)-(+r.lapses||0)*2; }));
+}
+function returnPartyFor(chapter){
+  let builders=scatteredOn(chapter.id);
+  if(!builders.length){
+    const own=chapter.builders.concat((D.RETURNS||{})[chapter.id]||[]).filter(id=>TRAVELERS[id] && TRAVELERS[id].term);
+    builders=own.map(id=>({id, h:termHold(TRAVELERS[id].term)+Math.random()*0.5}))
+      .sort((a,b)=>a.h-b.h).map(x=>x.id);
+    // one person cannot ask for two words in the same company
+    const met=new Set();
+    builders=builders.filter(id=>{ const who=TRAVELERS[id].from||id; if(met.has(who)) return false; met.add(who); return true; }).slice(0,3);
+  }
+  const here=new Set(builders.map(id=>TRAVELERS[id].from||id));
+  const escorts=chapter.members.filter(id=>TRAVELERS[id] && !here.has(id))
+    .slice(0, Math.min(3, ladderAt(ESCORT_LADDER, chapter.num||0)));
+  return { builders, escorts, members:builders.concat(escorts), pending:(S.pending||[]).slice(), again:true };
+}
+/* The road the school sends you down once the campaign has nothing new: the
+   first recovered one with a scattered word on it, and after that the one
+   whose words are held least well. */
+function roadAgain(){
+  const been=CHAPTERS.filter(c=>S.servedChapterIds.includes(c.id));
+  if(!been.length) return null;
+  const owed=been.find(c=>scatteredOn(c.id).length); if(owed) return owed;
+  const hold=(c)=>{ const h=c.builders.concat((D.RETURNS||{})[c.id]||[]).map(id=>termHold(TRAVELERS[id].term));
+    return h.reduce((a,b)=>a+b,0)/Math.max(1,h.length); };
+  return been.map(c=>({c,h:hold(c)})).sort((a,b)=>a.h-b.h)[0].c;
 }
 /* Called once the chapter is actually completed — the waiting list only shifts
    when the journey is finished, so backing out of a chapter changes nothing. */
@@ -7966,7 +8180,7 @@ window.__RD_ENG = {
   portraitSVG, remySVG, radixSVG, walkerSVG, buildBackdrop,
   travNeed, travWeapon, travRoleName,
   current:()=>current, chapterForToday,
-  partyFor, commitParty, benchCapacityFor,
+  partyFor, commitParty, benchCapacityFor, scatteredOn, scatteredLeft, roadAgain,
   unlockedBps, unlockBp, bpUnlockedBy,
   studiedCount, markStudied, affinity,
   marks, beatMark, markValue, resetMarkShouts,
@@ -12005,8 +12219,9 @@ function showTitle(opts){
     $('#btn-begin').classList.toggle("ghost", has);
     $('#btn-begin').classList.toggle("lg", !has);
     if(has){ const s=Save.read(); const ch=CHAPTERS[Math.min(s.chapter||0,CHAPTERS.length-1)];
-      $('#continue-note').textContent = s? `${ch?(ch.num===0?'Prologue':'Chapter '+ch.num):'—'} · ${s.pages}/8 pages`:""; }
-    $('#btn-begin').onclick=()=>{ Audio2.resume(); E.setS(E.newGame()); applySettings();
+      $('#continue-note').textContent = s.finished ? `The tale is told · ${s.completedTerms.length}/${Object.keys(TERMS).length} words`
+        : `${ch?(ch.num===0?'Prologue':'Chapter '+ch.num):'—'} · ${s.pages}/8 pages`; }
+    const begin=()=>{ Audio2.resume(); E.setS(E.newGame()); applySettings(); keepStorage();
       Audio2.sfx.brush(); FX.buzz(20);
       /* This used to open the difficulty chooser, which asks a player who has
          seen one screen of the game to price "hazard density" and "gate read
@@ -12017,6 +12232,12 @@ function showTitle(opts){
          results page after the first road, when every word in it means something,
          and lives in Settings forever after. */
       startIntro(); };
+    /* This wrote a new game over the old one on a single press, and it sits a
+       thumb's width above Continue. */
+    $('#btn-begin').onclick=()=>{ const s=Save.read();
+      if(!s || !(s.servedChapterIds.length || s.completedTerms.length)){ begin(); return; }
+      ask({ title:"Begin again?", body:`Your saved journey has <b>${s.completedTerms.length} word${s.completedTerms.length===1?"":"s"}</b> and
+        <b>${s.pages} page${s.pages===1?"":"s"}</b>. A new one replaces it.`, no:"Keep my journey", yes:"Begin again", then:begin }); };
     $('#btn-continue').onclick=()=>{ Audio2.resume(); const s=Save.read();
       if(s){ E.setS(s); applySettings(); refreshTopbars(); Audio2.sfx.paper(); showHub(); } };
     $('#btn-glossary-title').onclick=()=>{ Audio2.resume(); openGloss(); };
@@ -12129,12 +12350,20 @@ function showHub(){
       if(window.__RD_ARCADE) window.__RD_ARCADE.open("hub"); };
     const ch=E.chapterForToday();
     const ed=$('#btn-endday');
-    if(S().finished){ ed.textContent="The tale is told"; ed.disabled=true; }
+    if(S().finished){ ed.textContent="Read the ending again"; ed.disabled=false;
+      ed.onclick=()=>{ Audio2.sfx.paper(); window.__RD_MISSION.showEnding(); }; }
     else if(ch){ ed.textContent="Prepare the expedition →"; ed.disabled=false;
       ed.onclick=()=>{ Audio2.sfx.brush(); FX.buzz(16); openChapter(ch); }; }
     else { ed.textContent="All expeditions complete"; ed.disabled=true; }
     const hg=$('#hub-go'), hn=$('#hub-go-note');
-    if(hg){ hg.style.display=(ch && !S().finished)?"":"none";
+    /* With the last chapter walked this button used to vanish, and the hub of a
+       finished game had no way forward on it at all. */
+    const again=(!ch || S().finished) ? E.roadAgain() : null;
+    if(hg && again){ const n=E.scatteredOn(again.id).length, left=E.scatteredLeft();
+      hg.style.display=""; hg.textContent=`Walk to ${again.dest} again →`;
+      if(hn) hn.textContent = n ? `${n} new word${n===1?"":"s"} on this road · ${left} still scattered` : "The words you hold least well are here";
+      hg.onclick=()=>{ Audio2.sfx.brush(); FX.buzz(16); startChapter(again); }; }
+    else if(hg){ hg.style.display=(ch && !S().finished)?"":"none";
       if(ch){ const w=E.partyFor(ch).builders.length;
         hg.textContent=`Walk to ${ch.dest} →`;
         if(hn) hn.textContent=w?`${w} word${w===1?"":"s"} to build, then the road`:"Straight to the bench, then the road"; }
@@ -12181,7 +12410,8 @@ function renderPath(){
     ? `<span class="pn-k">Now</span> <b>${ch.name.replace(/^.*?—\s*/,"")}</b>
        <div class="small muted">${E.partyFor(ch).builders.length} term${E.partyFor(ch).builders.length>1?"s":""} to name ·
        room for ${E.benchCapacityFor(ch)} piece${E.benchCapacityFor(ch)>1?"s":""} at the bench</div>`
-    : `<span class="pn-k">Now</span> <b>Every road walked.</b>`;
+    : `<span class="pn-k">Now</span> <b>Every road walked.</b>
+       <div class="small muted">${E.scatteredLeft()?`${E.scatteredLeft()} words are still scattered along them.`:"And every word brought home."}</div>`;
 
   const row=(k,v,sub)=>`<div class="path-row"><span class="pr-k">${k}</span>
     <span class="pr-v">${v}</span>${sub?`<span class="pr-sub">${sub}</span>`:""}</div>`;
@@ -12319,7 +12549,8 @@ function renderCampaignMap(){
     const glyph = isLocked? "" : isDone? "\u2713" : (i===0?"P":i);
     const titleBits = [c.name, c.risk+" risk", traits.map(t=>t.label).join(", ")];
     if(isLocked) titleBits.push("locked — finish the current road first");
-    else if(isDone) titleBits.push("recovered");
+    else if(isDone){ const n=E.scatteredOn(c.id).length;
+      titleBits.push("recovered", n?`${n} scattered word${n===1?"":"s"}, walk it again`:"walk it again"); }
     /* These carry a keyboard Enter/Space handler and behave as buttons, but were
        announced as list items — so a screen-reader user was told about eight
        pieces of a list and never that any of them could be pressed. The label is
@@ -12348,7 +12579,6 @@ function renderCampaignMap(){
     const idx=+g.dataset.idx; const c=CHAPTERS[idx];
     const activate=()=>{
       if(idx>cur || (idx===cur && S().finished)){ toast("Locked — finish the current road first."); return; }
-      if(done.has(c.id)){ toast(`${c.name} — already recovered, its page safe in the Lexicon.`); return; }
       Audio2.sfx.brush(); FX.buzz(16); openChapter(c);
     };
     g.addEventListener("click",activate);
@@ -12370,11 +12600,15 @@ function renderChapters(){
   const wrap=$('#order-list'); wrap.innerHTML="";
   const cur=S().chapter;
   const cards=[];
+  /* The road ahead first, then the recovered ones as a short list. Each of those
+     was a full card, so by Chapter Five the way on was four screens down. */
+  const been=CHAPTERS.filter(c=>S().servedChapterIds.includes(c.id));
   CHAPTERS.forEach((c,i)=>{
     const done=S().servedChapterIds.includes(c.id);
+    if(done) return;
     const locked = i>cur;
     if(locked && i>cur+0) { if(i>cur) return; } // only show up to current
-    const card=el("div","panel party-card"+(done?" done":""));
+    const card=el("div","panel party-card");
     // show the party the LADDER will actually field, not the raw authored roster
     const party=E.partyFor(c);
     const members=party.members.map(id=>TRAVELERS[id]).filter(Boolean).slice(0,6);
@@ -12384,7 +12618,6 @@ function renderChapters(){
       `<span class="tag tier t2">${party.builders.length} term${party.builders.length>1?'s':''}</span>`+
       (enemy?`<span class="tag risk r3">${enemy.name}</span>`:`<span class="tag tier">no known threat</span>`);
     card.innerHTML=`
-      ${done?'<div class="party-seal-done">&#931;</div>':''}
       <div class="party-hd">
         <div class="party-portraits">${portraits}</div>
         <div class="pt"><div class="nm">${c.name}</div>
@@ -12392,10 +12625,22 @@ function renderChapters(){
       </div>
       <div class="small muted">${c.intro}</div>
       <div class="party-chips">${chips}</div>
-      <div class="party-need">${done?'Recovered, and its page is in the Lexicon.':'Build the company\u2019s terms, prepare them, and choose the road.'}</div>`;
-    if(!done){ card.onclick=()=>{ Audio2.sfx.paper(); FX.buzz(14); openChapter(c); }; FX.tilt(card,5); }
+      <div class="party-need">Build the company\u2019s terms, prepare them, and choose the road.</div>`;
+    card.onclick=()=>{ Audio2.sfx.paper(); FX.buzz(14); openChapter(c); }; FX.tilt(card,5);
     cards.push(card); wrap.appendChild(card);
   });
+  if(been.length){
+    const box=el("div","panel been-card");
+    box.innerHTML=`<span class="eyebrow">Roads recovered</span>`;
+    been.forEach(c=>{ const n=E.scatteredOn(c.id).length;
+      const row=el("div","been-row");
+      row.innerHTML=`<div class="been-t"><b>${c.name.replace(/^.*?—\s*/,"")}</b>
+          <span class="small muted">${n?`${n} scattered word${n===1?"":"s"}`:"every word home"}</span></div>
+        <button class="btn ghost sm" type="button" aria-label="Walk ${c.name.replace(/"/g,"&quot;")} again">Walk again</button>`;
+      row.querySelector("button").onclick=()=>{ Audio2.sfx.brush(); FX.buzz(14); startChapter(c); };
+      box.appendChild(row); });
+    cards.push(box); wrap.appendChild(box);
+  }
   FX.stagger(cards,{stagger:90,y:20});
 }
 function renderLedger(){
@@ -12453,7 +12698,9 @@ function openChapter(chapter){
     const enemy=chapter.enemy?ENEMIES[chapter.enemy]:null;
     $('#case-eyebrow').textContent=`Bound for ${chapter.dest}`+(enemy?` · ${enemy.name} abroad`:"");
     const enemyIsNamed = chapter.enemy==="eraser";   // a named person reads oddly with "the" in front
-    $('#case-intro').innerHTML=chapter.intro + (enemy?`<div class="small muted" style="margin-top:8px">The road is watched by ${enemyIsNamed?"":"the "}<b>${enemy.name}</b> — ${enemy.note}.</div>`:"");
+    $('#case-intro').innerHTML=(party.again ? (E.scatteredOn(chapter.id).length
+        ? "You have walked this road before, and the people on it remember. They have one more word to ask you for."
+        : "You have walked this road before. Its people ask for the words you hold least well.") : chapter.intro) + (enemy?`<div class="small muted" style="margin-top:8px">The road is watched by ${enemyIsNamed?"":"the "}<b>${enemy.name}</b> — ${enemy.note}.</div>`:"");
     const grid=$('#traveler-grid'); grid.innerHTML="";
     const cards=[];
     flow.members.forEach(id=>{
@@ -13172,6 +13419,75 @@ function untrapModal(m){
 }
 window.__RD_MODAL={trapModal, untrapModal};
 
+/* ONE QUESTION BEFORE ANYTHING THAT CANNOT BE UNDONE. The safe answer is the
+   loud button and the one the keyboard lands on. */
+function ask(o){
+  const m=$('#modal-ask');
+  $('#ask-title').textContent=o.title; $('#ask-body').innerHTML=o.body;
+  const no=$('#ask-no'), yes=$('#ask-yes');
+  no.textContent=o.no; yes.textContent=o.yes;
+  no.onclick=()=>{ Audio2.sfx.paper(); untrapModal(m); };
+  yes.onclick=()=>{ untrapModal(m); o.then(); };
+  m.onclick=(e)=>{ if(e.target===m) untrapModal(m); };
+  m.classList.add('show'); trapModal(m);
+}
+
+/* ================= KEEPING THE JOURNEY =================
+   Everything a player earns lives in one browser's storage. Safari empties that
+   after a week without a visit, a cleared history empties it at once, and a new
+   phone never had it. Nothing in the game could carry a journey out. */
+function keepStorage(){
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
+}
+const DECKS_KEY="remydee_lost_lexicon_decks_v1";
+function backupText(){
+  let decks=null; try{ decks=JSON.parse(localStorage.getItem(DECKS_KEY)||"null"); }catch(e){}
+  return JSON.stringify({ app:"remy-dee", v:1, at:new Date().toISOString(), save:S(), decks });
+}
+/* Returns what the backup holds, or null for anything that is not one. The save
+   goes through the same migration and type checks as a stored one. */
+function readBackup(text){
+  let o=null; try{ o=JSON.parse(text); }catch(e){ return null; }
+  if(!o || o.app!=="remy-dee") return null;
+  const save=Save.check(o.save); if(!save) return null;
+  return { save, decks:(o.decks && Array.isArray(o.decks.decks)) ? o.decks : null };
+}
+function restoreBackup(b){
+  if(!Save.write(b.save)) return false;
+  if(b.decks) try{ localStorage.setItem(DECKS_KEY, JSON.stringify(b.decks)); }catch(e){}
+  return true;
+}
+function saveBackup(){
+  const name=`remy-dee-${new Date().toISOString().slice(0,10)}.json`, text=backupText();
+  /* A phone's share sheet can put the file in Files, Notes or a message; a
+     download from an installed web app often goes nowhere at all. */
+  const touch=window.matchMedia && window.matchMedia("(pointer:coarse)").matches;
+  try{
+    const file=new File([text], name, {type:"application/json"});
+    if(touch && navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file]}).then(()=>toast("Backup saved."), (e)=>{ if(!e || e.name!=="AbortError") downloadFile(name,text); });
+      return;
+    }
+  }catch(e){}
+  downloadFile(name,text);
+}
+function downloadFile(name,text){
+  try{
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));
+    a.download=name; a.style.display="none"; document.body.appendChild(a); a.click();
+    setTimeout(()=>{ try{ URL.revokeObjectURL(a.href); }catch(e){} a.remove(); }, 1500);
+    toast("Backup saved to your downloads.");
+  }catch(e){ toast("This browser would not save the file."); }
+}
+/* Another tab took up the journey. This one has already stopped writing. */
+window.addEventListener("storage",(e)=>{
+  if(!Save.isKey(e.key) || !e.newValue || Save.asleep) return;
+  Save.asleep=true;
+  ask({ title:"Playing in another tab", body:"This journey has moved on in another tab, so this one has stopped saving to keep it safe.",
+    no:"Play here instead", yes:"Leave this tab be", then:()=>{} });
+  $('#ask-no').onclick=()=>location.reload();
+});
+
 function openGloss(){
   const m=$('#modal-gloss'); m.classList.add('show'); trapModal(m);
   renderGloss("");
@@ -13254,6 +13570,13 @@ function renderGloss(q, filter){
 }
 
 /* ================= SETTINGS ================= */
+const VERSION="1.0";
+function installNote(){
+  if(!/^https?:$/.test(location.protocol)) return "";
+  const app=(navigator.standalone===true) || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  return app ? "Installed, and playable without a connection."
+    : "To play without a connection, use your browser&rsquo;s <b>Add to Home Screen</b>. On an iPhone the installed copy keeps its own progress, so save a backup first and restore it there.";
+}
 function openSettings(){
   const m=$('#modal-settings'); m.classList.add('show'); trapModal(m);
   renderSettings();
@@ -13318,15 +13641,41 @@ function renderSettings(){
   body.appendChild(sliderRow("Music",st.vol.music,v=>{ st.vol.music=v; applySettings(); persist(); }));
   body.appendChild(sliderRow("Effects",st.vol.sfx,v=>{ st.vol.sfx=v; applySettings(); persist(); }));
   body.appendChild(sliderRow("Pronunciation voice",st.vol.voice,v=>{ st.vol.voice=v; applySettings(); persist(); }));
-  h("Game");
+  h("Your journey");
+  const bk=el("div","set-row");
+  bk.innerHTML=`<div><div class="set-label">Back up</div><div class="small muted">Your progress lives in this browser only. A backup file carries it, and your Quizlet sets, to another phone or browser.</div></div>
+    <div class="set-btns"><button class="btn ghost sm" id="set-backup" type="button">Save a backup</button>
+    <button class="btn ghost sm" id="set-restore" type="button">Restore</button></div>
+    <input type="file" id="set-restore-file" accept=".json,application/json" hidden>`;
+  bk.querySelector('#set-backup').onclick=saveBackup;
+  const rf=bk.querySelector('#set-restore-file');
+  bk.querySelector('#set-restore').onclick=()=>rf.click();
+  rf.onchange=()=>{ const f=rf.files && rf.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{ rf.value=""; const b=readBackup(String(rd.result||""));
+      if(!b){ toast("That file is not a Remy Dee backup."); return; }
+      const now=S().completedTerms.length, then=b.save.completedTerms.length;
+      ask({ title:"Restore this backup?", body:`It holds <b>${then} word${then===1?"":"s"}</b> and <b>${b.save.pages} page${b.save.pages===1?"":"s"}</b>.
+        It replaces the journey in this browser, which has <b>${now} word${now===1?"":"s"}</b>${b.decks?", and your Quizlet sets":""}.`,
+        no:"Keep what is here", yes:"Restore it",
+        then:()=>{ if(restoreBackup(b)) location.reload(); else toast("This browser would not keep the backup."); } }); };
+    rd.readAsText(f); };
+  body.appendChild(bk);
   const dz=el("div","set-row");
   dz.innerHTML=`<div><div class="set-label">Start over</div><div class="small muted">Erase this saved game and return to the title.</div></div>
     <button class="btn ghost sm" id="set-reset">Reset</button>`;
-  dz.querySelector('#set-reset').onclick=()=>{ Save.clear(); $('#modal-settings').classList.remove('show'); E.setS(E.newGame()); applySettings(); showTitle(); toast("A fresh scroll. Your journey begins anew."); };
+  dz.querySelector('#set-reset').onclick=()=>ask({ title:"Erase this journey?",
+    body:"Every word, page, trophy and relic saved in this browser goes. Your Quizlet sets stay. This cannot be undone.",
+    no:"Keep my journey", yes:"Erase it", then:()=>{ Save.clear(); $('#modal-settings').classList.remove('show'); E.setS(E.newGame()); applySettings(); showTitle(); toast("A fresh scroll. Your journey begins anew."); } });
   body.appendChild(dz);
+  h("About");
+  body.appendChild(el("p","small muted set-about",`<b>Remy Dee: The Lost Lexicon</b>, version ${VERSION}.
+    Every medical term, word-part and origin here is real. The school, its gear and its story are not, and nothing here is medical advice.
+    ${installNote()}`));
 }
 
 window.__RD_SCREENS = { showTitle, startIntro, showHub, openChapter, startChapter, openBuilder, openGloss, openSettings, renderLedger, renderChapters, showDifficulty,
+  VERSION, ask, backupText, readBackup, restoreBackup,
   /* the debrief lives in the MISSION block and each block is its own IIFE,
      so the seal table has to be handed across rather than reached for */
   SEAL_GRADES, sealFor, sealPayoff,
@@ -13650,7 +13999,13 @@ function decodeQuestion(concept){
   // Unified: pull an adaptive question from the shared QuestionEngine, biased to
   // this blueprint's concept axis, then map to the forge's expected shape.
   const QE = window.__RD_QE;
-  const q = QE.generate({ conceptBias: concept, allowTF:false,
+  /* THE FIRST QUESTION IN THE GAME IS ABOUT THE FIRST WORD IN THE GAME. It was
+     drawn from the whole Lexicon, so somebody who had built gastritis and
+     nothing else could be asked for the Greek twin of a Latin root. */
+  const f=E.getFlow(), named=f && f.builders && f.builders[0] && TRAVELERS[f.builders[0]];
+  const own=named && TERMS[named.term] && f.chapter.num===0 && !S().servedChapterIds.length
+    ? pick(TERMS[named.term].build) : null;
+  const q = QE.generate({ conceptBias: concept, allowTF:false, focus:own,
     types:["partMeaning","meaningPart","spelling","cvRule","bodySystem","originId","originPair"] });
   const partId = (q.conceptIds && q.conceptIds[0]) || Object.keys(PARTS)[0];
   markPartSeen(partId);
@@ -20283,7 +20638,11 @@ function showResult(){
   const alreadyDone = S().servedChapterIds.includes(chapter.id);
   const pageIdx = chapter.num;                       // page maps to chapter number (0..7)
   const newPage = !alreadyDone && pageIdx < PAGES.length && S().pages<=pageIdx;
-  const isFinal = chapter.id==="ch7";
+  /* A second walk of the Archive is a rematch, not a second ending. The one
+     exception is the walk that brings the last scattered word home. */
+  const whole = !S().whole && S().completedTerms.length>=Object.keys(TERMS).length && (S().finished || chapter.id==="ch7");
+  const isFinal = (chapter.id==="ch7" && !alreadyDone) || whole;
+  const cameHome = alreadyDone ? f.builders.filter(id=>TRAVELERS[id] && TRAVELERS[id].from && f.results[id]).length : 0;
   go("s-result",{onShow:()=>{
     buildBackdrop($('#result-bg'),"valley");
     const seal=$('#grade-seal'); seal.className="grade-seal g-"+grade; seal.textContent=gInfo[grade].ch;
@@ -20360,6 +20719,12 @@ function showResult(){
       setTimeout(()=>Audio2.sfx.page(),300);
       // a page of the Lexicon coming back is what the whole road was for
       setTimeout(()=>{ if(pr.offsetParent!==null){ FX.sheen(pr); FX.burst($('#page-title'),{n:22,pal:"gold",speed:260,life:0.9,kinds:["star","mote","glyph"]}); } },650);
+    } else if(alreadyDone){
+      const left=E.scatteredLeft();
+      pr.style.display="block";
+      $('#page-title').textContent = cameHome ? `${cameHome} scattered word${cameHome===1?"":"s"} brought home` : "A road well remembered";
+      $('#page-body').innerHTML = left ? `${left} of the Lexicon&rsquo;s words are still out along the roads you have walked.`
+        : "Every word in the Lexicon has been built. The roads are yours to walk for the pleasure of it.";
     } else { pr.style.display=chapter.story?"block":"none";
       if(chapter.story){ $('#page-title').textContent="What the road revealed"; $('#page-body').innerHTML=chapter.story; } }
     if(grade==="excellent"||grade==="good"){ const sup=S().support; sup.hint=Math.min(3,sup.hint+1); }
@@ -20393,10 +20758,10 @@ function showResult(){
        the school, and after the first road through the difficulty chooser as
        well. The question is still offered here, once, but as a door and not as
        a wall. */
-    const SC=window.__RD_SCREENS, nextCh=isFinal ? null : E.chapterForToday();
+    const SC=window.__RD_SCREENS, nextCh=isFinal ? null : (E.chapterForToday() || E.roadAgain());
     if(firstRoad){ S().settings.diffAsked=true; persist(); }
     $('#result-continue').textContent = isFinal ? "See how the tale ends →"
-      : nextCh ? `Next road: ${nextCh.dest} →` : "Back to the school →";
+      : nextCh ? `${S().servedChapterIds.includes(nextCh.id)?"Walk again":"Next road"}: ${nextCh.dest} →` : "Back to the school →";
     $('#result-hub').style.display = nextCh ? "" : "none";
     $('#result-ease').style.display = (firstRoad && !isFinal) ? "" : "none";
     let leaving=false;       // one arrival, one chest, whichever door is used
@@ -20576,8 +20941,17 @@ function renderHeirloomPick(f, host){
 function endDay(){ /* legacy hook — chapter progression now advances from the result screen */
   window.__RD_SCREENS.showHub();
 }
+/* Only ever on a press, and only what the button's own screen already shows. */
+const HOME="https://cvree.github.io/RemyDee/";
+function shareText(text){
+  const copy=()=>{ const no=()=>toast("This browser would not share or copy.");
+    try{ navigator.clipboard.writeText(text+" "+HOME).then(()=>toast("Copied. Paste it anywhere."), no); }catch(e){ no(); } };
+  try{ if(navigator.share){ navigator.share({text, url:HOME}).catch(e=>{ if(!e || e.name!=="AbortError") copy(); }); return; } }catch(e){}
+  copy();
+}
 function showEnding(){
-  S().finished=true; persist();
+  const total=Object.keys(TERMS).length, built=S().completedTerms.length, whole=built>=total;
+  S().finished=true; if(whole) S().whole=true; persist();
   const pages=S().pages, rep=S().rep;
   const vale=S().valeRescued;
   const tier = pages>=8 && rep>=60 ? "master" : pages>=6 ? "keeper" : "apprentice";
@@ -20585,12 +20959,15 @@ function showEnding(){
     buildBackdrop($('#end-bg'),"archive");
     $('#end-eyebrow').textContent="The Great Archive";
     const titles={ master:"Keeper of the Shared Lexicon", keeper:"The Lexicon Restored", apprentice:"A Beginning, Not an End" };
-    $('#end-title').textContent=titles[tier];
+    $('#end-title').textContent=whole ? "The Lexicon Entire" : titles[tier];
     $('#end-body').innerHTML = tier==="master"
       ? `Every page has returned, and the Lexicon blazed to life only when the whole caravan offered its shared knowledge — never for one owner. ${vale?"Master Vale stands at your side. ":""}Kanon Radicida's argument falls with his last word unsealed: the answer to misused knowledge was never to slay its roots, but to teach them well. Remy scatters the pages across the realm, and the Great Archive fills with thousands of community books.`
       : tier==="keeper"
       ? `The Lexicon is whole enough to light the realm again. ${vale?"Master Vale is free, ":""}the Silent Archive is broken, and the recovered pages are shared, not hoarded. Some fragments still ride the wind — but knowledge belongs to everyone now.`
       : `A beginning more than an ending: some pages still scatter on the wind, and some terms still trip the tongue. But every company trusted you with their road, and you proved that learning is meant to be shared — that is its own recovered page.`;
+    $('#end-body').innerHTML += `<p class="end-next">${whole
+      ? `All <b>${total}</b> words are home. You built every one of them.`
+      : `<b>${total-built}</b> words never crossed your path. They are out on the roads you have walked, with people who remember you.`}</p>`;
     const rg=$('#end-rewards'); rg.innerHTML="";
     /* The last screen of the game showed four numbers that were simply there,
        fully formed, the moment it opened. This is the tally of everything the
@@ -20603,8 +20980,13 @@ function showEnding(){
         rg.appendChild(d);
         setTimeout(()=>FX.countUp(d.querySelector('.rv'), v, {dur:1300, suffix:suf, punch:true}), 420+i*240);
       });
-    $('#end-continue').textContent="Return to the title";
-    $('#end-continue').onclick=()=>{ Audio2.sfx.chime(); window.__RD_SCREENS.showTitle(); };
+    /* The way on, not the way out. This was one button, and it led to the title. */
+    const road=whole ? null : E.roadAgain();
+    $('#end-continue').textContent = road ? `Walk to ${road.dest} again →` : "Back to the school →";
+    $('#end-continue').onclick=()=>{ Audio2.sfx.chime(); if(road) window.__RD_SCREENS.startChapter(road); else window.__RD_SCREENS.showHub(); };
+    $('#end-hub').style.display = road ? "" : "none";
+    $('#end-hub').onclick=()=>{ Audio2.sfx.paper(); window.__RD_SCREENS.showHub(); };
+    $('#end-share').onclick=()=>shareText(`I built ${built} of ${total} medical terms from their Greek and Latin roots in Remy Dee: The Lost Lexicon.`);
     Audio2.sfx.chime();
     FX.revealText($('#end-title'),{mode:"char",stagger:50});
     /* THE LAST SCREEN OF THE GAME WAS A PARAGRAPH. Eight chapters, and the
@@ -20619,7 +21001,7 @@ function showEnding(){
   }});
 }
 
-window.__RD_MISSION = { runMission, showResult, endDay, showEnding, reviewChallenge, buildRoadPlan, _dbg:()=>M,
+window.__RD_MISSION = { runMission, showResult, endDay, showEnding, shareText, reviewChallenge, buildRoadPlan, _dbg:()=>M,
   _lunge:(x,y)=>tryLunge(x,y), _focus:(on)=>setFocus(on),
   startEndlessRoad, endEndlessRoad, buildEndlessEvents,
   _state:()=>M,
@@ -20859,6 +21241,8 @@ function boot(){
     try{ (first||scr).focus({preventScroll:true}); }catch(err){}
   };
   window.__RD_SCREENS.showTitle({instant:true});
+  // on the site the page keeps a copy of itself, so the game opens without a connection
+  try{ if(location.protocol==="https:" && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{}); }catch(e){}
   bindQuickKeys();
   // keyboard: Esc closes any open modal first; on the road with nothing else
   // already claiming the pause (a gate, a raid, the boss Chorus), it toggles
@@ -24712,6 +25096,7 @@ function renderTrialEnd(first, medal){
     <div class="rec-list" id="trial-board"></div>
     <div class="build-controls mt" style="justify-content:center;">
       <button class="btn ghost" id="trial-hall">The Hall</button>
+      <button class="btn ghost" id="trial-share">Share</button>
       <button class="btn" id="trial-done">Back to the school →</button>
     </div>`;
   renderRecordList($('#trial-board'), "daily", 5);
@@ -24719,6 +25104,8 @@ function renderTrialEnd(first, medal){
      its final number just appeared, fully formed, in the middle of a sentence.
      FX.countUp existed and was used in four places, none of them here. Twelve
      questions deserve to be counted. */
+  { const pts=T?T.score:0;
+    $('#trial-share').onclick=()=>window.__RD_MISSION.shareText(`Remy Dee Daily Trial, ${utcDay()}: ${right} of ${TRIAL_N} right, ${pts} points. Everyone gets the same twelve.`); }
   const fin=$('#trial-final'); if(fin) FX.countUp(fin, T?T.score:0, {dur:1100});
   $('#trial-done').onclick=()=>{
     if(!T) return;                       // a second click used to read T.score on null
