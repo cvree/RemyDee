@@ -490,6 +490,11 @@ draw from it through `__RD_DECK.source()` until the player switches back to the
 Lexicon. Each mode asks `guest()` once as it opens. Guest text reaches the modes
 escaped unless the accessor's name says Text. `test46` guards it.
 
+**17. Version 1.0.** See `docs/RELEASE_PASS.md`. Recovered roads are walked again for
+the 35 terms the campaign never taught (`RETURNS`), a finished save has a way on,
+nothing is erased on one press, progress can be backed up, two tabs no longer
+overwrite each other, and the site installs and opens offline. `test47` guards it.
+
 ### What is left — verified, not speculation
 
 **Art.**
@@ -526,7 +531,7 @@ been profiled.
 
 **Learning design.**
 - Chapter 7 introduces no new vocabulary; the finale asks for nothing new.
-- Around 24 terms and 19 parts are never introduced by a traveler — they exist
+- (Done in the release pass, by the second walks.) Around 24 terms and 19 parts are never introduced by a traveler — they exist
   only as quiz material. `paraplegia` and `para-` just joined that list.
 - ~~The pretest only fires on tier 3.~~ **Done** — the word pass withheld the
   tier-2 definition and the gate moved with it (12 builds → 37). What is still

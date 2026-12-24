@@ -13,7 +13,9 @@ suffix — and every word you build makes the road ahead survivable.
 3. **Walk** the road: gather word-parts at speed and chain them into real terms.
 4. **Unlock** the next pattern, the next page of the Lexicon, a bigger company.
 
-Eight chapters, plus the Training Hall (four practice modes), a Daily Trial
+Eight chapters teach 43 of the Lexicon's 78 terms. The other 35 are out along the
+roads already walked, which can be walked again: the same people, one more word
+each. There is also the Training Hall (four practice modes), a Daily Trial
 that is the same twelve questions for everyone, and an Endless Road.
 
 ## Quizlet and Anki
@@ -42,7 +44,12 @@ It is one self-contained file. Open `RemyDee_TheLostLexicon.html` in a browser.
 There is no build step and there are no assets: all art is CSS, inline SVG and
 canvas, and all sound is procedural WebAudio. Four CDN libraries and a web font
 are used when they load and are never required — the game is fully playable
-offline. Progress is saved in `localStorage`; imported decks are kept under a separate
+offline. On the live site it can
+be added to a phone's home screen and keeps an offline copy (`site/` holds the icons,
+the link preview, the manifest and the offline worker; the game never needs them).
+
+Progress is saved in `localStorage`, and Settings can save it to a backup file and
+restore it in another browser; imported decks are kept under a separate
 key, so starting over never deletes them.
 
 Works with mouse, keyboard and touch. Motion, volume and difficulty are in
@@ -59,21 +66,22 @@ node syntaxcheck.js
 ```
 
 ```bash
-for t in 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46; do node test$t.js | tail -1; done
+for t in 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47; do node test$t.js | tail -1; done
 ```
 
 ```bash
 node browsercheck.js
 ```
 
-40 jsdom suites (1,790 assertions) cover behaviour; `browsercheck.js` measures
+41 jsdom suites (1,829 assertions) cover behaviour; `browsercheck.js` measures
 layout in real Chromium, which jsdom cannot see.
 
-Pushing to `main` redeploys the site through `.github/workflows/pages.yml`.
+Pushing to `main` redeploys the site through `.github/workflows/pages.yml`. Pull
+requests run every suite through `.github/workflows/test.yml`.
 
 ## Documentation
 
 `docs/NORTH_STAR.md` is the design constitution. `docs/HANDOFF.md` is the full
 history and the list of what is still open; the `*_PASS.md` files each record
-one pass over the game and the reasoning behind it. `SET_PASS.md` is the
-most recent: from a Quizlet set to a game in one paste.
+one pass over the game and the reasoning behind it. `RELEASE_PASS.md` is the
+most recent: what version 1.0 still needed.

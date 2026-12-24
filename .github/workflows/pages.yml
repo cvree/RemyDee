@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - "RemyDee_TheLostLexicon.html"
+      - "site/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -38,6 +39,8 @@ jobs:
           cp RemyDee_TheLostLexicon.html _site/index.html
           # Also keep it reachable under its own name.
           cp RemyDee_TheLostLexicon.html _site/RemyDee_TheLostLexicon.html
+          # Icons, link preview, install manifest and the offline worker.
+          cp site/* _site/
           # Skip Jekyll processing — this is a static file, not a Jekyll site.
           touch _site/.nojekyll
 
