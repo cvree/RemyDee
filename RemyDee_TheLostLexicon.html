@@ -132,7 +132,7 @@
 
   /* THE GUTTER. The margin the composition is framed by. A screen that runs its
      content to the edge of the frame has no frame; this is the air that makes
-     the letterbox read as one. */
+     the page read as one. */
   --gutter:clamp(20px, 4.2vw, 68px);
   --gutter-y:clamp(16px, 2.6vh, 34px);
   /* The measure a line of prose is allowed. Everything readable in this game was
@@ -237,21 +237,15 @@ html[data-motion="reduced"] .no-reduce{display:none !important;}
 }
 #frame{
   position:relative;
-  /* The stage used to stop growing at 1320x840, so on any monitor bigger than a
-     small laptop the game sat as a postage stamp in a field of black — the road
-     in particular loses everything from being small, because its whole job is
-     showing you three bands of choices at once. The 16:9 letterbox stays (it is
-     what keeps the road's geometry honest at every size), but it now fills
-     whatever the window gives it. */
-  width:min(100vw,177.7vh);
-  height:min(56.25vw,100vh);
+  /* The game is the window. It was a 16:9 letterbox, which put black bands above
+     and below it on every monitor and browser that is not exactly 16:9 (nearly
+     all of them, once the browser has taken its toolbar). The letterbox was kept
+     to protect the road's geometry, but the road has since learned to size its
+     canvas to whatever box it is given: see `syncRoadInsets`. A percentage of
+     the fixed stage, not 100vh, which on a phone is taller than what is showing. */
+  width:100%;height:100%;
   background:var(--papyrus);
   overflow:hidden;
-  box-shadow:0 30px 80px rgba(0,0,0,.6), 0 2px 0 rgba(255,255,255,.05) inset;
-  border-radius:2px;
-}
-@media (max-aspect-ratio:11/10){
-  #frame{width:100vw;height:100vh;max-width:none;max-height:none;border-radius:0;}
 }
 
 .screen{position:absolute;inset:0;display:none;flex-direction:column;}
@@ -3450,19 +3444,24 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
 .hub-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:0 0 22px;}
 .vigil-leave{display:flex;justify-content:center;margin-top:14px;}
 .tt-go{margin-top:8px;font-size:.8rem;opacity:.72;}
-.intro-tale{margin-top:16px;text-align:left;}
+.intro-tale{margin-top:16px;text-align:left;width:100%;max-width:660px;}
+.intro-tale .intro-line{margin-bottom:.85em;}
 .intro-tale summary{cursor:pointer;text-align:center;min-height:44px;line-height:44px;}
-/* The way on is always on screen. Both of these pages are taller than the window
-   and kept their one important button at the foot of the scroll. */
+/* The way on is always on screen. Both of these pages can be taller than the
+   window and kept their one important button at the foot of the scroll.
+   The bar has two states. When the page fits there is nothing to cover, so it is
+   just the buttons. When the page scrolls (`.pinned`, see `watchBar`) it is a
+   footer: the full width of the page, down to the true bottom edge. Anything in
+   between is a pale box floating in the middle of a page. */
 .intro-wrap .title-actions,
-.result-wrap>.build-controls{position:sticky;bottom:0;z-index:6;padding:12px 0 14px;
-  background:linear-gradient(0deg,rgba(239,230,207,.96) 62%,rgba(239,230,207,0));}
-/* the bar spans the page: as wide as its buttons it read as a stray pale box */
-.intro-wrap .title-actions{align-self:stretch;--px:var(--gutter);--py:var(--gutter-y);
-  bottom:calc(-1 * var(--py));margin:0 calc(-1 * var(--px)) calc(-1 * var(--py));
-  padding:22px var(--px) calc(var(--py) + 4px);
-  background:linear-gradient(0deg,rgba(212,199,170,.95) 40%,rgba(212,199,170,0));}
-@media(max-width:700px){.intro-wrap .title-actions{--px:11px;--py:12px;}}
+.result-wrap>.build-controls{position:sticky;z-index:6;--py:var(--gutter-y);
+  bottom:calc(-1 * var(--py));margin-bottom:calc(-1 * var(--py));
+  padding:22px 0 calc(var(--py) + 4px);}
+.intro-wrap .title-actions{align-self:stretch;}
+.intro-wrap .title-actions.pinned::before,
+.result-wrap>.build-controls.pinned::before{content:"";position:absolute;inset:0 -100vw;z-index:-1;
+  background:linear-gradient(0deg,rgba(222,210,182,.98) 72%,rgba(222,210,182,0));}
+@media(max-width:700px){.intro-wrap .title-actions,.result-wrap>.build-controls{--py:12px;}}
 @media(max-width:560px){.intro-wrap .title-actions{flex-wrap:nowrap;}.intro-wrap .title-actions .btn{flex:1 1 0;min-width:0;}}
 .key-hint{display:none;text-align:center;margin-top:10px;}
 @media(hover:hover) and (pointer:fine){
@@ -3496,9 +3495,52 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
 #forge-body>div>b{color:#e2c98f;}
 .bench-scene{opacity:.5;}
 .forge-blueprint:empty{display:none;}
+/* ---------- THE LEVEL PASS ----------
+   ONE LEFT EDGE, ONE TOP EDGE. Every page that opens with a heading starts at the
+   same place under the top bar and at the same x. Three were centred vertically,
+   so their headings sat at a different height on each and jumped between screens;
+   three kept a private width, so their left edge did. The surfaces a round is
+   played on (the workbench, the Trial, the Vigil) stay centred on purpose. */
+#s-difficulty .content,#s-case .content,#s-arcade .content{justify-content:flex-start;padding-block:var(--gutter-y);}
+.diff-wrap{padding-top:0;}
+.forge-wrap,.assign-wrap,.content>.hub-go,#s-hall .content>*{max-width:var(--shell);margin-left:auto;margin-right:auto;}
+/* and what sits directly under a heading starts where the heading does */
+@media(min-width:861px){.hub-go,.arcade-menu>.ac-source,#hall-tabs{justify-content:flex-start;text-align:left;}}
+/* The story page has no bar above it, so on a tall window it needs its own air. */
+@media(min-width:701px) and (min-height:800px){.intro-wrap.content{padding-top:7vh;}}
+/* Four modes are a row of four or a square of four. `auto-fit` made room for a
+   fifth on a wide window and left it empty. */
+@media(min-width:701px){.arcade-menu{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(min-width:1100px){.arcade-menu{grid-template-columns:repeat(4,minmax(0,1fr));}}
+/* `min-height:100%` was a hundred per cent of the screen, top bar included, so the
+   workbench was a bar's height taller than the room left for it: the name at the
+   top slid under the bar and the last of the page could not be scrolled to.
+   The same rule restated `justify-content:center` after `safe` had been set on
+   it, which is the exact clipping `safe` was brought in to stop. */
+#s-build .content{justify-content:safe center;}
+#s-build .content,#s-difficulty .content,#s-case .content,#s-arcade .content,
+#s-trial .content,#s-vigil .content{min-height:0;}
+/* With the top back on the page, a phone has to spend its height better to keep
+   the seal in view: one row of buttons, and no more air than it needs. */
+@media(max-width:560px){
+  #s-build .content{padding-block:8px;}
+  #s-build .assembly{min-height:88px;}
+  #s-build .build-controls{flex-wrap:nowrap;gap:8px;}
+  #s-build .build-controls .btn{flex:1 1 auto;min-width:0;padding-inline:10px;}
+}
+/* Three buttons in three rows is a third of a phone. Two rows, the way on last. */
+@media(max-width:560px){
+  .result-wrap>.build-controls{gap:8px;padding-top:18px;}
+  .result-wrap>.build-controls .btn{flex:1 1 40%;padding-inline:8px;}
+  .result-wrap>.build-controls #result-continue{flex-basis:100%;}
+}
+/* A drop cap belongs to a left-aligned line. This one floated at the margin while
+   the sentence it starts was centred, a hand's width away. */
+.intro-text>.intro-line:first-child:last-of-type{text-align:left;max-width:660px;margin:0 auto;}
 /* The fox sat on top of the list it is keeping company, and on the bench's own heading. */
 #radix-hub{z-index:3;}
 @media(max-width:700px){
+  #s-difficulty .content,#s-case .content,#s-arcade .content{padding-block:12px;}
   .set-btns{justify-content:flex-start;}
   .forge-radix{display:none;}
   #s-title .title-wrap{min-height:0;overflow-y:auto;overflow-x:hidden;justify-content:safe center;}
@@ -7541,6 +7583,18 @@ function go(id, opts){
   if(opts.instant || FX.reduced()){ run(); if(opts.done)opts.done(); return; }
   FX.transition(kind, run, opts.done);
 }
+/* A footer bar is only a footer when the page behind it scrolls. CSS cannot ask
+   that question, so this does: on arrival, and whenever the window or anything on
+   the page changes size. `.pinned` changes only the paint, never the height, so
+   answering cannot change the answer. */
+const barWatch = typeof ResizeObserver==="function"
+  ? new ResizeObserver(list=>list.forEach(e=>{ const b=e.target.__bar; if(b) b(); })) : null;
+function watchBar(page, bar){
+  if(!page || !bar) return;
+  const look=()=>bar.classList.toggle("pinned", page.scrollHeight>page.clientHeight+1);
+  look();
+  if(barWatch) [page,...page.children].forEach(n=>{ n.__bar=look; barWatch.observe(n); });
+}
 function refreshTopbars(){
   const set=(id,v)=>{const e=$('#'+id); if(e)e.textContent=v;};
   const ch=CHAPTERS[clamp(S.chapter,0,CHAPTERS.length-1)];
@@ -8173,7 +8227,7 @@ function codeToSeed(code){
 
 window.__RD_ENG = {
   Audio2, Save, S:()=>S, setS:(v)=>{S=v;}, newGame, freshMastery,
-  applySettings, persist, go, refreshTopbars,
+  applySettings, persist, go, refreshTopbars, watchBar,
   DIFFS, DIFF_BY_KEY, diffKey, diffTier, diffTune, tierBandName, campaignDepth,
   skillState, noteSkillAnswer, noteSkillRun, adaptiveTier,
   markPartSeen, markPartResult, seenParts, weakParts, dueParts,
@@ -12319,9 +12373,11 @@ function startIntro(){
     t.appendChild(card); nodes.push(card);
     const tale=el("details","intro-tale");
     tale.innerHTML=`<summary>Read the whole tale</summary>${INTRO.map(l=>`<p class="intro-line">${l}</p>`).join("")}`;
-    // under the buttons, so the way in is never pushed off the bottom by the reading
+    /* Above the buttons, which hold to the bottom of the window however long the
+       reading is. Below them it was the one thing the bar was sure to cover. */
     const wrap=t.parentNode, old=$('.intro-tale',wrap); if(old) old.remove();
-    wrap.appendChild(tale); nodes.push(tale);
+    wrap.insertBefore(tale,$('.title-actions',wrap)); nodes.push(tale);
+    E.watchBar(wrap,$('.title-actions',wrap));
     FX.stagger(nodes,{stagger:110,y:18});
     const next=$('#intro-next');
     next.textContent="Build your first word →";
@@ -20791,6 +20847,7 @@ function showResult(){
       } else after();
     };
     $('#result-continue').onclick=()=>leaveBy("next");
+    E.watchBar($('#s-result .content'),$('#s-result .build-controls'));
     $('#result-hub').onclick=()=>leaveBy("hub");
     $('#result-ease').onclick=()=>leaveBy("ease");
   }});

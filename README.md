@@ -83,5 +83,5 @@ requests run every suite through `.github/workflows/test.yml`.
 
 `docs/NORTH_STAR.md` is the design constitution. `docs/HANDOFF.md` is the full
 history and the list of what is still open; the `*_PASS.md` files each record
-one pass over the game and the reasoning behind it. `RELEASE_PASS.md` is the
-most recent: what version 1.0 still needed.
+one pass over the game and the reasoning behind it. `LEVEL_PASS.md` is the
+most recent: every page filling the window and starting from the same corner.

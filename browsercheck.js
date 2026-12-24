@@ -159,6 +159,69 @@ const measure = (page) => page.evaluate((sel) => {
   if (ranks.lg > ranks.ghost + 3) ok(`the primary is ${ranks.lg}px against the second rank's ${ranks.ghost}px`);
   else fail(`the ranks are the same size (${ranks.lg} vs ${ranks.ghost}, classes "${ranks.lgCls}") — .lg is not landing`);
 
+  /* ---- 5. every page fills the window and hangs from the same corner ---- */
+  console.log('\n5. pages fill the window and share one edge');
+  const settle = () => page.waitForTimeout(1800); // past the cut and the entrance
+  await page.evaluate(() => { const E = window.__RD_ENG; E.setS(E.newGame()); E.applySettings(); });
+  for (const [w, h] of [[1919, 1195], [1366, 640], [390, 844]]) {
+    await page.setViewportSize({ width: w, height: h });
+    const at = `${w}x${h}`;
+    const f = await page.evaluate(() => { const r = document.getElementById('frame').getBoundingClientRect();
+      return [r.left, r.top, r.width, r.height].map(Math.round).join(); });
+    if (f === `0,0,${w},${h}`) ok(`${at}: the game is the whole window`); else fail(`${at}: the frame is ${f}`);
+
+    /* the story: the tale is above the buttons, and the bar is only painted when it covers something */
+    await page.evaluate(() => window.__RD_SCREENS.startIntro()); await settle();
+    const intro = () => page.evaluate(() => {
+      const wrap = document.querySelector('.intro-wrap'), bar = wrap.querySelector('.title-actions'), b = bar.getBoundingClientRect();
+      wrap.scrollTop = 1e6;
+      const tale = wrap.querySelector('.intro-tale').getBoundingClientRect(), end = bar.querySelector('.btn').getBoundingClientRect();
+      wrap.scrollTop = 0;
+      return { scrolls: wrap.scrollHeight > wrap.clientHeight + 1, pinned: bar.classList.contains('pinned'),
+        bottom: Math.round(b.bottom), clear: tale.bottom <= end.top };
+    });
+    const open = (v) => page.evaluate((o) => { document.querySelector('.intro-tale').open = o; }, v);
+    for (const v of [false, true]) {
+      await open(v); await page.waitForTimeout(250);
+      const i = await intro(), what = `${at}: the story, tale ${v ? 'open' : 'shut'}`;
+      if (i.scrolls !== i.pinned) fail(`${what}: scrolls=${i.scrolls} but the bar is ${i.pinned ? '' : 'not '}pinned`);
+      else if (!i.clear) fail(`${what}: the buttons cover the tale`);
+      else if (i.pinned && i.bottom < h) fail(`${what}: the pinned bar stops at ${i.bottom} of ${h}`);
+      else ok(`${what}: nothing is covered and the bar is ${i.pinned ? 'a footer' : 'just its buttons'}`);
+    }
+
+    /* the workbench: its first line is on the page, and its last can be reached */
+    await page.evaluate(() => window.__RD_SCREENS.startChapter(window.__RD_DATA.CHAPTERS[1])); await settle();
+    const bench = await page.evaluate(() => {
+      const c = document.querySelector('#s-build .content'), r = c.getBoundingClientRect(); c.scrollTop = 0;
+      const top = c.querySelector('.build-whofor').getBoundingClientRect().top; c.scrollTop = 1e6;
+      const end = [...c.querySelectorAll('.build-controls .btn')].pop().getBoundingClientRect().bottom; c.scrollTop = 0;
+      return { top: top >= r.top, end: end <= window.innerHeight && r.bottom <= window.innerHeight + 1 };
+    });
+    if (bench.top && bench.end) ok(`${at}: the whole workbench can be seen`); else fail(`${at}: the workbench is clipped ${JSON.stringify(bench)}`);
+
+    /* one left edge and one top edge for every page that opens with a heading */
+    if (w > 860) {
+      const pages = [
+        ['s-hub', () => window.__RD_SCREENS.showHub(), ['.section-head', '.hub-go', '.hub-grid']],
+        ['s-case', () => window.__RD_SCREENS.openChapter(window.__RD_DATA.CHAPTERS[1]), ['.section-head', '.brief-wrap']],
+        ['s-arcade', () => window.__RD_ARCADE.open('hub'), ['.section-head', '.arcade-menu']],
+        ['s-hall', () => window.__RD_META.open('trophies'), ['.section-head', '#hall-tabs', '#hall-body']],
+      ];
+      const lefts = new Set(), tops = [];
+      for (const [id, go, sels] of pages) {
+        await page.evaluate(go); await settle();
+        const got = await page.evaluate(([i, q]) => q.map((s) => {
+          const e = document.querySelector('#' + i + ' .content ' + s), r = e && e.getBoundingClientRect();
+          return r ? [Math.floor(r.left), Math.floor(r.top)] : ['missing ' + s, 0];
+        }), [id, sels]);
+        got.forEach((g) => lefts.add(g[0])); tops.push(got[0][1]);
+      }
+      if (lefts.size === 1) ok(`${at}: every block starts at x=${[...lefts][0]}`); else fail(`${at}: left edges ${[...lefts].join(', ')}`);
+      if (Math.max(...tops) - Math.min(...tops) <= 12) ok(`${at}: every heading starts at the same height`); else fail(`${at}: headings start at ${tops.join(', ')}`);
+    }
+  }
+
   if (errs.length) fail('window errors: ' + errs.slice(0, 3).join(' / '));
   else ok('and the desktop pass boots clean');
 

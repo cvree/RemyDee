@@ -495,6 +495,11 @@ the 35 terms the campaign never taught (`RETURNS`), a finished save has a way on
 nothing is erased on one press, progress can be backed up, two tabs no longer
 overwrite each other, and the site installs and opens offline. `test47` guards it.
 
+**18. One corner.** See `docs/LEVEL_PASS.md`. The frame is the window, not a 16:9
+letterbox; pages with a heading share one left edge and one top edge; the sticky bars
+are painted only when the page scrolls; the workbench is no longer clipped on a phone.
+Section 5 of `browsercheck.js` guards it.
+
 ### What is left — verified, not speculation
 
 **Art.**
