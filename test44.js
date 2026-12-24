@@ -117,6 +117,8 @@ const { boot, sleep, until, assert, summary } = require('./testlib');
   $('#gs-paste').value = evil;
   $('#gs-paste-go').click();
   await sleep(80);
+  assert($('#arcade-menu').style.display === 'grid' && !!$('#ac-play'), 'a set pasted in lands on the games, in play');
+  K.openShelf();
   const deck = K.shelf().decks[0];
   assert(deck && deck.name === '<b>Mine</b>', 'a deck named with markup keeps the name as text');
   assert(!$('#gs-decks b b') && $('#gs-decks .gs-name').textContent === '<b>Mine</b>', 'and the shelf shows it as text');
