@@ -1611,6 +1611,8 @@ h1,h2,h3{font-family:var(--font-cal);font-weight:700;line-height:1.12;color:var(
   color:#f0dcae;background:rgba(20,14,8,.6);border:1px solid rgba(216,189,132,.55);}
 .pace-btn .pb-hint{font-size:.62rem;color:rgba(247,241,226,.95);max-width:130px;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap;}
+/* a key nobody has is not a hint */
+@media (hover:none),(pointer:coarse){.ab-key,.pb-key{display:none;}}
 /* Same as the ability pills: no hop on the hand that is also steering. The
    surging state below owns the transform outright, so hover keeps out of its way
    rather than flattening a button the player is currently holding down. */
@@ -2715,6 +2717,10 @@ html[data-motion="reduced"] .fx-punch{animation:none;}
   animation:lanternSway 6.5s ease-in-out infinite;
   transform-origin:50% -60%;
 }
+.lantern.left{left:calc((var(--gutter) - var(--lsz,18px)) / 2);}
+.lantern.right{right:calc((var(--gutter) - var(--lsz,18px)) / 2);}
+/* a narrow page has no margin to hang one in */
+@media(max-width:1000px){.lanterns{display:none;}}
 .lantern::before{content:"";position:absolute;left:50%;top:-58%;width:1px;height:58%;
   background:rgba(25,21,16,.42);transform:translateX(-50%);}
 .lantern::after{content:"";position:absolute;left:50%;bottom:-26%;width:2px;height:24%;
@@ -3462,6 +3468,12 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
 .result-wrap>.build-controls.pinned::before{content:"";position:absolute;inset:0 -100vw;z-index:-1;
   background:linear-gradient(0deg,rgba(222,210,182,.98) 72%,rgba(222,210,182,0));}
 @media(max-width:700px){.intro-wrap .title-actions,.result-wrap>.build-controls{--py:12px;}}
+/* The bench's seal had the same fault: on a phone the first word in the game was
+   built with its one important button below the fold. */
+.build-foot{position:sticky;z-index:6;--py:var(--gutter-y);
+  bottom:calc(-1 * var(--py));margin-bottom:calc(-1 * var(--py));padding-bottom:calc(var(--py) + 4px);}
+.build-foot.pinned::before{content:"";position:absolute;inset:0 -100vw;z-index:-1;
+  background:linear-gradient(0deg,rgba(222,210,182,.98) 84%,rgba(222,210,182,0));}
 @media(max-width:560px){.intro-wrap .title-actions{flex-wrap:nowrap;}.intro-wrap .title-actions .btn{flex:1 1 0;min-width:0;}}
 .key-hint{display:none;text-align:center;margin-top:10px;}
 @media(hover:hover) and (pointer:fine){
@@ -3524,6 +3536,7 @@ html[data-motion="reduced"] .staged *{animation-name:none !important;}
    the seal in view: one row of buttons, and no more air than it needs. */
 @media(max-width:560px){
   #s-build .content{padding-block:8px;}
+  .build-foot{--py:8px;}
   #s-build .assembly{min-height:88px;}
   #s-build .build-controls{flex-wrap:nowrap;gap:8px;}
   #s-build .build-controls .btn{flex:1 1 auto;min-width:0;padding-inline:10px;}
@@ -4075,15 +4088,17 @@ button.live-tile.speaks{opacity:1;transform:translateY(-2px);box-shadow:0 0 0 2p
 
           <div class="support-bar" id="build-support"></div>
 
-          <div class="build-controls">
-            <button class="btn ghost" id="build-clear">Clear</button>
-            <button class="btn verd" id="build-pron" aria-label="Hear pronunciation"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 6.2 H5 L8.4 3.2 V12.8 L5 9.8 H2.6 Z"/><path d="M10.6 6 A3 3 0 0 1 10.6 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.6 4.2 A5.6 5.6 0 0 1 12.6 11.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Pronounce</button>
-            <button class="btn lg" id="build-check">Stamp the seal</button>
-          </div>
-
-          <div class="key-hint small muted"><kbd>1</kbd>&ndash;<kbd>9</kbd> place a piece &middot; <kbd>Backspace</kbd> take it back &middot; <kbd>Enter</kbd> stamp</div>
-          <div class="build-feedback" id="build-feedback"></div>
           <div class="build-record" id="build-record"></div>
+          <div class="key-hint small muted"><kbd>1</kbd>&ndash;<kbd>9</kbd> place a piece &middot; <kbd>Backspace</kbd> take it back &middot; <kbd>Enter</kbd> stamp</div>
+          <!-- The verdict sits with the button that asked for it, and both stay on screen. -->
+          <div class="build-foot" id="build-foot">
+            <div class="build-feedback" id="build-feedback" aria-live="polite"></div>
+            <div class="build-controls">
+              <button class="btn ghost" id="build-clear">Clear</button>
+              <button class="btn verd" id="build-pron" aria-label="Hear what the pieces spell"><svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 6.2 H5 L8.4 3.2 V12.8 L5 9.8 H2.6 Z"/><path d="M10.6 6 A3 3 0 0 1 10.6 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.6 4.2 A5.6 5.6 0 0 1 12.6 11.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Pronounce</button>
+              <button class="btn lg" id="build-check">Stamp the seal</button>
+            </div>
+          </div>
         </div>
       </div>
       <div class="reveal" id="reveal">
@@ -7662,6 +7677,7 @@ const Audio2 = (function(){
       if(!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const u=new SpeechSynthesisUtterance(text);
+      u.lang="en-US";   // a phone set to another language read these in its own
       u.rate=0.82; u.pitch=1; u.volume=clamp(vol.voice,0,1);
       window.speechSynthesis.speak(u);
     }catch(e){}
@@ -8597,8 +8613,9 @@ function buildBackdrop(host, variant){
     const lan=el("div","lanterns"); lan.dataset.depth="1.5";
     for(let i=0;i<S0.lanterns;i++){
       const g=el("div","lantern");
-      g.style.left=(8+ (i*(84/Math.max(1,S0.lanterns-0.001))) + (i%2?5:-3))+"%";
-      g.style.top=(11+(i%3)*13)+"%";
+      // hung down the two margins: anywhere else on the page is behind a sentence
+      g.classList.add(i%2?"right":"left");
+      g.style.top=(13+i*15)+"%";
       g.style.animationDelay=(-i*1.7)+"s";
       g.style.setProperty("--lsz",(15+(i%3)*7)+"px");
       lan.appendChild(g);
@@ -13432,9 +13449,8 @@ function weaponName(w){ return {xiphos:"Xiphos",kopis:"Kopis",bow:"Bow",spear:"S
 
 /* ================= TERM BUILDER (sequential per traveler) ================= */
 let builderState=null, bAttempts=0, bSupportUsed=0, bViewedDef=false;
-/* bViewedDef also counts the Pronounce button, which is a hint but not a
-   definition. The pretest needs the narrower fact: was the player actually
-   handed the meaning before being asked to guess it? */
+/* The pretest asks one fact: was the player handed the meaning before being
+   asked to guess it? */
 let bDefShown=false;
 /* Distractors are drawn same-kind — a look-alike is only a look-alike if it
    could plausibly stand in the same position — and weak-first, so the tray
@@ -13523,8 +13539,16 @@ function openBuilder(){
     $('#assembly').className="assembly";
     $('#build-back').onclick=()=>{ Audio2.sfx.paper(); if(f.idx>0){ f.idx--; openBuilder(); } else openChapter(f.chapter); };
     $('#build-clear').onclick=()=>{ if(builderState.solved)return; builderState.placed=[]; syncBuilder(); Audio2.sfx.paper(); };
-    $('#build-pron').onclick=()=>{ Audio2.speak(term.spell); bViewedDef=true; };
+    /* It said the answer aloud, for nothing, before a piece had been placed, and
+       the seal still called the word unaided. It reads the assembly now: the same
+       mirror as the line under it, so it can be heard and still not told. */
+    $('#build-pron').onclick=()=>{
+      if(builderState.solved){ Audio2.speak(term.spell); return; }
+      const said=spelledSoFar(builderState.placed);
+      if(said) Audio2.speak(said); else toast("Place a piece and it will be read back to you.");
+    };
     $('#build-check').onclick=checkBuild;
+    E.watchBar($('#s-build .content'),$('#build-foot'));
   }});
 }
 function tileEl(id, inSlot){
@@ -13616,8 +13640,9 @@ function cvRule(leftId,rightId){
    player's problem, and stamping it is still a decision — but how the
    pieces join stops being a secret kept until after the test.
    ================================================================== */
-function joinedWord(ids){
-  if(!ids || ids.length<2) return null;
+function joinedWord(ids){ return ids && ids.length>1 ? spelledSoFar(ids) : null; }
+function spelledSoFar(ids){
+  if(!ids || !ids.length) return null;
   const W = window.__RD_ARCADE && window.__RD_ARCADE.wordOf;
   if(!W) return null;
   const r = W(ids);
@@ -13744,6 +13769,9 @@ function checkBuild(){
     renderNamingRecord();
   }
   const fb=$('#build-feedback'); fb.className="build-feedback bad show"; fb.innerHTML=msg+" <b>Try again.</b>"+costLine;
+  /* the verdict makes the footer taller, and what it must not cover is the pieces */
+  { const page=$('#s-build .content'), under=$('#tray').getBoundingClientRect().bottom-$('#build-foot').getBoundingClientRect().top;
+    if(under>0) page.scrollTop+=under+8; }
   S().wordStreak=0;
   /* THE WRONG PIECE LEAVES BY ITSELF. The line above has just named it, so
      making the player fetch it out by hand was a chore after the lesson. A
@@ -16223,7 +16251,12 @@ function reviewChallenge(){
 let M=null;
 let roadLoop=null;   // the ONE render loop for the road — see runMission
 let pendingEndless=false;   // ENDLESS ROAD — set true just before runMission() to flag the coming mission
-const VIS=2600;               // px of world per 1.0 progress (visual scroll scale)
+/* px of world per 1.0 progress. It was 2600 everywhere, so a phone, a third as
+   wide as a desk, also saw a third as far: five seconds of warning against ten on
+   the same road. A narrow canvas draws the road closer together instead, down to
+   the point where two parts in a row would touch. */
+const VIS_FULL=2600, VIS_FULL_AT=1000, VIS_LEAST=0.55;
+function roadScale(w){ return VIS_FULL*clamp(w/VIS_FULL_AT, VIS_LEAST, 1); }
 /* Lane positions are BAND-RELATIVE (u: 0 = top of the walkable band, 1 = bottom),
    not absolute canvas fractions. The band itself is computed every frame from the
    canvas minus whatever the HUD is actually occupying, so nothing that matters —
@@ -16864,7 +16897,7 @@ function openChorus(){
   M.chorus={ build, locked, placed:build.map((id,i)=>locked[i]?id:null),
     tray:trayIds.map(id=>({id,used:false})), preCount, served };
   renderChorus();
-  const box=$('#boss-chorus'); if(box) box.classList.add('show');
+  const box=$('#boss-chorus'); if(box) box.classList.add('show'); clearCrest();
   const seal=$('#chorus-seal'); if(seal) seal.onclick=checkChorus;
   caption(`"No more roots to slay," Radicida says. "Only the last word — <b>Verbum Ultimum</b>." He gathers one final term to prove a single master can hold all knowledge alone.`);
   Audio2.sfx.chime && Audio2.sfx.chime();
@@ -16941,7 +16974,7 @@ function resolveChorus(){
   if(tm){ tm.recognition=true; tm.construction=true; tm.definition=true; tm.application=true; }
   persist(); updateWordHud();
   setTimeout(()=>{
-    const box=$('#boss-chorus'); if(box) box.classList.remove('show');
+    const box=$('#boss-chorus'); if(box) box.classList.remove('show'); if(!crestT) crestNext();
     M.paused=false;
     caption(`✦ ${term.spell} — ${term.def}. Radicida does not surrender so much as run out of roots to slay.`);
   }, 1700);
@@ -18448,9 +18481,13 @@ function crest(kicker, word, sub, kind){
   if(crestQ.length>CREST_QUEUE_MAX) crestQ=crestQ.slice(-CREST_QUEUE_MAX);
   if(!crestT) crestNext();
 }
+/* A banner over a question is a banner over the thing being read. While a card is
+   up nothing plays; whatever the answer itself earned plays when it closes. */
+function crestHeld(){ return !!$('.mini-challenge.show,.boss-chorus.show'); }
 function crestNext(){
   const node=$('#road-crest');
   crestT=null;
+  if(crestHeld()){ if(node) node.classList.remove('show'); return; }
   if(!node) { crestQ=[]; return; }
   const c=crestQ.shift();
   if(!c){ node.classList.remove('show'); return; }
@@ -18753,8 +18790,8 @@ function renderForgeStrip(){
 }
 
 /* ---------- lanes & steering ---------- */
-function screenX(p){ return M.cv.width*0.30 + (p - M.progress)*VIS; }
-function spawnAheadP(extra){ return M.progress + (M.cv.width*0.78 + (extra||0))/VIS; }
+function screenX(p){ return M.cv.width*0.30 + (p - M.progress)*roadScale(M.cv.width); }
+function spawnAheadP(extra){ return M.progress + (M.cv.width*0.78 + (extra||0))/roadScale(M.cv.width); }
 
 /* ---------- spawning ---------- */
 function spawnPickup(forceLane, forceType, extra, forcePart){
@@ -20220,8 +20257,8 @@ function updateRaid(dt){
 function startChallenge(battle, flavor){
   M.paused=true; M.questionOpen=true;
   if(!flavor) M.challengesDone++;
-  const q=reviewChallenge();
-  const box=$('#mini-challenge'); box.classList.add('show');
+  const q=reviewChallenge(); M._asked=q.correct;
+  const box=$('#mini-challenge'); box.classList.add('show'); clearCrest();
   const stakes=$('#mini-stakes');
   if(stakes) stakes.innerHTML = battle
     ? '<span class="ms-dot"></span> Fight smart — recall the term to rally the squad. Doubt bleeds them.'
@@ -20305,6 +20342,7 @@ function closeChallenge(box, correct, q, correctText){
     if(teach){ teach.classList.remove('show','wrong'); teach.innerHTML=""; }
     if(goBtn) goBtn.classList.remove('show');
     if(M) M.paused=false;
+    if(!crestT) crestNext();
   };
   const onKey=(e)=>{ if(e.key==="Enter"||e.key===" "||e.code==="Space"){ e.preventDefault(); e.stopPropagation(); done(); } };
   const text = q && q.explanation;
@@ -21739,7 +21777,7 @@ window.__RD_MISSION = { runMission, showResult, endDay, showEnding, shareText, r
     M.pickups.push(pk); return M.pickups.length; },
   _pickups:()=>M&&M.pickups,
   HAZARDS,
-  _screenX:(p)=>screenX(p),
+  _screenX:(p)=>screenX(p), _roadScale:(w)=>roadScale(w),
   _objY:(o)=>objY(o),
   _study:(partId)=>{ if(!M) return null;
     const pk={p:M.progress+0.1, lane:1, u:LANES[1].u, type:"lexeme", partId, got:false};
@@ -21784,6 +21822,9 @@ window.__RD_MISSION = { runMission, showResult, endDay, showEnding, shareText, r
   _stopT:()=>M&&(M.stopT||0),
   _crestNode:()=>{ const n=$('#road-crest'); return n?{cls:n.className, txt:n.textContent, queued:crestQ.length}:null; },
   _clearCrest:()=>{ clearCrest(); return crestQ.length; },
+  _crest:(k,w,sub)=>crest(k,w,sub),
+  _challenge:()=>startChallenge(false),
+  _challengeAnswer:()=>M&&M._asked,
   _roadPt:(x,y)=>roadPt(x,y),
   _flights:()=>M&&(M.flights||[]).map(f=>({txt:f.txt, t:f.t, dur:f.dur, kind:f.kind})),
   _stepFlights:(dt)=>{ stepFlights(dt||0.05); return M&&M.flights.length; },
