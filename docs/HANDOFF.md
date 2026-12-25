@@ -504,6 +504,10 @@ Section 5 of `browsercheck.js` guards it.
 parts: one organ per root, one behaviour per affix. It plays on the reveal card, on the
 road's banner, and in the Living Body tab of the Hall. `__RD_LIVE`; `test48` guards it.
 
+**20. The thumb.** See `docs/THUMB_PASS.md`. The bench's seal stays on screen, banners wait
+for questions, Pronounce reads the assembly instead of the answer, a phone sees further
+down the road (`roadScale`), and lanterns hang in the margins. `test49` guards it.
+
 ### What is left — verified, not speculation
 
 **Art.**

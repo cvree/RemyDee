@@ -222,6 +222,55 @@ const measure = (page) => page.evaluate((sel) => {
     }
   }
 
+  /* ---- 6. the first word on a phone ---- */
+  console.log('\n6. the seal is on screen, and nothing hangs behind the words');
+  for (const name of ['iPhone SE', 'iPhone 13', 'iPhone 14 Pro Max']) {
+    const c = await browser.newContext(devices[name]), p = await c.newPage();
+    p.on('pageerror', (e) => errs.push(String(e)));
+    await toHub(p);
+    await p.evaluate(() => window.__RD_SCREENS.startChapter(window.__RD_DATA.CHAPTERS[0])); await p.waitForTimeout(1800);
+    const inView = () => p.evaluate(() => {
+      const b = document.getElementById('build-check'), r = b.getBoundingClientRect();
+      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      const fb = document.getElementById('build-feedback').getBoundingClientRect();
+      return { seal: r.bottom <= innerHeight && b.contains(top), said: fb.height > 0 && fb.top >= 0 && fb.bottom <= r.top,
+        tray: document.getElementById('tray').getBoundingClientRect().bottom <= document.getElementById('build-foot').getBoundingClientRect().top + 1 };
+    });
+    const first = await inView();
+    await p.evaluate(() => { const s = window.__RD_SCREENS._builderState(); s.placed = [s.trayIds.find((i) => !s.needed.includes(i))]; });
+    await p.tap('#build-check'); await p.waitForTimeout(700);
+    const wrong = await inView();
+    if (first.seal && wrong.seal && wrong.said && wrong.tray) ok(`${name}: the seal is on screen, so is its verdict, and the pieces are clear of both`);
+    else fail(`${name}: first ${JSON.stringify(first)}, after a wrong word ${JSON.stringify(wrong)}`);
+    await p.evaluate(() => { document.querySelector('#s-build .content').scrollTop = 1e6; }); await p.waitForTimeout(200);
+    const clear = await p.evaluate(() => {
+      const l = [...document.querySelectorAll('.support-btn')].pop().getBoundingClientRect();
+      return l.bottom <= document.getElementById('build-foot').getBoundingClientRect().top + 1;
+    });
+    if (clear) ok(`${name}: and everything above it can be scrolled clear`); else fail(`${name}: the footer covers the hints`);
+    const key = await p.evaluate(() => getComputedStyle(document.querySelector('.pb-key')).display);
+    if (key !== 'none') fail(`${name}: Surge names a key`);
+    await c.close();
+  }
+  for (const [w, h] of [[390, 664], [1010, 720], [1280, 800], [1920, 1080]]) {
+    await page.setViewportSize({ width: w, height: h });
+    const hit = [];
+    for (const go of [() => window.__RD_SCREENS.showHub(), () => window.__RD_ARCADE.open('hub'), () => window.__RD_SCREENS.startChapter(window.__RD_DATA.CHAPTERS[1])]) {
+      await page.evaluate(go); await settle();
+      hit.push(...await page.evaluate(() => {
+        const L = [...document.querySelectorAll('.lantern')].map((e) => e.getBoundingClientRect()).filter((r) => r.width), out = [];
+        const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n; (n = walk.nextNode());) {
+          if (!n.textContent.trim() || !n.parentElement.offsetParent) continue;
+          const g = document.createRange(); g.selectNodeContents(n);
+          for (const r of g.getClientRects()) if (L.some((l) => r.left < l.right && r.right > l.left && r.top < l.bottom && r.bottom > l.top)) out.push(n.textContent.trim().slice(0, 24));
+        }
+        return out;
+      }));
+    }
+    if (hit.length) fail(`${w}x${h}: a lantern hangs behind ${hit.join(' / ')}`); else ok(`${w}x${h}: no lantern hangs behind a word`);
+  }
+
   if (errs.length) fail('window errors: ' + errs.slice(0, 3).join(' / '));
   else ok('and the desktop pass boots clean');
 
