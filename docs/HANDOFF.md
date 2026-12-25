@@ -500,6 +500,10 @@ letterbox; pages with a heading share one left edge and one top edge; the sticky
 are painted only when the page scrolls; the workbench is no longer clipped on a phone.
 Section 5 of `browsercheck.js` guards it.
 
+**19. The living word.** See `docs/LIVING_PASS.md`. All 78 terms are drawn from their own
+parts: one organ per root, one behaviour per affix. It plays on the reveal card, on the
+road's banner, and in the Living Body tab of the Hall. `__RD_LIVE`; `test48` guards it.
+
 ### What is left — verified, not speculation
 
 **Art.**

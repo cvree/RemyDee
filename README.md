@@ -73,7 +73,7 @@ for t in 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 28 29 30 31 
 node browsercheck.js
 ```
 
-41 jsdom suites (1,829 assertions) cover behaviour; `browsercheck.js` measures
+42 jsdom suites (1,855 assertions) cover behaviour; `browsercheck.js` measures
 layout in real Chromium, which jsdom cannot see.
 
 Pushing to `main` redeploys the site through `.github/workflows/pages.yml`. Pull
@@ -83,5 +83,5 @@ requests run every suite through `.github/workflows/test.yml`.
 
 `docs/NORTH_STAR.md` is the design constitution. `docs/HANDOFF.md` is the full
 history and the list of what is still open; the `*_PASS.md` files each record
-one pass over the game and the reasoning behind it. `LEVEL_PASS.md` is the
-most recent: every page filling the window and starting from the same corner.
+one pass over the game and the reasoning behind it. `LIVING_PASS.md` is the
+most recent: every word acting out what its parts say.
